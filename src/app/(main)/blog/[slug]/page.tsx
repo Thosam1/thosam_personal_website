@@ -110,7 +110,7 @@ const Blog: React.FC<IBlogProps> = async (props: IBlogProps) => {
 				<header className="pb-8">
 					<p className="text-sm">
 						<time dateTime={post.data.publishedAt}>{format(parseISO(post.data.publishedAt), 'MMMM d, yyyy')}</time>
-						{' · '}{readingTime(post.content).text}{post.data.tags?.length > 0 && ` · ${post.data.tags.join(', ')}`}
+						{' · '}{readingTime(post.content).text}
 					</p>
 					<h1 className="pt-2 text-4xl font-bold leading-tight tracking-tight text-text-primary sm:text-5xl sm:leading-tight">{post.data.title}</h1>
 					{existsSync(path.join(process.cwd(), 'public', audio)) && <ListenButton src={audio} title={post.data.title}/>}
