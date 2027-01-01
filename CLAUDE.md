@@ -43,6 +43,7 @@ Blog posts use dynamic routing: `(main)/blog/[slug]/page.tsx`
 All content is file-based with no external CMS:
 - **Blog posts** — Markdown files in `data/blog/` with YAML frontmatter (title, publishedAt, summary, tags, seo). An optional `description` replaces the summary for Google and shared links. Parsed by `gray-matter` in `src/utils/blog/utils.ts`.
 - **Portfolio data** — TypeScript files in `data/portfolio/` (`worksList.ts`, `volunteeringList.ts`, projects by category, `education/schoolsList.ts` with courses by semester BA1–BA6/MA1–MA7). Skills live in `src/components/Skills.tsx` because they need icon components
+- **Photos** — `data/photos.ts`, the pile of polaroids on the homepage. Square 640 px WebP in `public/home/`, without location data. The pile can be clicked from two photos on
 - **Audio** — `public/audio/<slug>.m4a`. A post shows its "Listen" button only if this file exists
 
 ### Key Utilities
@@ -51,6 +52,7 @@ All content is file-based with no external CMS:
 - `src/utils/search.ts` — `getSearchItems()`, everything the search in the menu can find. A new homepage section must be added to its `SECTIONS`
 - `src/utils/interfaces.ts` — Shared TypeScript interfaces (`IBlogPostMetadata`)
 - `src/constants/index.ts` — Navigation links, social links, tagline, personal info
+- `src/utils/hints.ts` — `hintOnce()`, for things that move once by themselves to show that they can be clicked
 - `src/animations/gsapAnimations.ts` — `gsap` and `prefersReducedMotion()`
 
 ## Styling

@@ -1,14 +1,15 @@
 import { ReactNode } from 'react';
-import Image from 'next/image'
 import Link from 'next/link';
 import { EMAIL_LINK, FULL_NAME, GITHUB_LINK, INSTAGRAM_LINK, LINKEDIN_LINK, NEWSLETTER_LINK, TAGLINE, X_LINK, YOUTUBE_LINK } from '@/constants';
+import HeroName from '@/components/HeroName';
 import ExpandableRow from '@/components/ExpandableRow';
 import LatestVideos from '@/components/LatestVideos';
-import Polaroid from '@/components/Polaroid';
+import PhotoPile from '@/components/PhotoPile';
 import ProjectCard from '@/components/ProjectCard';
 import Skills from '@/components/Skills';
 import SocialLinks from '@/components/SocialLinks';
 import ArrowLink from '@/components/ArrowLink';
+import { PHOTOS } from '../../../data/photos';
 import volunteeringList from '../../../data/portfolio/volunteeringList';
 import worksList from '../../../data/portfolio/worksList';
 import { COURSE_TOPICS, courseTopic, schoolsList, summerPrograms } from '../../../data/portfolio/education/schoolsList';
@@ -75,14 +76,11 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 )
 
 const Hero = () => (
-    <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
-        <Polaroid caption="Nepal 2026" className="enter-lead ml-1 flex-none -rotate-3 sm:order-last">
-            {/* Already sized and compressed. Optimizing it again made it blurry. */}
-            <Image src="/home/thosam-nepal.webp" alt={FULL_NAME} width={640} height={640} priority unoptimized className="size-36" />
-        </Polaroid>
+    <header className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
+        <div className="enter-lead ml-1 w-fit flex-none sm:order-last"><PhotoPile photos={PHOTOS} /></div>
         <div>
             <h1 className="enter-lead text-4xl font-bold leading-tight tracking-tight text-text-primary sm:-mt-2 sm:text-5xl sm:leading-tight">
-                Hi, I&apos;m Thösam{' '}
+                Hi, I&apos;m <HeroName />{' '}
                 <span className="whitespace-nowrap text-base font-normal tracking-normal text-text-secondary sm:text-lg">(@tho_norlha)</span>
             </h1>
             <p className="enter-support pt-3 text-lg leading-relaxed">{TAGLINE}</p>

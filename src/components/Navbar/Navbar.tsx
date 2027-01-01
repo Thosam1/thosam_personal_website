@@ -1,11 +1,11 @@
 'use client'
 import React, { useEffect, useRef, useState } from 'react';
-import { FULL_NAME, NAV_LINKS } from '@/constants'
-import Image from "next/image";
+import { NAV_LINKS } from '@/constants'
 import { useTheme } from 'next-themes';
 import { FiSearch, FiSun, FiMoon } from 'react-icons/fi';
 import Link from 'next/link';
 import { gsap, prefersReducedMotion } from '@/animations/gsapAnimations';
+import Signature from './Signature';
 import Search from '@/components/Search';
 import type { ISearchItem } from '@/utils/search';
 
@@ -53,15 +53,7 @@ const Navbar: React.FC<{ searchItems: ISearchItem[] }> = ({ searchItems }) => {
 		<header className={`flex justify-center w-full top-0`}>
 			<nav className="flex justify-between items-center py-2 lg:py-6 px-8 w-full max-w-300">
 				<Link className="flex items-center cursor-pointer" href={'/'} inert={isNavOpen}>
-					<Image
-						src="/home/tenzin_thosam_himalaya_m.svg"
-						alt={FULL_NAME}
-						width={180}
-						height={0}
-						priority
-						className="dark:invert"
-						style={{ height: 'auto' }}
-					/>
+					<Signature />
 				</Link>
 
 				{/* What we see on larger screen */}
