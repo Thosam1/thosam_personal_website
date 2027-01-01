@@ -14,7 +14,7 @@ Other than learning the language because I am Tibetan, I would like to study Bud
 
 - If the images do not render, you can check my Notion page here:
 
-  [https://satin-hyssop-aff.notion.site/Learning-how-to-read-tibetan-ca3de79c538343bbb9dd92c280866843?pvs=4](https://www.notion.so/Learning-how-to-read-tibetan-ca3de79c538343bbb9dd92c280866843?pvs=21)
+  [https://satin-hyssop-aff.notion.site/Learning-how-to-read-tibetan-ca3de79c538343bbb9dd92c280866843?pvs=4](https://satin-hyssop-aff.notion.site/Learning-how-to-read-tibetan-ca3de79c538343bbb9dd92c280866843?pvs=4)
 
 # Resources
 

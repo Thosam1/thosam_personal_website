@@ -112,7 +112,7 @@ If you want to attend one of the Dalai Lama’s teachings, you should look on th
 
 Other than visiting the monastery, inside there is a bookshop where you can buy many interesting books. For someone coming from abroad, the prices are very good 😊.
 
-Also, you will see many people going on a “kora” which is a type of pilgrimage where you walk around the something sacred site. You will see many prayer flags and prayer wheels.
+Also, you will see many people going on a “kora” which is a type of pilgrimage where you walk around a sacred site. You will see many prayer flags and prayer wheels.
 
 This should be the path:
 
