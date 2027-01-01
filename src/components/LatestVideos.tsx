@@ -29,12 +29,13 @@ async function getLatestVideos(): Promise<IVideo[]> {
 
             // YouTube only makes the sharp thumbnail for HD uploads. The small one always exists.
             const sharp = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
-            const { ok } = await fetch(sharp, { method: 'HEAD', next: { revalidate: HOUR }, signal: AbortSignal.timeout(5000) })
+            const isSharp = await fetch(sharp, { method: 'HEAD', next: { revalidate: HOUR }, signal: AbortSignal.timeout(5000) })
+                .then(({ ok }) => ok, () => false)
             return {
                 id,
                 title: title.replace(/&(amp|lt|gt|quot|#39);/g, (entity) => ENTITIES[entity]),
                 publishedAt,
-                thumbnail: ok ? sharp : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+                thumbnail: isSharp ? sharp : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
             }
         }))
         return videos.filter((video) => video !== null)
