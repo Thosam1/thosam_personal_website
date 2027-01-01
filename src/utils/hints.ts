@@ -1,7 +1,7 @@
 import { prefersReducedMotion } from '@/animations/gsapAnimations'
 
 /**
- * Some things on the homepage move once by themselves, to show that they can be clicked.
+ * The photo pile moves once by itself, to show that it can be clicked.
  * Once per visit, and never again after someone has clicked. Returns the cleanup for an effect.
  */
 export function hintOnce(key: string, wait: number, play: () => void) {
