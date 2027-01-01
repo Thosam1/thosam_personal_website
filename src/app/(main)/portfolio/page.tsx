@@ -74,10 +74,10 @@ const SOCIALS = [
 const Hero = () => (
     <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
         <Image
-            src="/home/thosam.webp"
+            src="/home/thosam-portrait.webp"
             alt={FULL_NAME}
-            width={300}
-            height={300}
+            width={512}
+            height={512}
             priority
             className="size-32 flex-none border border-border-default p-1 sm:order-last dark:border-0 dark:p-0"
         />
