@@ -200,9 +200,9 @@ const Navbar: React.FC = () => {
 								<div key={link.key}>
 									<TransitionLink className={styles.project} href={link.href}
 										  onClick={toggleNav}>
-										<h2 className="text-xl">
+										<div className="text-xl">
 											{link.label}
-										</h2>
+										</div>
 									</TransitionLink>
 								</div>
 							);

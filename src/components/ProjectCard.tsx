@@ -43,7 +43,7 @@ export default function ProjectCard({ project }: Readonly<{ project: IProject }>
 					style={{ width: '100%', height: 'auto' }}
 				/>
 				<div className="px-6 py-4">
-					<div className="font-bold text-xl mb-2 text-text-primary">{project.title}</div>
+					<h3 className="font-bold text-xl mb-2 text-text-primary">{project.title}</h3>
 					<p className="text-text-secondary font-light leading-loose">{project.description}</p>
 					<div className="pt-4 flex flex-row gap-5">
 						{project.demoLink !== '' &&

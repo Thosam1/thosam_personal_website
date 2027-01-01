@@ -30,9 +30,9 @@ export default function MainLayout({
       </div>
       {/* Dark mode: Styled subscribe CTA */}
       <div className="hidden dark:flex border-t-2 border-border-default bg-bg-base flex-col items-center py-16 px-8">
-        <h3 className="text-text-primary text-2xl font-semibold mb-3">
+        <h2 className="text-text-primary text-2xl font-semibold mb-3">
           💌 Subscribe to my Newsletter
-        </h3>
+        </h2>
         <p className="text-text-secondary mb-6 text-center max-w-md">
           Sign up for my monthly newsletter — interesting ideas and what I&apos;ve been working on
         </p>

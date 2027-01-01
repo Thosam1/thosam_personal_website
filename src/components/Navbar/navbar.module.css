@@ -13,11 +13,11 @@
     opacity: 0.5;
 }
 
-.project:hover h2 {
+.project:hover div {
     transform: translateX(10px);
 }
 
-.project h2 {
+.project div {
     font-size: 52px;
     margin: 0;
     font-weight: 500;
