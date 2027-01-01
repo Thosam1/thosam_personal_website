@@ -12,6 +12,8 @@ import ArrowLink from '@/components/ArrowLink';
 import volunteeringList from '../../../data/portfolio/volunteeringList';
 import worksList from '../../../data/portfolio/worksList';
 import { COURSE_TOPICS, courseTopic, schoolsList, summerPrograms } from '../../../data/portfolio/education/schoolsList';
+import { anchor } from '@/utils/slugify';
+import { BUDDHIST_STUDIES } from '@/utils/search';
 import IProject from '../../../data/portfolio/projects/interface_project';
 import researchProjectsList from '../../../data/portfolio/projects/researchProjectsList';
 import softwareProjectsList from '../../../data/portfolio/projects/softwareProjectsList';
@@ -60,7 +62,7 @@ export default function Home() {
 }
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-    <section className="pt-14">
+    <section id={anchor(title)} className="pt-14">
         <h2 className="border-b border-border-default pb-3 text-xl font-semibold text-text-primary">{title}</h2>
         {children}
     </section>
@@ -135,7 +137,7 @@ const Education = () => (
                 </div>
             </ExpandableRow>
         ))}
-        <ExpandableRow logo="/portfolio/logos/buddha-eyes.webp" title="Buddhist philosophy and Tibetan studies" subtitle="Two summers in India" dates="2024, 2025">
+        <ExpandableRow logo="/portfolio/logos/buddha-eyes.webp" {...BUDDHIST_STUDIES} dates="2024, 2025">
             <div className="space-y-5">
                 {summerPrograms.map(({ school, place, dates, description }) => (
                     <div key={school}>

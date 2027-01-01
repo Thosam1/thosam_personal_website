@@ -2,6 +2,7 @@ import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer';
 import Newsletter from '@/components/Newsletter';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
+import { getSearchItems } from '@/utils/search';
 
 export default function MainLayout({
   children,
@@ -10,7 +11,7 @@ export default function MainLayout({
 }>) {
   return (
     <>
-      <Navbar/>
+      <Navbar searchItems={getSearchItems()}/>
       <main>
         {children}
       </main>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import ArrowLink from '@/components/ArrowLink'
+import { anchor } from '@/utils/slugify'
 import IProject from '../../data/portfolio/projects/interface_project'
 
 export default function ProjectCard({ project }: Readonly<{ project: IProject }>) {
@@ -13,7 +14,7 @@ export default function ProjectCard({ project }: Readonly<{ project: IProject }>
 	].filter(({ href }) => href)
 
 	return (
-		<article className="grid items-start gap-4 border-b border-border-default py-7 last:border-0 sm:grid-cols-[18rem_1fr] sm:gap-6">
+		<article id={anchor(project.title)} className="grid items-start gap-4 border-b border-border-default py-7 last:border-0 sm:grid-cols-[18rem_1fr] sm:gap-6">
 			<Image
 				src={project.images[0]}
 				alt={project.title}

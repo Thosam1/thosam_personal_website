@@ -41,10 +41,12 @@ Blog posts use dynamic routing: `(main)/blog/[slug]/page.tsx`
 All content is file-based with no external CMS:
 - **Blog posts** — Markdown files in `data/blog/` with YAML frontmatter (title, publishedAt, summary, tags, seo). Parsed by `gray-matter` in `src/utils/blog/utils.ts`.
 - **Portfolio data** — TypeScript files in `data/portfolio/` (`worksList.ts`, `volunteeringList.ts`, projects by category, `education/schoolsList.ts` with courses by semester BA1–BA6/MA1–MA4). Skills live in `src/components/Skills.tsx` because they need icon components
+- **Audio** — `public/audio/<slug>.m4a`. A post shows its "Listen" button only if this file exists
 
 ### Key Utilities
 
 - `src/utils/blog/utils.ts` — `getAllPostsMetadata()`, `getPostMetadata(slug)`, `getPostContent(slug)`, `getHeadings(content)`
+- `src/utils/search.ts` — `getSearchItems()`, everything the search in the menu can find. A new homepage section must be added to its `SECTIONS`
 - `src/utils/interfaces.ts` — Shared TypeScript interfaces (`IBlogPostMetadata`)
 - `src/constants/index.ts` — Navigation links, social links, personal info
 - `src/animations/gsapAnimations.ts` — Registers GSAP plugins and exports the reusable `fadeUp()`

@@ -4,13 +4,16 @@ import { FULL_NAME, NAV_LINKS } from '@/constants'
 import styles from './navbar.module.css'
 import Image from "next/image";
 import { useTheme } from 'next-themes';
-import { FiSun, FiMoon } from 'react-icons/fi';
+import { FiSearch, FiSun, FiMoon } from 'react-icons/fi';
 import Link from 'next/link';
 import { TransitionLink } from '@/components/PageTransition';
 import { gsap, useGSAP } from '@/animations/gsapAnimations';
 import { getLenis } from '@/components/SmoothScroll';
+import Search from '@/components/Search';
+import type { ISearchItem } from '@/utils/search';
 
-const Navbar: React.FC = () => {
+const Navbar: React.FC<{ searchItems: ISearchItem[] }> = ({ searchItems }) => {
+	const [isSearchOpen, setIsSearchOpen] = useState(false);
 	const [isNavOpen, setIsNavOpen] = useState<boolean>(false);
 	const [mounted, setMounted] = useState(false);
 	const { theme, setTheme } = useTheme();
@@ -129,6 +132,14 @@ const Navbar: React.FC = () => {
 							{link.label}
 						</TransitionLink>
 					))}
+					<div className="flex items-center gap-2">
+					<button
+						onClick={() => setIsSearchOpen(true)}
+						className="p-2 rounded-lg hover:bg-bg-highlight cursor-pointer"
+						aria-label="Search"
+					>
+						<FiSearch className="text-xl" />
+					</button>
 					{/* Theme toggle - desktop */}
 					{mounted && (
 						<button
@@ -142,9 +153,17 @@ const Navbar: React.FC = () => {
 							{theme === 'dark' ? <FiSun className="text-xl" /> : <FiMoon className="text-xl" />}
 						</button>
 					)}
+					</div>
 				</div>
 
 				<div className="flex items-center gap-2 lg:hidden">
+					<button
+						onClick={() => setIsSearchOpen(true)}
+						className="p-2 rounded-lg hover:bg-bg-highlight cursor-pointer"
+						aria-label="Search"
+					>
+						<FiSearch className="text-xl" />
+					</button>
 					{/* Theme toggle - mobile */}
 					{mounted && (
 						<button
@@ -209,6 +228,7 @@ const Navbar: React.FC = () => {
 					</div>
 				</div>
 			</div>
+			<Search items={searchItems} open={isSearchOpen} setOpen={setIsSearchOpen} />
 		</header>
 	);
 };

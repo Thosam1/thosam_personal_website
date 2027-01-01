@@ -53,7 +53,7 @@ export default async function LatestVideos() {
     if (videos.length === 0) return null
 
     return (
-        <section className="pt-14">
+        <section id="latest-videos" className="pt-14">
             <h2 className="border-b border-border-default pb-3 text-xl font-semibold text-text-primary">Latest videos</h2>
             <p className="pt-5">Sharing what I learn about AI, engineering and fitness.</p>
             <ul className="grid grid-cols-3 gap-3 py-5 sm:gap-5">
