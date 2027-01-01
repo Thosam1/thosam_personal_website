@@ -33,7 +33,7 @@ export const schoolsList: ISchool[] = [
         degree: 'Bachelor of Computer Science',
         dates: '2020 – 2023',
         url: 'https://www.epfl.ch/en/',
-        logo: '/portfolio/logos/epfl.png',
+        logo: '/portfolio/logos/epfl-logo.png',
         courses: [...BA1List(), ...BA2List(), ...BA3List(), ...BA4List(), ...BA5List(), ...BA6List()],
     },
 ];

@@ -32,7 +32,7 @@ const worksList: IWork[] = [
         company: 'EPFL · INDY Lab',
         role: 'Undergraduate Researcher',
         dates: 'Jan 2023 – Jun 2023',
-        logo: '/portfolio/logos/epfl.png',
+        logo: '/portfolio/logos/epfl-logo.png',
         description: 'Bachelor thesis at INDY Lab on bandit algorithms for recommendation systems, evaluating their performance in simulations and on Amazon Music data.',
     },
     {
@@ -46,7 +46,7 @@ const worksList: IWork[] = [
         company: 'EPFL',
         role: 'Teaching Assistant, Linear Algebra',
         dates: 'Sep 2021 – Dec 2021',
-        logo: '/portfolio/logos/epfl.png',
+        logo: '/portfolio/logos/epfl-logo.png',
         description: 'Led problem-solving sessions for undergraduate linear algebra, helping students develop a stronger understanding of core mathematical concepts.',
     },
 ];

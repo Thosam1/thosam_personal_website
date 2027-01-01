@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image'
 import Link from 'next/link';
-import { EMAIL_LINK, FULL_NAME } from '@/constants';
+import { FULL_NAME } from '@/constants';
 import ExpandableRow from '@/components/ExpandableRow';
 import ProjectCard from '@/components/ProjectCard';
 import Skills from '@/components/Skills';
@@ -64,22 +64,22 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 )
 
 const Hero = () => (
-    <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4 sm:flex-nowrap sm:gap-x-10">
-        <div className="contents sm:block">
-            <h1 className="-mt-1 min-w-0 flex-1 text-4xl font-bold leading-tight tracking-tight text-text-primary sm:-mt-2 sm:text-5xl sm:leading-tight">
-                Hi, I&apos;m Thösam{' '}
-                <span className="whitespace-nowrap text-base font-normal tracking-normal text-text-secondary sm:text-lg">(@Thosam1)</span>
-            </h1>
-            <p className="order-last text-lg leading-relaxed sm:pt-3">{TAGLINE}</p>
-        </div>
+    <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
         <Image
-            src="/home/portrait.webp"
+            src="/home/thosam.webp"
             alt={FULL_NAME}
-            width={240}
-            height={240}
+            width={300}
+            height={300}
             priority
-            className="size-24 flex-none border border-border-default p-1 sm:size-32 dark:border-0 dark:p-0"
+            className="size-32 flex-none border border-border-default p-1 sm:order-last dark:border-0 dark:p-0"
         />
+        <div>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-text-primary sm:-mt-2 sm:text-5xl sm:leading-tight">
+                Hi, I&apos;m Thösam{' '}
+                <span className="whitespace-nowrap text-base font-normal tracking-normal text-text-secondary sm:text-lg">(@tho_norlha)</span>
+            </h1>
+            <p className="pt-3 text-lg leading-relaxed">{TAGLINE}</p>
+        </div>
     </header>
 )
 
@@ -101,11 +101,6 @@ const About = () => (
             from <AboutLink href="/blog/learning-how-to-read-tibetan">reading Tibetan</AboutLink> to
             a <AboutLink href="/blog/summer-2024">summer in India</AboutLink>. Based in 🇨🇭 Switzerland.
         </p>
-        <div className="flex gap-3 pt-5">
-            {['Request CV', 'Contact me'].map((label) => (
-                <a key={label} href={EMAIL_LINK} className="rounded-md border border-border-default bg-bg-elevated px-3 py-2 text-sm font-medium hover:bg-bg-highlight">{label}</a>
-            ))}
-        </div>
     </Section>
 )
 
@@ -138,7 +133,7 @@ const Education = () => (
                 </div>
             </ExpandableRow>
         ))}
-        <ExpandableRow logo="/portfolio/logos/india.webp" title="Buddhist philosophy and Tibetan studies" subtitle="Two summers in India" dates="2024, 2025">
+        <ExpandableRow logo="/portfolio/logos/buddha-eyes.webp" title="Buddhist philosophy and Tibetan studies" subtitle="Two summers in India" dates="2024, 2025">
             <div className="space-y-5">
                 {summerPrograms.map(({ school, place, dates, description }) => (
                     <div key={school}>
