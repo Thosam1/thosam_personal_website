@@ -43,7 +43,7 @@ export default function WorkCard({work}: Readonly<{ work: IWork }>) {
                     style={{width: '100%', height: 'auto'}}
                 />
                 <div className="px-6 py-4">
-                    <div className="font-bold text-xl mb-2 text-text-primary">{work.title}</div>
+                    <h3 className="font-bold text-xl mb-2 text-text-primary">{work.title}</h3>
                     <p className="font-bold text-l leading-loose text-text-primary">{work.dates}</p>
                     <p className="text-text-secondary font-light leading-loose">{work.description}</p>
                     <div className="pt-4 flex flex-row gap-5">

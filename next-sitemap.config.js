@@ -8,12 +8,8 @@ const siteUrl = process.env.WEBSITE_URL;
 module.exports = {
 	siteUrl,
 	generateRobotsTxt: true,
+	autoLastmod: false, // build time is not an edit date
 	robotsTxtOptions: {
-		policies: [
-			{ userAgent: "*", disallow: "/secret" },
-			{ userAgent: "*", allow: "/" }, // rest of website
-		],
-		additionalSitemaps: [`${siteUrl}/sitemap.xml`, `${siteUrl}/sitemap-0.xml`]
+		policies: [{ userAgent: "*", allow: "/" }],
 	},
-	exclude: ["/secret*"], // excluding pages we don't want google indexing, private, etc...
 };

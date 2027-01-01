@@ -58,7 +58,7 @@ export default function CourseCard({ course, index = 0 }: Readonly<{ course: ICo
 					course.type)} shadow-md bg-bg-elevated transition-transform duration-200 hover:-translate-y-1`}
 			>
 				<div className="flex flex-col w-full">
-					<p className="font-semibold text-text-secondary">{course.name}</p>
+					<h5 className="font-semibold text-text-secondary">{course.name}</h5>
 					<div className="flex flex-row justify-between">
 						<p className="text-text-subdued">{course.code} · {course.credits} credits</p>
 						<CustomLink href={course.link}>Course Link</CustomLink>

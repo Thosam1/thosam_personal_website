@@ -1,4 +1,4 @@
-import {EMAIL_LINK} from '@/constants'
+import {EMAIL_LINK, FULL_NAME, GITHUB_LINK, INSTAGRAM_LINK, LINKEDIN_LINK, YOUTUBE_LINK} from '@/constants'
 import Link from 'next/link'
 import Image from 'next/image'
 import CustomLink from "@/components/markdown/CustomLink";
@@ -6,10 +6,35 @@ import { TransitionLink } from "@/components/PageTransition";
 
 // https://github.com/stevenvachon/broken-link-checker
 
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebSite',
+            '@id': `${process.env.WEBSITE_URL}/#website`,
+            url: process.env.WEBSITE_URL,
+            name: FULL_NAME,
+            inLanguage: 'en',
+            publisher: { '@id': `${process.env.WEBSITE_URL}/#person` },
+        },
+        {
+            '@type': 'Person',
+            '@id': `${process.env.WEBSITE_URL}/#person`,
+            name: FULL_NAME,
+            url: process.env.WEBSITE_URL,
+            image: `${process.env.WEBSITE_URL}/home/graduation_pic.webp`,
+            sameAs: [GITHUB_LINK, LINKEDIN_LINK, YOUTUBE_LINK, INSTAGRAM_LINK, 'https://thosam1.substack.com'],
+            alumniOf: { '@type': 'CollegeOrUniversity', name: 'EPFL', url: 'https://www.epfl.ch' },
+            affiliation: { '@type': 'CollegeOrUniversity', name: 'ETH Zurich', url: 'https://ethz.ch' },
+        },
+    ],
+}
+
 const Home = () => (
-    <main>
+    <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd).replace(/</g, '\\u003c')}} />
         <Hero/>
-    </main>
+    </>
 )
 export default Home
 
@@ -19,9 +44,9 @@ const Hero = () => (
             <div className="items-center md:grid md:grid-cols-2 md:gap-12 xl:gap-32">
                 <div className="space-y-6 sm:space-y-8">
                     <div className="space-y-6">
-                        <h2 className="font-bold text-3xl lg:text-4xl text-text-primary">
+                        <h1 className="font-bold text-3xl lg:text-4xl text-text-primary">
                             Hi everyone 👋, I&apos;m Thösam
-                        </h2>
+                        </h1>
 
                         <div className="font-light leading-loose space-y-6">
                             <p>

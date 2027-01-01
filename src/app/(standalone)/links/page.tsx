@@ -129,6 +129,7 @@ const SocialRow = () => {
             href={social.url}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={social.name}
             className="inline-flex justify-center items-center w-12 h-12 text-center text-text-subdued hover:bg-bg-highlight rounded-full transition-all duration-200"
           >
             <IconComponent className="text-xl" />

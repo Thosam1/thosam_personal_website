@@ -67,9 +67,9 @@ const Hero = () => (
             <div className="items-center md:grid md:grid-cols-2 md:gap-12 xl:gap-32">
                 <div className="space-y-6 sm:space-y-8">
                     <div className="space-y-6">
-                        <h2 className="font-bold text-3xl lg:text-4xl text-text-primary">
+                        <h1 className="font-bold text-3xl lg:text-4xl text-text-primary">
                             Hi everyone 👋, I&apos;m Thösam
-                        </h2>
+                        </h1>
 
                         <div className="font-light leading-loose space-y-6">
                             <p>
@@ -189,9 +189,9 @@ const Hero = () => (
 
 const WorkExperience = () => (
     <Wrapper>
-        <h1 className="font-semibold text-2xl py-6 md:text-center md:text-4xl md:py-16 text-text-primary">
+        <h2 className="font-semibold text-2xl py-6 md:text-center md:text-4xl md:py-16 text-text-primary">
             Work Experience
-        </h1>
+        </h2>
         <div className="flex justify-center">
             <div className="grid grid-cols-1 gap-16 lg:w-1/2">
                 <WorkCard work={amperecloud()} key={amperecloud().title}/>
@@ -204,9 +204,9 @@ const WorkExperience = () => (
 
 const ResearchProjects = () => (
     <Wrapper>
-        <h1 className="font-semibold text-2xl py-6 md:text-center md:text-4xl md:py-16 text-text-primary">
+        <h2 className="font-semibold text-2xl py-6 md:text-center md:text-4xl md:py-16 text-text-primary">
             Research & AI/ML Experience
-        </h1>
+        </h2>
         <div className="flex justify-center">
             <div className="grid grid-cols-1 gap-16 lg:w-1/2">
                 {
@@ -221,9 +221,9 @@ const ResearchProjects = () => (
 
 const SoftwareProjects = () => (
     <Wrapper>
-        <h1 className="font-semibold text-2xl py-6 md:text-center md:text-4xl md:py-16 text-text-primary">
+        <h2 className="font-semibold text-2xl py-6 md:text-center md:text-4xl md:py-16 text-text-primary">
             Software Engineering Experience
-        </h1>
+        </h2>
         <div className="flex justify-center">
             <div className="grid grid-cols-1 gap-16 lg:w-1/2">
                 {
@@ -239,60 +239,60 @@ const SoftwareProjects = () => (
 const Education = () => (
     <Wrapper>
         <div className="md:text-center">
-            <h1 className="font-semibold text-4xl py-4 text-text-primary">
+            <h2 className="font-semibold text-4xl py-4 text-text-primary">
                 Education
-            </h1>
-            <h1 className="font-semibold text-2xl py-4 text-text-primary">
+            </h2>
+            <h3 className="font-semibold text-2xl py-4 text-text-primary">
                 EPFL - Bachelor of Computer Science
-            </h1>
-            <h1 className="font-semibold text-xl py-6 text-text-primary">
+            </h3>
+            <h4 className="font-semibold text-xl py-6 text-text-primary">
                 EPFL - Year 1 - Semester 1
-            </h1>
+            </h4>
             <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
                 {BA1List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
             </div>
 
-            <h1 className="font-semibold text-xl py-6 text-text-primary">
+            <h4 className="font-semibold text-xl py-6 text-text-primary">
                 EPFL - Year 1 - Semester 2
-            </h1>
+            </h4>
             <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
                 {BA2List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
             </div>
 
-            <h1 className="font-semibold text-xl py-6 text-text-primary">
+            <h4 className="font-semibold text-xl py-6 text-text-primary">
                 EPFL - Year 2 - Semester 3
-            </h1>
+            </h4>
             <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
                 {BA3List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
             </div>
 
-            <h1 className="font-semibold text-xl py-6 text-text-primary">
+            <h4 className="font-semibold text-xl py-6 text-text-primary">
                 EPFL - Year 2 - Semester 4
-            </h1>
+            </h4>
             <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
                 {BA4List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
             </div>
 
-            <h1 className="font-semibold text-xl py-6 text-text-primary">
+            <h4 className="font-semibold text-xl py-6 text-text-primary">
                 EPFL - Year 3 - Semester 5
-            </h1>
+            </h4>
             <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
                 {BA5List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
             </div>
 
-            <h1 className="font-semibold text-xl py-6 text-text-primary">
+            <h4 className="font-semibold text-xl py-6 text-text-primary">
                 EPFL - Year 3 - Semester 6
-            </h1>
+            </h4>
             <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
                 {BA6List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
             </div>
 
-            <h1 className="font-semibold text-2xl py-4 pt-12 text-text-primary">
+            <h3 className="font-semibold text-2xl py-4 pt-12 text-text-primary">
                 ETHZ - Master of Computer Science
-            </h1>
-            <h1 className="font-semibold text-xl py-6 text-text-primary">
+            </h3>
+            <h4 className="font-semibold text-xl py-6 text-text-primary">
                 ETHZ - Year 1 - Semester 1
-            </h1>
+            </h4>
             <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
                 {MA1List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
             </div>
@@ -306,23 +306,23 @@ const Education = () => (
             {/*</div>*/}
             {/*</Wrapper>*/}
 
-            <h1 className="font-semibold text-xl py-6 text-text-primary">
+            <h4 className="font-semibold text-xl py-6 text-text-primary">
                 ETHZ - Year 2 - Semester 2
-            </h1>
+            </h4>
             <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
                 {MA2List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
             </div>
 
-            <h1 className="font-semibold text-xl py-6 text-text-primary">
+            <h4 className="font-semibold text-xl py-6 text-text-primary">
                 ETHZ - Year 2 - Semester 3
-            </h1>
+            </h4>
             <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
                 {MA3List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
             </div>
 
-            <h1 className="font-semibold text-xl py-6 text-text-primary">
+            <h4 className="font-semibold text-xl py-6 text-text-primary">
                 ETHZ - Year 3 - Semester 4
-            </h1>
+            </h4>
             <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
                 {MA4List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
             </div>

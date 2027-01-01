@@ -1,4 +1,4 @@
-import { getPostContent, getPostMetadata } from '@/utils/blog/utils'
+import { getAllPostsMetadata, getPostContent, getPostMetadata } from '@/utils/blog/utils'
 
 import matter from 'gray-matter'
 import { format, parseISO } from 'date-fns';
@@ -8,6 +8,12 @@ import { MarkdownRenderer } from '@/components/markdown/MarkdownRenderer';
 import { Metadata } from 'next'
 import { IBlogPostMetadata } from '@/utils/interfaces';
 import { FULL_NAME } from '@/constants';
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+    return getAllPostsMetadata().map(({ slug }) => ({ slug }))
+}
 
 // Generate metadata for SEO
 interface IProps {
@@ -20,7 +26,7 @@ export async function generateMetadata(props: IProps): Promise<Metadata | undefi
     const currentPostMetaData: IBlogPostMetadata = getPostMetadata(params.slug)
     let title = currentPostMetaData.title
     let description = currentPostMetaData.summary
-    let url = `${process.env.WEBSITE_URL}/${currentPostMetaData.slug}`
+    let url = `${process.env.WEBSITE_URL}/blog/${currentPostMetaData.slug}`
 
     return {
 		title,
@@ -34,6 +40,10 @@ export async function generateMetadata(props: IProps): Promise<Metadata | undefi
 			description,
 			url,
 			type: 'article',
+			locale: 'en_IE',
+			publishedTime: currentPostMetaData.publishedAt,
+			authors: [FULL_NAME],
+			tags: currentPostMetaData.tags,
 			siteName: FULL_NAME,
 			images: [`${process.env.WEBSITE_URL}/website_thumbnail.png`],
 		},
@@ -58,20 +68,41 @@ const Blog: React.FC<IBlogProps> = async (props: IBlogProps) => {
 
 	const post: matter.GrayMatterFile<string> = getPostContent(slug)
 
+	const url = `${process.env.WEBSITE_URL}/blog/${slug}`
+	const person = {
+		'@type': 'Person',
+		'@id': `${process.env.WEBSITE_URL}/#person`,
+		name: FULL_NAME,
+		url: process.env.WEBSITE_URL,
+	}
+	const jsonLd = {
+		'@context': 'https://schema.org',
+		'@type': 'BlogPosting',
+		headline: post.data.title,
+		description: post.data.summary,
+		datePublished: post.data.publishedAt,
+		url,
+		mainEntityOfPage: url,
+		image: `${process.env.WEBSITE_URL}/website_thumbnail.png`,
+		inLanguage: 'en',
+		keywords: post.data.tags,
+		author: person,
+		publisher: person,
+	}
+
 	return (
-		<main>
+		<>
+			<script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd).replace(/</g, '\\u003c')}} />
 			<article>
 				<div className="container max-w-(--breakpoint-md) mx-auto pt-16 pb-8 px-8">
 					<div className="items-center flex flex-wrap">
 						<div className="w-full ml-auto mr-auto text-left no-underline">
 							<div className="text-center">
-								<h1 className="text-md text-text-secondary py-4">
-								</h1>
-								<h1 className="text-md text-text-secondary py-4">
-									{format(parseISO(post.data.publishedAt), 'MMMM dd, yyyy')}
+								<p className="text-md text-text-secondary pt-12 pb-4">
+									<time dateTime={post.data.publishedAt}>{format(parseISO(post.data.publishedAt), 'MMMM dd, yyyy')}</time>
 									{'   -   '}
 									{readingTime(post.content).text}
-								</h1>
+								</p>
 								<h1 className="text-4xl font-semibold pb-14 text-text-primary">
 									{post.data.title}
 								</h1>
@@ -82,7 +113,7 @@ const Blog: React.FC<IBlogProps> = async (props: IBlogProps) => {
 					</div>
 				</div>
 			</article>
-		</main>
+		</>
 	)
 }
 

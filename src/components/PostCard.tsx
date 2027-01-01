@@ -36,7 +36,7 @@ export default function PostCard(props: any) {
                     <div className="flex flex-row items-center justify-between font-sm text-sm">
                         <p>{format(parseISO(post.publishedAt), 'MMMM dd, yyyy')}</p>
                     </div>
-                    <div className="font-semibold py-2 text-2xl text-text-primary">{post.title}</div>
+                    <h2 className="font-semibold py-2 text-2xl text-text-primary">{post.title}</h2>
                     <p className="font-sm">{post.summary}</p>
                 </div>
             </TransitionLink>

@@ -81,6 +81,7 @@ export default function InitialLoader() {
   return (
     <div
       ref={containerRef}
+      data-initial-loader
       className="fixed inset-0 z-[60] bg-bg-base flex flex-col items-center justify-center"
     >
       <svg

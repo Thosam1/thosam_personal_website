@@ -50,6 +50,10 @@ export default function RootLayout({
 	return (
 		<html lang="en" className={tibetanFont.variable} suppressHydrationWarning>
 		<body>
+			{/* Without JS nothing removes the loader or fades cards in; exact match leaves the closed menu and rocket hidden */}
+			<noscript>
+				<style>{'[data-initial-loader]{display:none!important}[style="opacity:0"]{opacity:1!important}'}</style>
+			</noscript>
 			<ThemeProvider>
 				<PageTransitionProvider>
 					<SmoothScroll>
