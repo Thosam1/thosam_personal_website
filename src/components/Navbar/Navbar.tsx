@@ -109,7 +109,6 @@ const Navbar: React.FC = () => {
 			<nav className="flex justify-between items-center py-2 lg:py-6 px-8 w-full max-w-300">
 				<TransitionLink className="flex items-center cursor-pointer" href={'/'}>
             <div className="font-semibold items-center">
-              {/*{FULL_NAME}*/}
 				<Image
 					src="/home/tenzin_thosam_himalaya_m.svg"
 					alt="Tenzin Thosam"

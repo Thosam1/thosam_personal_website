@@ -9,7 +9,7 @@ Welcome to my personal website! This website serves as a platform to showcase my
 [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=Thosam1_thosam_personal_website&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=Thosam1_thosam_personal_website)
 
 <br />
-  <img src="./public/website_pic.png" alt="Website's thumbnail" width="800" max-height="450">
+  <img src="./public/website_thumbnail.png" alt="Website's thumbnail" width="800" max-height="450">
 <br />
 
 </div>
@@ -28,7 +28,7 @@ The main objectives of this project include:
 
 - **Portfolio:** Explore my projects and see what I've been working on.
 - **About Me:** Learn more about my background, skills, and interests.
-- **Resume:** Download my latest resume to get detailed information about my experience and qualifications.
+- **Resume:** Request my latest resume by email to get detailed information about my experience and qualifications.
 - **Contact:** Reach out to me directly via email or social media channels.
 - **Blog:** Check out my blog page where I write articles on various topics related to technology, computer science and life in general.
 
