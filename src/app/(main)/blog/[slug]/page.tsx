@@ -97,6 +97,7 @@ const Blog: React.FC<IBlogProps> = async (props: IBlogProps) => {
 	// The page shows its own table of contents, so the heading some posts reserve for it goes away.
 	const content = post.content.replace(/^# Table of contents$/m, '')
 	const headings = getHeadings(content)
+	const sections = headings.filter(({ level }) => level < 3)
 
 	return (
 		<article className="mx-auto max-w-3xl px-6 pb-16 pt-20">
@@ -105,11 +106,11 @@ const Blog: React.FC<IBlogProps> = async (props: IBlogProps) => {
 				<header className="pb-8">
 					<p className="text-sm">
 						<time dateTime={post.data.publishedAt}>{format(parseISO(post.data.publishedAt), 'MMMM d, yyyy')}</time>
-						{' · '}{readingTime(post.content).text}{' · '}{post.data.tags.join(', ')}
+						{' · '}{readingTime(post.content).text}{post.data.tags?.length > 0 && ` · ${post.data.tags.join(', ')}`}
 					</p>
 					<h1 className="pt-2 text-4xl font-bold leading-tight tracking-tight text-text-primary sm:text-5xl sm:leading-tight">{post.data.title}</h1>
 				</header>
-				<TableOfContents headings={headings.filter(({ level }) => level < 3)}/>
+				{sections.length > 0 && <TableOfContents headings={sections}/>}
 				<MarkdownRenderer content={content} headings={headings}/>
 			</div>
 			<Ending slug={slug}/>

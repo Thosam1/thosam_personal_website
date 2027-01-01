@@ -19,8 +19,13 @@ const resolveSrc = (src: string) => src.startsWith('./') ? `/blog/${src.slice(2)
 async function getImageSizes(content: string) {
     const sources = new Set([...content.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((match) => resolveSrc(match[1])).filter((src) => src.startsWith('/')))
     return Object.fromEntries(await Promise.all([...sources].map(async (src) => {
-        const { width, height } = await sharp(path.join(process.cwd(), 'public', decodeURIComponent(src.split('?')[0]))).metadata()
-        return [src, { width, height }]
+        try {
+            const { width, height } = await sharp(path.join(process.cwd(), 'public', decodeURIComponent(src.split('?')[0]))).metadata()
+            return [src, { width, height }]
+        } catch (error) {
+            console.warn(`No image size for ${src}:`, error)
+            return [src, {}]
+        }
     })))
 }
 
@@ -35,20 +40,21 @@ export async function MarkdownRenderer({ content, headings }: { content: string;
                 remarkPlugins={[remarkGfm]}
                 components={{
                     // Markdown levels render one tag lower, because the post title is the h1.
-                    h1: ({ node, children }) => <h2 id={idOf(node)} className="mb-4! mt-14! text-3xl!">{children}</h2>,
-                    h2: ({ node, children }) => <h3 id={idOf(node)} className="mb-3! mt-10! text-xl!">{children}</h3>,
-                    h3: ({ node, children }) => <h4 id={idOf(node)} className="mb-2! mt-8! text-lg!">{children}</h4>,
+                    h1: ({ node, ...props }) => <h2 className="mb-4! mt-14! text-3xl!" {...props} id={idOf(node) ?? props.id} />,
+                    h2: ({ node, ...props }) => <h3 className="mb-3! mt-10! text-xl!" {...props} id={idOf(node) ?? props.id} />,
+                    h3: ({ node, ...props }) => <h4 className="mb-2! mt-8! text-lg!" {...props} id={idOf(node) ?? props.id} />,
                     a: ({ href, children }) => <CustomLink href={href || '/'}>{children}</CustomLink>,
                     code: (props) => <CodeBlock {...props} />,
                     img: ({ src, alt }) => {
                         // Alt text can carry a size: "text|width|height"
                         const [text, width, height] = (alt ?? '').split('|')
                         const url = resolveSrc(String(src))
-                        return <img src={url} alt={text.trim()} loading="lazy" {...sizes[url]} style={{ width: width && `${width.trim()}px`, height: height ? `${height.trim()}px` : 'auto' }} className="mx-auto block rounded-md" />
+                        return <img src={url} alt={text.trim()} loading="lazy" {...sizes[url]} style={{ width: width ? `${width.trim()}px` : height && 'auto', height: height ? `${height.trim()}px` : 'auto' }} className="mx-auto block rounded-md" />
                     },
-                    // Posts write a caption as a table with the image in the header and the text below it.
+                    // Posts write a caption as a one-column table: the image in the header, the text below it.
                     table: ({ node, children }) => {
-                        const image = node && find(node as HtmlNode, 'img')
+                        const header = find(node as HtmlNode, 'tr')?.children?.filter(({ tagName }) => tagName === 'th') ?? []
+                        const image = header.length === 1 ? find(header[0], 'img') : undefined
                         if (!image) return <table>{children}</table>
                         const url = resolveSrc(String(image.properties?.src))
                         return (

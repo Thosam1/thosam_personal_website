@@ -16,13 +16,16 @@ const Links = ({ headings, active }: { headings: IHeading[]; active?: string }) 
 
 /** Beside the text on wide screens, folded above it on small ones. The parent needs `relative`. */
 export default function TableOfContents({ headings }: { headings: IHeading[] }) {
-    const [active, setActive] = useState(headings[0]?.id)
+    const [active, setActive] = useState<string | undefined>(headings[0]?.id)
     const listRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
+        // A clicked heading stops 32px from the top. The short section after it must not count yet.
         const update = () => {
-            const passed = headings.filter(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < innerHeight * 0.3)
-            setActive((passed.at(-1) ?? headings[0])?.id)
+            const passed = headings.filter(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < 100)
+            // The last sections can be too short to ever reach the top.
+            const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2
+            setActive((atEnd ? headings.at(-1) : passed.at(-1) ?? headings[0])?.id)
         }
         update()
         addEventListener('scroll', update, { passive: true })

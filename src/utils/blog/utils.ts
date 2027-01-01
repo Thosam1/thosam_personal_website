@@ -2,6 +2,8 @@ import fs from 'fs'
 import matter from 'gray-matter'
 import { IBlogPostMetadata } from '@/utils/interfaces';
 import path from 'path';
+import { fromMarkdown } from 'mdast-util-from-markdown';
+import { toString } from 'mdast-util-to-string';
 
 const BLOG_FOLDER_PATH = "data/blog"
 
@@ -48,16 +50,14 @@ const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9 -]/g, '')
 
 /** The headings of a post. Ids are unique, and `line` is where the heading stands in the markdown. */
 export function getHeadings(content: string): IHeading[] {
-    const seen = new Map<string, number>()
-    let inCodeBlock = false
-    return content.split('\n').flatMap((markdown, index) => {
-        if (markdown.startsWith('```')) inCodeBlock = !inCodeBlock
-        const match = inCodeBlock ? null : /^(#{1,3})\s+(.+)$/.exec(markdown)
-        if (!match) return []
-        const text = match[2].replace(/[*_`]/g, '').trim()
+    const ids = new Set<string>()
+    return fromMarkdown(content).children.flatMap((node) => {
+        if (node.type !== 'heading' || node.depth > 3 || !node.position) return []
+        const text = toString(node).trim()
         const slug = slugify(text)
-        const count = seen.get(slug) ?? 0
-        seen.set(slug, count + 1)
-        return [{ id: count ? `${slug}-${count}` : slug, level: match[1].length, line: index + 1, text }]
+        let id = slug
+        for (let count = 1; ids.has(id); count++) id = `${slug}-${count}`
+        ids.add(id)
+        return [{ id, level: node.depth, line: node.position.start.line, text }]
     })
 }
