@@ -1,24 +1,17 @@
-import {Wrapper} from '@/components/Wrapper';
-import softwareProjectsList from '../../../../data/portfolio/projects/softwareProjectsList';
-import researchProjectsList from '../../../../data/portfolio/projects/researchProjectsList';
-import Link from 'next/link';
+import { ReactNode } from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image'
-import {EMAIL_LINK, FULL_NAME} from '@/constants';
-import type {Metadata} from 'next';
+import Link from 'next/link';
+import { EMAIL_LINK, FULL_NAME } from '@/constants';
+import ExpandableRow from '@/components/ExpandableRow';
 import ProjectCard from '@/components/ProjectCard';
-import BA1List from '../../../../data/portfolio/education/BA1List';
-import CourseCard from '@/components/CourseCard';
-import BA2List from '../../../../data/portfolio/education/BA2List';
-import BA3List from '../../../../data/portfolio/education/BA3List';
-import BA4List from '../../../../data/portfolio/education/BA4List';
-import BA5List from '../../../../data/portfolio/education/BA5List';
-import BA6List from '../../../../data/portfolio/education/BA6List';
-import MA1List from '../../../../data/portfolio/education/MA1List';
-import MA2List from "../../../../data/portfolio/education/MA2List";
-import MA3List from "../../../../data/portfolio/education/MA3List";
-import MA4List from "../../../../data/portfolio/education/MA4List";
-import {amperecloud, adnovumInternship, privateTutor} from "../../../../data/portfolio/worksList";
-import WorkCard from "@/components/WorkCard";
+import Skills from '@/components/Skills';
+import CustomLink from '@/components/markdown/CustomLink';
+import worksList from '../../../../data/portfolio/worksList';
+import { COURSE_TOPICS, courseTopic, schoolsList, summerPrograms } from '../../../../data/portfolio/education/schoolsList';
+import IProject from '../../../../data/portfolio/projects/interface_project';
+import researchProjectsList from '../../../../data/portfolio/projects/researchProjectsList';
+import softwareProjectsList from '../../../../data/portfolio/projects/softwareProjectsList';
 
 const title = 'Portfolio | Thösam Norlha-Tsang'
 const description = 'Hello there 👋, this is my portfolio where you can learn more about my work'
@@ -47,209 +40,123 @@ export const metadata: Metadata = {
     },
 }
 
+const TAGLINE = 'AI/ML and software engineer. MSc Computer Science at ETH Zurich. Turning machine learning into software people can use.'
+
 export default function Portfolio() {
     return (
-        <>
-            <Hero/>
+        <div className="mx-auto max-w-3xl px-6 pb-20 pt-28">
+            <Hero />
+            <About />
             <WorkExperience />
-            <ResearchProjects />
-            <SoftwareProjects />
-            <Education/>
-        </>
+            <Education />
+            <Section title="Skills"><Skills /></Section>
+            <Projects title="Research & AI/ML Experience" projects={researchProjectsList()} />
+            <Projects title="Software Engineering Experience" projects={softwareProjectsList()} />
+        </div>
     )
 }
 
+const Section = ({ title, children }: { title: string; children: ReactNode }) => (
+    <section className="pt-14">
+        <h2 className="border-b border-border-default pb-3 text-xl font-semibold text-text-primary">{title}</h2>
+        {children}
+    </section>
+)
+
 const Hero = () => (
-    <div className="min-h-screen-md flex items-center justify-center px-8 pt-36 pb-8 lg:py-8">
-        <div className="max-w-300 lg:px-8 mx-auto">
-            <div className="items-center md:grid md:grid-cols-2 md:gap-12 xl:gap-32">
-                <div className="space-y-6 sm:space-y-8">
-                    <div className="space-y-6">
-                        <h1 className="font-bold text-3xl lg:text-4xl text-text-primary">
-                            Hi everyone 👋, I&apos;m Thösam
-                        </h1>
-
-                        <div className="font-light leading-loose space-y-6">
-                            <p>
-                                I am a computer science student at ETH Zurich with a profound enthusiasm for science and
-                                new technologies. My goal is to leverage my technical skills to make a significant, positive
-                                contribution to society. I believe our happiness depends on the well-being of those
-                                around us, guiding my life&apos;s goals beyond personal desires.
-                            </p>
-
-                            <p>
-                                I am always open to new opportunities and eager to connect with like-minded
-                                individuals.
-                                Let&apos;s collaborate and make the world a better place, one step at a time!
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <div className="flex justify-center md:justify-start pb-10 md:pb-0">
-                        <Link href={EMAIL_LINK} style={{marginRight: '16px'}}>
-                            <button type="button"
-                                    className="py-2 px-2 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-border-default bg-bg-elevated text-text-secondary shadow-xs hover:bg-bg-highlight disabled:opacity-50 disabled:pointer-events-none">
-                                Request CV
-                            </button>
-                        </Link>
-                        <Link href={EMAIL_LINK}>
-                            <button type="button"
-                                    className="py-2 px-2 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-border-default bg-bg-elevated text-text-secondary shadow-xs hover:bg-bg-highlight disabled:opacity-50 disabled:pointer-events-none">
-                                Contact me
-                            </button>
-                        </Link>
-                    </div>
-                </div>
-
-                <div className="flex items-center md:items-end flex-col">
-                    <Image
-                        src="/home/graduation_pic.webp"
-                        alt="EPFL Bachelor graduation"
-                        width={0}
-                        height={0}
-                        sizes="100vw"
-                        className="shadow-lg"
-                        style={{width: 'auto', maxHeight: '35rem'}}
-                        priority={true}
-                    />
-                    <p className="py-3 font-light text-sm text-text-secondary">Thösam Norlha-Tsang 2024</p>
-                </div>
-            </div>
+    <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4 sm:flex-nowrap sm:gap-x-10">
+        <div className="contents sm:block">
+            <h1 className="-mt-1 min-w-0 flex-1 text-4xl font-bold leading-tight tracking-tight text-text-primary sm:-mt-2 sm:text-5xl sm:leading-tight">
+                Hi, I&apos;m Thösam{' '}
+                <span className="whitespace-nowrap text-base font-normal tracking-normal text-text-secondary sm:text-lg">(@Thosam1)</span>
+            </h1>
+            <p className="order-last text-lg leading-relaxed sm:pt-3">{TAGLINE}</p>
         </div>
-    </div>
+        <Image
+            src="/home/portrait.webp"
+            alt={FULL_NAME}
+            width={240}
+            height={240}
+            priority
+            className="size-24 flex-none border border-border-default p-1 sm:size-32 dark:border-0 dark:p-0"
+        />
+    </header>
+)
+
+const AboutLink = ({ href, children }: { href: string; children: ReactNode }) => (
+    <Link href={href} className="font-semibold text-text-primary underline decoration-1 underline-offset-4 hover:text-accent">{children}</Link>
+)
+
+const About = () => (
+    <Section title="About">
+        <p className="hyphens-auto pt-5 leading-relaxed sm:text-justify">
+            I&apos;m a computer science master&apos;s student at <AboutLink href="https://ethz.ch/en.html">ETH Zurich</AboutLink>,
+            focused on machine learning, large language models and computer vision. Most recently, I was a software engineer
+            at <AboutLink href="https://www.amperecloud.com">Amperecloud</AboutLink> in Berlin, building microservices to
+            accelerate the transition to renewable energies. Before that, I researched ethical reasoning and alignment in
+            large language models at ETH&apos;s <AboutLink href="https://spcl.ethz.ch">SPCL</AboutLink> lab, and built Java
+            Spring Boot microservices at <AboutLink href="https://www.adnovum.com">Adnovum</AboutLink> in Zurich. As
+            an <AboutLink href="https://www.epfl.ch/en/">EPFL</AboutLink> alumnus, I want to use my technical skills to make a
+            positive contribution to society. Outside of work, I study Buddhist philosophy and write about what I learn,
+            from <AboutLink href="/blog/learning-how-to-read-tibetan">reading Tibetan</AboutLink> to
+            a <AboutLink href="/blog/summer-2024">summer in India</AboutLink>. Based in 🇨🇭 Switzerland.
+        </p>
+        <div className="flex gap-3 pt-5">
+            {['Request CV', 'Contact me'].map((label) => (
+                <a key={label} href={EMAIL_LINK} className="rounded-md border border-border-default bg-bg-elevated px-3 py-2 text-sm font-medium hover:bg-bg-highlight">{label}</a>
+            ))}
+        </div>
+    </Section>
 )
 
 const WorkExperience = () => (
-    <Wrapper>
-        <h2 className="font-semibold text-2xl py-6 md:text-center md:text-4xl md:py-16 text-text-primary">
-            Work Experience
-        </h2>
-        <div className="flex justify-center">
-            <div className="grid grid-cols-1 gap-16 lg:w-1/2">
-                <WorkCard work={amperecloud()} key={amperecloud().title}/>
-                <WorkCard work={adnovumInternship()} key={adnovumInternship().title}/>
-                <WorkCard work={privateTutor()} key={privateTutor().title}/>
-            </div>
-        </div>
-    </Wrapper>
-)
-
-const ResearchProjects = () => (
-    <Wrapper>
-        <h2 className="font-semibold text-2xl py-6 md:text-center md:text-4xl md:py-16 text-text-primary">
-            Research & AI/ML Experience
-        </h2>
-        <div className="flex justify-center">
-            <div className="grid grid-cols-1 gap-16 lg:w-1/2">
-                {
-                    researchProjectsList().map((item) =>
-                        <ProjectCard project={item} key={item.title}/>
-                    )
-                }
-            </div>
-        </div>
-    </Wrapper>
-)
-
-const SoftwareProjects = () => (
-    <Wrapper>
-        <h2 className="font-semibold text-2xl py-6 md:text-center md:text-4xl md:py-16 text-text-primary">
-            Software Engineering Experience
-        </h2>
-        <div className="flex justify-center">
-            <div className="grid grid-cols-1 gap-16 lg:w-1/2">
-                {
-                    softwareProjectsList().map((item) =>
-                        <ProjectCard project={item} key={item.title}/>
-                    )
-                }
-            </div>
-        </div>
-    </Wrapper>
+    <Section title="Work Experience">
+        {worksList.map(({ company, role, dates, logo, description }) => (
+            <ExpandableRow key={company + role} logo={logo} title={company} subtitle={role} dates={dates}>
+                <p>{description}</p>
+            </ExpandableRow>
+        ))}
+    </Section>
 )
 
 const Education = () => (
-    <Wrapper>
-        <div className="md:text-center">
-            <h2 className="font-semibold text-4xl py-4 text-text-primary">
-                Education
-            </h2>
-            <h3 className="font-semibold text-2xl py-4 text-text-primary">
-                EPFL - Bachelor of Computer Science
-            </h3>
-            <h4 className="font-semibold text-xl py-6 text-text-primary">
-                EPFL - Year 1 - Semester 1
-            </h4>
-            <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
-                {BA1List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
+    <Section title="Education">
+        {schoolsList.map(({ name, degree, dates, url, logo, courses }) => (
+            <ExpandableRow key={name} logo={logo} title={name} subtitle={`${degree} · ${courses.length} courses`} dates={dates}>
+                <div className="space-y-5">
+                    {COURSE_TOPICS.map((topic) => ({ topic, list: courses.filter((course) => courseTopic(course) === topic) }))
+                        .filter(({ list }) => list.length > 0)
+                        .map(({ topic, list }) => (
+                            <div key={topic}>
+                                <h4 className="mb-2 text-sm font-semibold text-text-primary">{topic}</h4>
+                                <ul className="flex flex-wrap gap-2">
+                                    {list.map(({ code, name }) => <li key={code} className="rounded-md bg-bg-highlight px-2.5 py-1 text-xs font-normal">{name}</li>)}
+                                </ul>
+                            </div>
+                        ))}
+                    <CustomLink href={url}>{`Visit ${name}`}</CustomLink>
+                </div>
+            </ExpandableRow>
+        ))}
+        <ExpandableRow logo="/portfolio/logos/india.webp" title="Buddhist philosophy and Tibetan studies" subtitle="Two summers in India" dates="2024, 2025">
+            <div className="space-y-5">
+                {summerPrograms.map(({ school, place, dates, description }) => (
+                    <div key={school}>
+                        <h4 className="text-sm font-semibold text-text-primary">{school}</h4>
+                        <p className="text-sm">{place} · {dates}</p>
+                        <p className="pt-1">{description}</p>
+                    </div>
+                ))}
+                <CustomLink href="/blog/summer-2024">Read blog post</CustomLink>
             </div>
+        </ExpandableRow>
+    </Section>
+)
 
-            <h4 className="font-semibold text-xl py-6 text-text-primary">
-                EPFL - Year 1 - Semester 2
-            </h4>
-            <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
-                {BA2List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
-            </div>
-
-            <h4 className="font-semibold text-xl py-6 text-text-primary">
-                EPFL - Year 2 - Semester 3
-            </h4>
-            <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
-                {BA3List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
-            </div>
-
-            <h4 className="font-semibold text-xl py-6 text-text-primary">
-                EPFL - Year 2 - Semester 4
-            </h4>
-            <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
-                {BA4List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
-            </div>
-
-            <h4 className="font-semibold text-xl py-6 text-text-primary">
-                EPFL - Year 3 - Semester 5
-            </h4>
-            <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
-                {BA5List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
-            </div>
-
-            <h4 className="font-semibold text-xl py-6 text-text-primary">
-                EPFL - Year 3 - Semester 6
-            </h4>
-            <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
-                {BA6List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
-            </div>
-
-            <h3 className="font-semibold text-2xl py-4 pt-12 text-text-primary">
-                ETHZ - Master of Computer Science
-            </h3>
-            <h4 className="font-semibold text-xl py-6 text-text-primary">
-                ETHZ - Year 1 - Semester 1
-            </h4>
-            <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
-                {MA1List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
-            </div>
-
-            <h4 className="font-semibold text-xl py-6 text-text-primary">
-                ETHZ - Year 2 - Semester 2
-            </h4>
-            <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
-                {MA2List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
-            </div>
-
-            <h4 className="font-semibold text-xl py-6 text-text-primary">
-                ETHZ - Year 2 - Semester 3
-            </h4>
-            <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
-                {MA3List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
-            </div>
-
-            <h4 className="font-semibold text-xl py-6 text-text-primary">
-                ETHZ - Year 3 - Semester 4
-            </h4>
-            <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
-                {MA4List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
-            </div>
+const Projects = ({ title, projects }: { title: string; projects: IProject[] }) => (
+    <Section title={title}>
+        <div className="grid items-start gap-5 pt-5 sm:grid-cols-2">
+            {projects.map((project) => <ProjectCard project={project} key={project.title} />)}
         </div>
-    </Wrapper>
+    </Section>
 )

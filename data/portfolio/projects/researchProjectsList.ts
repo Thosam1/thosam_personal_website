@@ -14,7 +14,8 @@ export default function researchProjectsList(): IProject[] {
             ],
             images: [
                 '/portfolio/projects/bandits.png'
-            ]
+            ],
+            imagePosition: 'object-center'
         },
         {
             title: 'Leveraging LLM Ensembles for Robust Sentiment Classification',

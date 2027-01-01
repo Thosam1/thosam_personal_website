@@ -26,7 +26,7 @@ Blog posts use dynamic routing: `(main)/blog/[slug]/page.tsx`
 
 All content is file-based with no external CMS:
 - **Blog posts** — Markdown files in `data/blog/` with YAML frontmatter (title, publishedAt, summary, tags, seo). Parsed by `gray-matter` in `src/utils/blog/utils.ts`.
-- **Portfolio data** — TypeScript files in `data/portfolio/` (work experience, projects by category, courses by semester BA1–BA6/MA1–MA4)
+- **Portfolio data** — TypeScript files in `data/portfolio/` (`worksList.ts`, projects by category, `education/schoolsList.ts` with courses by semester BA1–BA6/MA1–MA4). Skills live in `src/components/Skills.tsx` because they need icon components
 
 ### Key Utilities
 
