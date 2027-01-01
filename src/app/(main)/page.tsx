@@ -98,7 +98,7 @@ const AboutLink = ({ href, children }: { href: string; children: ReactNode }) =>
 
 const About = () => (
     <Section title="About">
-        <p className="hyphens-auto pt-5 leading-relaxed sm:text-justify">
+        <p className="pt-5 leading-relaxed">
             I&apos;m a computer science master&apos;s student at <AboutLink href="https://ethz.ch/en.html">ETH Zurich</AboutLink>,
             focused on machine learning, large language models and computer vision. Most recently, I was a software engineer
             at <AboutLink href="https://www.amperecloud.com">Amperecloud</AboutLink> in Berlin, building microservices to

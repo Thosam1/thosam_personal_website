@@ -140,8 +140,8 @@ const Ending = ({ slug }: { slug: string }) => {
 			</div>
 			{/* No prefetch: preloading a post also downloads its images. */}
 			<nav aria-label="More posts" className="grid gap-4 sm:grid-cols-2">
-				{older && <Link href={`/blog/${older.slug}`} prefetch={false} className={box}><span className="flex items-center gap-1 text-sm"><FiArrowLeft aria-hidden/> Previous</span><span className={title}>{older.title}</span></Link>}
-				{newer && <Link href={`/blog/${newer.slug}`} prefetch={false} className={`${box} text-right sm:col-start-2`}><span className="flex items-center justify-end gap-1 text-sm">Next <FiArrowRight aria-hidden/></span><span className={title}>{newer.title}</span></Link>}
+				{older && <Link href={`/blog/${older.slug}`} prefetch={false} className={box}><span className="flex items-center gap-1 text-sm"><FiArrowLeft data-arrow="left" aria-hidden/> Previous</span><span className={title}>{older.title}</span></Link>}
+				{newer && <Link href={`/blog/${newer.slug}`} prefetch={false} className={`${box} text-right sm:col-start-2`}><span className="flex items-center justify-end gap-1 text-sm">Next <FiArrowRight data-arrow="right" aria-hidden/></span><span className={title}>{newer.title}</span></Link>}
 			</nav>
 		</footer>
 	)

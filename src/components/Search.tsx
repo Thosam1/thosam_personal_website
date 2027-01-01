@@ -3,7 +3,6 @@
 import { KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { FiSearch, FiX } from 'react-icons/fi'
-import { getLenis } from '@/components/SmoothScroll'
 import type { ISearchItem } from '@/utils/search'
 import { simplify } from '@/utils/slugify'
 
@@ -58,11 +57,7 @@ export default function Search({ items, open, setOpen }: Readonly<ISearch>) {
         const dialog = dialogRef.current
         if (!open || !dialog) return
         dialog.showModal()
-        getLenis()?.stop()
-        return () => {
-            getLenis()?.start()
-            dialog.close()
-        }
+        return () => dialog.close()
     }, [open])
 
     useEffect(() => { moveFocus(openRow(location.hash)) }, [pathname])
@@ -98,9 +93,7 @@ function Panel({ items, close }: Readonly<{ items: ISearchItem[]; close: () => v
         const target = openRow(`#${hash}`)
         // After the window has closed, because the page stands still until then
         if (target) requestAnimationFrame(() => {
-            const lenis = getLenis()
-            if (lenis) lenis.scrollTo(target)
-            else target.scrollIntoView()
+            target.scrollIntoView()
             moveFocus(target)
         })
     }
@@ -135,7 +128,7 @@ function Panel({ items, close }: Readonly<{ items: ISearchItem[]; close: () => v
                 />
                 <button type="button" onClick={close} aria-label="Close" className="-mr-3 flex size-11 flex-none cursor-pointer items-center justify-center text-lg hover:text-accent focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent lg:hidden"><FiX aria-hidden /></button>
             </div>
-            <ul ref={listRef} id="search-results" role="listbox" aria-label="Results" data-lenis-prevent className="max-h-[35svh] sm:max-h-[min(24rem,50vh)] overflow-y-auto overscroll-contain p-2">
+            <ul ref={listRef} id="search-results" role="listbox" aria-label="Results" className="max-h-[35svh] sm:max-h-[min(24rem,50vh)] overflow-y-auto overscroll-contain p-2">
                 {results.map((item, index) => (
                     <li
                         key={item.href}

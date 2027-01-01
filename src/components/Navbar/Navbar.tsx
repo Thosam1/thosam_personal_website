@@ -6,11 +6,11 @@ import { useTheme } from 'next-themes';
 import { FiSearch, FiSun, FiMoon } from 'react-icons/fi';
 import Link from 'next/link';
 import { gsap, prefersReducedMotion } from '@/animations/gsapAnimations';
-import { getLenis } from '@/components/SmoothScroll';
 import Search from '@/components/Search';
 import type { ISearchItem } from '@/utils/search';
 
-const ICON_BUTTON = 'p-3 rounded-lg hover:bg-bg-highlight cursor-pointer focus-visible:outline-2 focus-visible:outline-accent'
+// Only scale: a transition on everything would slow down the spin of the theme button
+const ICON_BUTTON = 'p-3 rounded-lg transition-[scale] duration-150 motion-safe:active:scale-94 hover:bg-bg-highlight cursor-pointer focus-visible:outline-2 focus-visible:outline-accent'
 
 const Navbar: React.FC<{ searchItems: ISearchItem[] }> = ({ searchItems }) => {
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -33,13 +33,11 @@ const Navbar: React.FC<{ searchItems: ISearchItem[] }> = ({ searchItems }) => {
 		const covered = document.querySelectorAll<HTMLElement>('main, main ~ :is(div, section, footer)');
 		covered.forEach((element) => { element.inert = true; });
 		document.body.style.overflow = 'hidden';
-		getLenis()?.stop();
 		return () => {
 			removeEventListener('keydown', closeOnEscape);
 			wide.removeEventListener('change', close);
 			covered.forEach((element) => { element.inert = false; });
 			document.body.style.overflow = '';
-			getLenis()?.start();
 		};
 	}, [isNavOpen]);
 

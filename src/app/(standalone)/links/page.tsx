@@ -39,7 +39,7 @@ export default function LinksPage() {
 }
 
 function Row({ href, title, text, children }: Readonly<{ href: string; title: string; text: string; children?: ReactNode }>) {
-    const Arrow = href.startsWith('/') ? FiArrowRight : FiArrowUpRight
+    const [Arrow, direction] = href.startsWith('/') ? [FiArrowRight, 'right'] : [FiArrowUpRight, 'up']
     return (
         // No prefetch: preloading a post also downloads its images
         <Link href={href} prefetch={false} className={STYLE}>
@@ -48,7 +48,7 @@ function Row({ href, title, text, children }: Readonly<{ href: string; title: st
                 <span className="block font-semibold text-text-primary transition-colors group-hover:text-accent">{title}</span>
                 <span className="block text-sm">{text}</span>
             </span>
-            <Arrow aria-hidden className="flex-none text-lg transition-colors group-hover:text-accent" />
+            <Arrow data-arrow={direction} aria-hidden className="flex-none text-lg group-hover:text-accent" />
         </Link>
     )
 }

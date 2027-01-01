@@ -3,7 +3,6 @@ import './globals.css';
 import { FULL_NAME } from '@/constants';
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ThemeProvider } from '@/components/ThemeProvider'
-import SmoothScroll from '@/components/SmoothScroll'
 import InitialLoader from '@/components/InitialLoader'
 
 /* Default SEO */
@@ -46,10 +45,8 @@ export default function RootLayout({
 				<style>{'[data-initial-loader]{display:none!important}[data-clamp]{-webkit-line-clamp:none!important}[data-clamp]+button{display:none!important}'}</style>
 			</noscript>
 			<ThemeProvider>
-				<SmoothScroll>
-					<InitialLoader/>
-					{children}
-				</SmoothScroll>
+				<InitialLoader/>
+				{children}
 			</ThemeProvider>
 			<SpeedInsights/>
 		</body>

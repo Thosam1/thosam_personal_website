@@ -50,7 +50,7 @@ export default function TableOfContents({ headings }: { headings: IHeading[] }) 
             <div className="absolute inset-y-0 left-full hidden w-56 xl:block">
                 <nav aria-label="Table of contents" className="sticky top-10">
                     <p className="pb-3 text-sm font-semibold text-text-primary">Table of contents</p>
-                    <div ref={listRef} data-lenis-prevent className="relative max-h-[calc(100dvh-9rem)] overflow-y-auto"><Links headings={headings} active={active} /></div>
+                    <div ref={listRef} className="relative max-h-[calc(100dvh-9rem)] overflow-y-auto"><Links headings={headings} active={active} /></div>
                 </nav>
             </div>
         </>

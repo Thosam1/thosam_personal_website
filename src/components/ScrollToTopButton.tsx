@@ -2,7 +2,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { FaRocket } from "react-icons/fa";
 import { gsap, prefersReducedMotion } from "@/animations/gsapAnimations";
-import { getLenis } from "@/components/SmoothScroll";
 
 const RING_RADIUS = 25;
 const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
@@ -167,12 +166,7 @@ const ScrollToTopButton: React.FC = () => {
 			},
 		});
 
-		const lenis = getLenis();
-		if (lenis) {
-			lenis.scrollTo(0, { duration: 1.2 });
-		} else {
-			window.scrollTo({ top: 0, behavior: "smooth" });
-		}
+		window.scrollTo({ top: 0, behavior: "smooth" });
 	}, [appear]);
 
 	return (
