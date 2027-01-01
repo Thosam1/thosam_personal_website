@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { FiChevronDown } from 'react-icons/fi'
+import { prefersReducedMotion } from '@/animations/gsapAnimations'
 import type { IHeading } from '@/utils/blog/utils'
 
 const Links = ({ headings, active }: { headings: IHeading[]; active?: string }) => (
@@ -13,6 +14,25 @@ const Links = ({ headings, active }: { headings: IHeading[]; active?: string }) 
         ))}
     </ul>
 )
+
+/** From a standstill the marker first pulls back a little, like a run-up. While someone scrolls fast, it only glides, so it never lags behind. */
+function moveMarker(marker: HTMLElement, top: number, height: number) {
+    const now = getComputedStyle(marker)
+    const from = parseFloat(now.translate.split(' ')[1]) || 0
+    const start = { translate: `0 ${from}px`, height: now.height }
+    const end = { translate: `0 ${top}px`, height: `${height}px` }
+    const running = marker.getAnimations()
+    running.forEach((animation) => animation.cancel())
+    Object.assign(marker.style, end)
+    if (from === top || prefersReducedMotion()) return
+
+    if (running.length > 0) marker.animate([start, end], { duration: 250, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' })
+    else marker.animate([
+        { ...start, easing: 'cubic-bezier(0.3, 0, 0.4, 1)' },
+        { ...start, translate: `0 ${from - 4 * Math.sign(top - from)}px`, offset: 0.4, easing: 'cubic-bezier(0.6, 0, 0.1, 1)' },
+        end,
+    ], 420)
+}
 
 /** Beside the text on wide screens, folded above it on small ones. The parent needs `relative`. */
 export default function TableOfContents({ headings }: { headings: IHeading[] }) {
@@ -33,14 +53,13 @@ export default function TableOfContents({ headings }: { headings: IHeading[] }) 
         return () => removeEventListener('scroll', update)
     }, [headings])
 
-    // The marker glides to the section, and a long list scrolls by itself, so it stays in view.
+    // The marker moves to the section, and a long list scrolls by itself, so it stays in view.
     useEffect(() => {
         const list = listRef.current
         const link = list?.querySelector<HTMLElement>('[aria-current]')
         if (!list || !link || !markerRef.current) return
         list.scrollTop = link.offsetTop - list.clientHeight / 2
-        markerRef.current.style.translate = `0 ${link.offsetTop}px`
-        markerRef.current.style.height = `${link.offsetHeight}px`
+        moveMarker(markerRef.current, link.offsetTop, link.offsetHeight)
     }, [active])
 
     return (
@@ -54,7 +73,7 @@ export default function TableOfContents({ headings }: { headings: IHeading[] }) 
             <div className="absolute inset-y-0 left-full hidden w-56 xl:block">
                 <nav aria-label="Table of contents" className="sticky top-10">
                     <p className="pb-3 text-sm font-semibold text-text-primary">Table of contents</p>
-                    <div ref={listRef} className="relative max-h-[calc(100dvh-9rem)] overflow-y-auto"><Links headings={headings} active={active} /><span ref={markerRef} aria-hidden className="absolute left-0 top-0 w-0.5 bg-accent duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:transition-[translate,height]" /></div>
+                    <div ref={listRef} className="relative max-h-[calc(100dvh-9rem)] overflow-y-auto"><Links headings={headings} active={active} /><span ref={markerRef} aria-hidden className="absolute left-0 top-0 w-0.5 bg-accent" /></div>
                 </nav>
             </div>
         </>
