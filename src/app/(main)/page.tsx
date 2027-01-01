@@ -9,6 +9,7 @@ import ProjectCard from '@/components/ProjectCard';
 import Skills from '@/components/Skills';
 import SocialLinks from '@/components/SocialLinks';
 import ArrowLink from '@/components/ArrowLink';
+import volunteeringList from '../../../data/portfolio/volunteeringList';
 import worksList from '../../../data/portfolio/worksList';
 import { COURSE_TOPICS, courseTopic, schoolsList, summerPrograms } from '../../../data/portfolio/education/schoolsList';
 import IProject from '../../../data/portfolio/projects/interface_project';
@@ -50,6 +51,7 @@ export default function Home() {
             <LatestVideos />
             <WorkExperience />
             <Education />
+            <Volunteering />
             <Section title="Skills"><Skills /></Section>
             <Projects title="Research & AI/ML Experience" projects={researchProjectsList()} />
             <Projects title="Software Engineering Experience" projects={softwareProjectsList()} />
@@ -145,6 +147,19 @@ const Education = () => (
                 <ArrowLink href="/blog/summer-2024">Read blog post</ArrowLink>
             </div>
         </ExpandableRow>
+    </Section>
+)
+
+const Volunteering = () => (
+    <Section title="Volunteering">
+        {volunteeringList.map(({ company, role, dates, logo, description, url }) => (
+            <ExpandableRow key={company + role} logo={logo} title={company} subtitle={role} dates={dates}>
+                <div className="space-y-5">
+                    <p>{description}</p>
+                    <ArrowLink href={url}>{`Visit ${company}`}</ArrowLink>
+                </div>
+            </ExpandableRow>
+        ))}
     </Section>
 )
 

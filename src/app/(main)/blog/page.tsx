@@ -36,7 +36,7 @@ export default function Blog() {
 
 	return (
 		<div className="mx-auto max-w-3xl px-6 pb-16 pt-20">
-			<h1 className="pb-10 text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl">Writing</h1>
+			<h1 className="pb-10 text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl">Writings</h1>
 			<ul className="border-t border-border-default">
 				{posts.map(({ slug, title, publishedAt }) => (
 					<li key={slug} className="border-b border-border-default">

@@ -31,7 +31,7 @@ Next.js 16 App Router personal portfolio/blog site using TypeScript and React 19
 ### Routing (src/app/)
 
 Two route groups provide different layouts:
-- `(main)/` — Pages with Navbar, Newsletter, Footer, and ScrollToTopButton (home, blog). The menu calls the blog "Writing", its address is `/blog`. The home page is the portfolio, and `/portfolio` redirects to it
+- `(main)/` — Pages with Navbar, Newsletter, Footer, and ScrollToTopButton (home, blog). The menu calls the blog "Writings", its address is `/blog`. The home page is the portfolio, and `/portfolio` redirects to it
 - `(standalone)/` — Minimal layout for standalone pages (links)
 
 Blog posts use dynamic routing: `(main)/blog/[slug]/page.tsx`
@@ -40,7 +40,7 @@ Blog posts use dynamic routing: `(main)/blog/[slug]/page.tsx`
 
 All content is file-based with no external CMS:
 - **Blog posts** — Markdown files in `data/blog/` with YAML frontmatter (title, publishedAt, summary, tags, seo). Parsed by `gray-matter` in `src/utils/blog/utils.ts`.
-- **Portfolio data** — TypeScript files in `data/portfolio/` (`worksList.ts`, projects by category, `education/schoolsList.ts` with courses by semester BA1–BA6/MA1–MA4). Skills live in `src/components/Skills.tsx` because they need icon components
+- **Portfolio data** — TypeScript files in `data/portfolio/` (`worksList.ts`, `volunteeringList.ts`, projects by category, `education/schoolsList.ts` with courses by semester BA1–BA6/MA1–MA4). Skills live in `src/components/Skills.tsx` because they need icon components
 
 ### Key Utilities
 

@@ -41,7 +41,7 @@ const links = [
   },
   {
     id: 2,
-    title: 'Blog',
+    title: 'Writings',
     subtitle: 'Read my latest articles',
     url: '/blog',
     icon: null,

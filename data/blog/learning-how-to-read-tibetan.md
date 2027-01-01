@@ -10,7 +10,7 @@ seo: "Learning how to read Tibetan, my personal notes"
 
 This goal of learning how to read Tibetan came from my need to find who I really am. I want to go back to my roots, to feel closer to my ancestors. For this, it is essential for me to understand Tibetan and more importantly how to read in that language. Growing up in Switzerland, I only learned how to speak Tibetan thanks to my parents, they are the main reason why I can speak the language, for this I am grateful for them.
 
-Other than learning the language because I am Tibetan, I would like to study Buddhism. I have spent some time learning Buddhist concepts on my own in English. However, I came to the realization that the English language do not provide accurate translations of concepts and words that are found in Buddhism. Therefore, in order to learn more about Buddhism and progress on the path, it is essential to learn Tibetan. Why ? Because Tibetans have preserved the Dharma. Everything has been translated in Tibetan, along with commentaries from many Buddhist scholars on the Dharma. Therefore, I see learning the language (speaking, reading, writing) as a necessity to study Buddhism. The other option would be to study Sanskrit.
+Other than learning the language because I am Tibetan, I would like to study Buddhism. I have spent some time learning Buddhist concepts on my own in English. However, I came to the realization that the English language does not provide accurate translations of concepts and words that are found in Buddhism. Therefore, in order to learn more about Buddhism and progress on the path, it is essential to learn Tibetan. Why ? Because Tibetans have preserved the Dharma. Everything has been translated in Tibetan, along with commentaries from many Buddhist scholars on the Dharma. Therefore, I see learning the language (speaking, reading, writing) as a necessity to study Buddhism. The other option would be to study Sanskrit.
 
 - If the images do not render, you can check my Notion page here:
 
@@ -55,7 +55,7 @@ For a textbook, I think this one is pretty good:
 
 ![Untitled](./blog/learning-how-to-read-tibetan/Untitled%202.webp)
 
-→ when the suffixe is one of: ད - ན - ལ - ས
+→ when the suffix is one of: ད - ན - ལ - ས
 
 “a” becomes → “eee”
 
@@ -128,7 +128,7 @@ khön
 
 ![Untitled](./blog/learning-how-to-read-tibetan/Untitled%208.webp)
 
-tcha, ta and tsa pronounciations do not change because they are “masculine”
+tcha, ta and tsa pronunciations do not change because they are “masculine”
 
 ---
 
@@ -375,7 +375,7 @@ ta (normal), da, pa, ba, ***lha***
 
 ![Untitled](./blog/learning-how-to-read-tibetan/Untitled%2041.webp)
 
-→ the prefix doesn’t change the pronounciation
+→ the prefix doesn’t change the pronunciation
 
 ## Superfix - sa (11)
 
@@ -509,7 +509,7 @@ tra, trha, traa
 
 ma (up), sa (normal), rhha
 
-→ side note, i don’t think tha is a part of it, leaving only 11 letters !
+→ side note, I don’t think tha is a part of it, leaving only 11 letters !
 
 ### + Suffixes + 2nd Suffixes
 
@@ -627,7 +627,7 @@ la (up), da (paao saa lata da !!!), la (up),
 
 - with superfix la → no subjoin
 - with superfix ra → no ra subjoin possible
-- with any superifx → no la subjoin possible
+- with any superfix → no la subjoin possible
 
 # Superfix ra + Subjoin ya (3)
 
@@ -655,7 +655,7 @@ kya, gya, tcha, dja, gna (up)
 
 # Superfix sa + Subjoin ra (6)
 
-- Episode 50: [https://www.youtube.com/watch?v=HcAZ380roT4](https://www.youtube.com/watch?v=HcAZ380roT4)
+- Episode 50: [https://www.youtube.com/watch?v=8M3DSxvrQ0E](https://www.youtube.com/watch?v=8M3DSxvrQ0E)
 
 ![Untitled](./blog/learning-how-to-read-tibetan/Untitled%20107.webp)
 
@@ -684,7 +684,7 @@ The best way to become faster at reading is to read, obviously. Here are some ti
 - Practice reading syllable by syllable fast. The correct sound should come out as soon as you see a syllable. By practicing reading you will eventually become better and faster at reading.
 
 - The basic step reading should be like this:
-    1. reading the prefix. If a gochen (superfix) is present, skip the prefix and look at the gochen. In that case, the prefix will not influence the pronunciation).
+    1. reading the prefix. If a gochen (superfix) is present, skip the prefix and look at the gochen. In that case, the prefix will not influence the pronunciation.
     2. look if there is a subjoin letter below
     3. look at accent 
     4. look at the suffix
