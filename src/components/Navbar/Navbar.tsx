@@ -29,11 +29,15 @@ const Navbar: React.FC<{ searchItems: ISearchItem[] }> = ({ searchItems }) => {
 		const wide = window.matchMedia('(min-width: 64rem)');
 		addEventListener('keydown', closeOnEscape);
 		wide.addEventListener('change', close);
+		// Keyboard and screen readers must not reach the covered page
+		const covered = document.querySelectorAll<HTMLElement>('main, main ~ :is(div, section, footer)');
+		covered.forEach((element) => { element.inert = true; });
 		document.body.style.overflow = 'hidden';
 		getLenis()?.stop();
 		return () => {
 			removeEventListener('keydown', closeOnEscape);
 			wide.removeEventListener('change', close);
+			covered.forEach((element) => { element.inert = false; });
 			document.body.style.overflow = '';
 			getLenis()?.start();
 		};
@@ -92,10 +96,6 @@ const Navbar: React.FC<{ searchItems: ISearchItem[] }> = ({ searchItems }) => {
 			{/* Mobile menu. Always rendered, so it can fade out too */}
 			<div
 				id="mobile-menu"
-				// Tabbing past the last link must not end on the covered page
-				onBlur={({ currentTarget, relatedTarget }) => {
-					if (relatedTarget && relatedTarget !== menuButtonRef.current && !currentTarget.contains(relatedTarget)) setIsNavOpen(false);
-				}}
 				className={`fixed inset-x-0 top-0 z-10 flex h-dvh flex-col items-center justify-center bg-bg-base text-text-primary transition-[opacity,visibility] duration-150 lg:hidden ${isNavOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}
 			>
 				{NAV_LINKS.map((link) => (

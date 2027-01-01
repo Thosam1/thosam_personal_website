@@ -20,6 +20,14 @@ function openRow(hash: string) {
     return target
 }
 
+/** The keyboard and screen readers go on from the result, not from the search button. */
+function moveFocus(target: HTMLElement | null) {
+    if (!target) return
+    target.tabIndex = -1
+    target.style.outline = 'none'
+    target.focus({ preventScroll: true })
+}
+
 function find(items: ISearchItem[], query: string) {
     const split = (text: string) => simplify(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
     const wanted = split(query)
@@ -57,7 +65,7 @@ export default function Search({ items, open, setOpen }: Readonly<ISearch>) {
         }
     }, [open])
 
-    useEffect(() => { openRow(location.hash) }, [pathname])
+    useEffect(() => { moveFocus(openRow(location.hash)) }, [pathname])
 
     return (
         <dialog
@@ -93,10 +101,7 @@ function Panel({ items, close }: Readonly<{ items: ISearchItem[]; close: () => v
             const lenis = getLenis()
             if (lenis) lenis.scrollTo(target)
             else target.scrollIntoView()
-            // The keyboard and screen readers go on from here, not from the search button
-            target.tabIndex = -1
-            target.style.outline = 'none'
-            target.focus({ preventScroll: true })
+            moveFocus(target)
         })
     }
 

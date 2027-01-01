@@ -11,7 +11,7 @@ const SVG_WIDTH = 500
 const SVG_HEIGHT = 80
 
 // Runs before the first paint, so returning visitors and people without animations never see the cover (globals.css)
-const SKIP = `try{if(localStorage.getItem('visited')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.visited=''}catch{}`
+const SKIP = `try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('visited'))document.documentElement.dataset.visited=''}catch{}`
 
 /** The greeting on someone's first visit. */
 export default function InitialLoader() {

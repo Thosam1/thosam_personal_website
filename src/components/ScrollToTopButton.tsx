@@ -51,19 +51,24 @@ const ScrollToTopButton: React.FC = () => {
 		};
 	}, []);
 
-	// Enter and leave while scrolling by hand. autoAlpha also makes the hidden button unclickable.
+	// autoAlpha also makes the hidden button unclickable
+	const appear = useCallback(() => {
+		gsap.fromTo(containerRef.current,
+			{ y: prefersReducedMotion() ? 0 : 40, autoAlpha: 0, scale: 1 },
+			{ y: 0, autoAlpha: 1, duration: 0.4, ease: "power2.out", overwrite: true }
+		);
+	}, []);
+
+	// Enter and leave while scrolling by hand
 	useEffect(() => {
 		if (!containerRef.current || isAnimating.current) return;
 		gsap.killTweensOf(containerRef.current);
 		if (isVisible) {
-			gsap.fromTo(containerRef.current,
-				{ y: prefersReducedMotion() ? 0 : 40, autoAlpha: 0, scale: 1 },
-				{ y: 0, autoAlpha: 1, duration: 0.4, ease: "power2.out" }
-			);
+			appear();
 		} else {
 			gsap.to(containerRef.current, { autoAlpha: 0, duration: 0.2 });
 		}
-	}, [isVisible]);
+	}, [isVisible, appear]);
 
 	// Hover animations — target buttonRef (ring stays static)
 	const handleMouseEnter = useCallback(() => {
@@ -120,6 +125,8 @@ const ScrollToTopButton: React.FC = () => {
 	// Click: fly up animation, then scroll — target containerRef
 	const scrollToTop = useCallback(() => {
 		if (!containerRef.current) return;
+		// The button disappears, so the keyboard goes on from the top too
+		document.querySelector<HTMLElement>("header a")?.focus({ preventScroll: true });
 		if (prefersReducedMotion()) return window.scrollTo({ top: 0 });
 		isAnimating.current = true;
 
@@ -148,6 +155,8 @@ const ScrollToTopButton: React.FC = () => {
 			ease: "power2.in",
 			onComplete: () => {
 				isAnimating.current = false;
+				// Someone who stopped the ride halfway gets the rocket back
+				gsap.delayedCall(0.6, () => { if (buttonRef.current && window.scrollY > 100) appear(); });
 				// Reset for next appearance
 				if (buttonRef.current) {
 					gsap.set(buttonRef.current, { scale: 1 });
@@ -164,7 +173,7 @@ const ScrollToTopButton: React.FC = () => {
 		} else {
 			window.scrollTo({ top: 0, behavior: "smooth" });
 		}
-	}, []);
+	}, [appear]);
 
 	return (
 		<div className="fixed bottom-4 right-4 z-20 lg:bottom-12 lg:right-24">

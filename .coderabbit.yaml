@@ -24,7 +24,7 @@ reviews:
     - path: "src/app/**/page.tsx"
       instructions: >
         Page components must export a generateMetadata() function for SEO.
-        Use GSAP fadeUp for entrance animations.
+        Motion must respect prefers-reduced-motion.
         Mark interactive components with 'use client'.
     - path: "src/app/**/layout.tsx"
       instructions: >
@@ -34,8 +34,8 @@ reviews:
       instructions: >
         Components use Tailwind CSS v4 with semantic color tokens defined
         in globals.css (e.g. --color-primary, --color-background). Use
-        GSAP for animations. Mark interactive components with
-        'use client'.
+        CSS transitions for motion, GSAP only for the greeting, the rocket
+        and the theme button. Mark interactive components with 'use client'.
     - path: "src/utils/**/*.ts"
       instructions: >
         Utility files are server-side by default. Keep pure functions.
