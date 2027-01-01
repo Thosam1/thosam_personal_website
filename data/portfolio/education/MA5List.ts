@@ -17,7 +17,7 @@ export default function MA5List(): ICourse[] {
             type: CourseType.CS,
         },
         {
-            name: "Master Semester Project: SPCL",
+            name: "Semester project: SPCL",
             code: "260-0100-00",
             link: "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=192744&semkez=2025W&ansicht=LEHRVERANSTALTUNGEN&lang=en",
             credits: 12,
