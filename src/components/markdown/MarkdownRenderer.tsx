@@ -37,7 +37,7 @@ export async function MarkdownRenderer({ content, headings }: { content: string;
     const loading = () => images++ ? { loading: 'lazy' as const } : { fetchPriority: 'high' as const }
 
     return (
-        <div className="prose prose-lg max-w-2xl leading-[1.7] text-text-secondary dark:prose-invert prose-headings:scroll-mt-8 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-text-primary prose-p:my-5 prose-li:my-1.5 dark:text-[#d0d0d0]">
+        <div className="prose prose-lg max-w-xl leading-[1.7] text-text-secondary dark:prose-invert prose-headings:scroll-mt-8 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-text-primary prose-p:my-5 prose-li:my-1.5 dark:text-[#d0d0d0]">
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{

@@ -76,6 +76,35 @@ body:has([data-initial-loader][data-lifting]) {
   .enter-lead, .enter-support, .enter-last { animation: none !important; }
 }
 
+/* Rows unfold and fold softly. The grid makes the unknown height animate in every browser with ::details-content. */
+[data-row] {
+    --row-motion: 380ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+[data-row][data-closing] {
+    --row-motion: 380ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-row]::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows var(--row-motion), opacity var(--row-motion);
+}
+[data-row][open]:not([data-closing])::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+[data-row] > summary > svg {
+    transition: rotate var(--row-motion), color 150ms;
+}
+[data-row][open]:not([data-closing]) > summary > svg {
+    rotate: 180deg;
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-row], [data-row][data-closing] {
+        --row-motion: 0ms;
+    }
+}
+
 /* Arrows move a little in their own direction when their link is hovered */
 [data-arrow] {
     transition: translate 180ms cubic-bezier(0.2, 0, 0, 1), color 150ms;
