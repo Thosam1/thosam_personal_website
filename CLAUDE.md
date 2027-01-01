@@ -2,6 +2,20 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Purpose
+
+Personal website of Thösam Norlha-Tsang, AI/ML engineer and content creator.
+
+What a visitor should do, in this order:
+
+1. Follow on YouTube or Instagram, or join the newsletter.
+2. Write about an idea or a collaboration.
+3. Find the work history quickly, for a role or research.
+
+- **Topics:** AI, engineering and fitness. Also learning, books and Buddhist philosophy.
+- **Style:** clean and concise, like pmd.lt. Show what was built before what was studied.
+- **Text:** never reword or invent the owner's text without asking. Do not announce a project before it is public.
+
 ## Commands
 
 - `npm run dev` — Start dev server with Turbopack
@@ -17,7 +31,7 @@ Next.js 16 App Router personal portfolio/blog site using TypeScript and React 19
 ### Routing (src/app/)
 
 Two route groups provide different layouts:
-- `(main)/` — Pages with Navbar, Footer, Newsletter, and ScrollToTopButton (home, portfolio, blog)
+- `(main)/` — Pages with Navbar, Footer, Newsletter, and ScrollToTopButton (home, blog). The home page is the portfolio, and `/portfolio` redirects to it
 - `(standalone)/` — Minimal layout for standalone pages (links)
 
 Blog posts use dynamic routing: `(main)/blog/[slug]/page.tsx`

@@ -35,7 +35,7 @@ const links = [
     id: 1,
     title: 'Portfolio',
     subtitle: 'View my work & projects',
-    url: '/portfolio',
+    url: '/',
     icon: null,
     external: false
   },

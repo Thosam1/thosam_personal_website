@@ -16,8 +16,8 @@ const tibetanFont = Noto_Serif_Tibetan({
 })
 
 /* Default SEO */
-const title = 'Home | Thösam Norlha-Tsang'
-const description = 'Hello there 👋, this is my personal website where I showcase my work 😄'
+const title = 'Thösam Norlha-Tsang | AI/ML Engineer & Content Creator'
+const description = 'AI/ML engineer and content creator, MSc Computer Science at ETH Zurich. My work, projects, videos and blog.'
 export const metadata: Metadata = {
 	title,
 	description,
