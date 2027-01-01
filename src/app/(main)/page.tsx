@@ -98,8 +98,9 @@ const Hero = () => (
     </header>
 )
 
+// No prefetch: preloading the Tibetan post would also download its 110 images.
 const AboutLink = ({ href, children }: { href: string; children: ReactNode }) => (
-    <Link href={href} className="font-semibold text-text-primary underline decoration-1 underline-offset-4 hover:text-accent">{children}</Link>
+    <Link href={href} prefetch={false} className="font-semibold text-text-primary underline decoration-1 underline-offset-4 hover:text-accent">{children}</Link>
 )
 
 const About = () => (
