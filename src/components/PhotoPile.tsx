@@ -49,8 +49,8 @@ export default function PhotoPile({ photos }: { photos: IPhoto[] }) {
 
     const topCard = () => pile.current?.children[top] as HTMLElement
 
-    // `dx` is how far a swipe has already pulled the photo, 0 for a click
-    const next = async (dx = 0) => {
+    // `swipe` is how far the photo has already been pulled. A click has none.
+    const next = async (swipe?: { dx: number; dy: number }) => {
         if (busy.current) return
         markUsed('photos')
         setUsed(true)
@@ -63,9 +63,13 @@ export default function PhotoPile({ photos }: { photos: IPhoto[] }) {
         if (prefersReducedMotion()) return setTop(following)
         busy.current = true
         card.firstElementChild?.getAnimations().forEach((animation) => animation.cancel())
-        const side = dx < 0 ? -1 : 1
-        const thrown = { translate: `${side * Math.max(150, Math.abs(dx) + 50)}px -38px`, rotate: `${side * 19}deg` }
-        const leave = dx
+        let thrown = { translate: '150px -38px', rotate: '19deg' }
+        if (swipe) {
+            // On in the same direction, until it is beside the pile
+            const { dx, dy } = swipe, pulled = Math.hypot(dx, dy), far = Math.max(190, pulled + 50) / pulled
+            thrown = { translate: `${dx * far}px ${dy * far}px`, rotate: `${dx * far * 0.1}deg` }
+        }
+        const leave = swipe
             ? card.animate([from, thrown], { duration: 200, easing: 'ease-out', fill: 'forwards' })
             : card.animate([
                 { ...from, easing: PULL_BACK },
@@ -95,20 +99,20 @@ export default function PhotoPile({ photos }: { photos: IPhoto[] }) {
         if (!on) return
         const dx = event.clientX - x, dy = event.clientY - y
         if (!moved) {
-            if (Math.abs(dx) < 6) return
+            if (Math.hypot(dx, dy) < 6) return
             drag.current.moved = true
             event.currentTarget.setPointerCapture(event.pointerId)
             topCard().firstElementChild?.getAnimations().forEach((animation) => animation.cancel())
         }
-        Object.assign(topCard().style, { transition: 'none', translate: `${dx}px ${dy * 0.4}px`, rotate: `${dx * 0.1 - 3}deg` })
+        Object.assign(topCard().style, { transition: 'none', translate: `${dx}px ${dy}px`, rotate: `${dx * 0.1 - 3}deg` })
     }
 
     const letGo = (event: PointerEvent) => {
-        const { x, on, moved } = drag.current
+        const { x, y, on, moved } = drag.current
         drag.current.on = false
         if (!on || !moved) return
-        const dx = event.clientX - x
-        if (event.type === 'pointerup' && Math.abs(dx) >= SWIPE) next(dx)
+        const dx = event.clientX - x, dy = event.clientY - y
+        if (event.type === 'pointerup' && Math.hypot(dx, dy) >= SWIPE) next({ dx, dy })
         else release(topCard())
     }
 
@@ -132,7 +136,7 @@ export default function PhotoPile({ photos }: { photos: IPhoto[] }) {
             onPointerUp={letGo}
             onPointerCancel={letGo}
             aria-label={`Next photo. Now: ${photos[top].caption}`}
-            className="group/pile relative z-10 block cursor-pointer touch-pan-y select-none [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent"
+            className="group/pile relative z-10 block cursor-pointer touch-none select-none [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent"
         >
             <span ref={pile} className="grid">
                 {photos.map((photo, index) => {
