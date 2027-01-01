@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import CustomLink from '@/components/markdown/CustomLink'
+import ArrowLink from '@/components/ArrowLink'
 import { YOUTUBE_CHANNEL_ID, YOUTUBE_LINK } from '@/constants'
 
 const HOUR = 3600
@@ -70,7 +70,7 @@ export default async function LatestVideos() {
                     </li>
                 ))}
             </ul>
-            <CustomLink href={YOUTUBE_LINK}>All videos on YouTube</CustomLink>
+            <ArrowLink href={YOUTUBE_LINK}>All videos on YouTube</ArrowLink>
         </section>
     )
 }

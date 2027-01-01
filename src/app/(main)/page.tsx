@@ -8,7 +8,7 @@ import ExpandableRow from '@/components/ExpandableRow';
 import LatestVideos from '@/components/LatestVideos';
 import ProjectCard from '@/components/ProjectCard';
 import Skills from '@/components/Skills';
-import CustomLink from '@/components/markdown/CustomLink';
+import ArrowLink from '@/components/ArrowLink';
 import worksList from '../../../data/portfolio/worksList';
 import { COURSE_TOPICS, courseTopic, schoolsList, summerPrograms } from '../../../data/portfolio/education/schoolsList';
 import IProject from '../../../data/portfolio/projects/interface_project';
@@ -146,7 +146,7 @@ const Education = () => (
                                 </ul>
                             </div>
                         ))}
-                    <CustomLink href={url}>{`Visit ${name}`}</CustomLink>
+                    <ArrowLink href={url}>{`Visit ${name}`}</ArrowLink>
                 </div>
             </ExpandableRow>
         ))}
@@ -159,7 +159,7 @@ const Education = () => (
                         <p className="pt-1">{description}</p>
                     </div>
                 ))}
-                <CustomLink href="/blog/summer-2024">Read blog post</CustomLink>
+                <ArrowLink href="/blog/summer-2024">Read blog post</ArrowLink>
             </div>
         </ExpandableRow>
     </Section>

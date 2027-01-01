@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import { FiArrowUpRight } from 'react-icons/fi'
+import ArrowLink from '@/components/ArrowLink'
 import IProject from '../../data/portfolio/projects/interface_project'
 
 export default function ProjectCard({ project }: Readonly<{ project: IProject }>) {
 	const links = [
 		{ name: 'View Demo', href: project.demoLink },
-		{ name: 'View Report', href: project.pdfLink },
+		{ name: 'View Report', href: project.pdfLink ?? '' },
 		{ name: 'View Source', href: project.githubLink },
 	].filter(({ href }) => href)
 
@@ -30,11 +30,9 @@ export default function ProjectCard({ project }: Readonly<{ project: IProject }>
 					<ul className="flex flex-wrap gap-1.5">
 						{project.tags.map((tag) => <li key={tag} className="rounded bg-bg-highlight px-2 py-0.5 text-xs">{tag}</li>)}
 					</ul>
-					<div className="-mb-1 flex flex-wrap gap-x-5 text-sm font-medium text-text-primary">
+					<div className="-mb-1 flex flex-wrap gap-x-5">
 						{links.map(({ name, href }) => (
-							<a key={name} href={href} aria-label={`${name}: ${project.title}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent">
-								{name}<FiArrowUpRight aria-hidden className="text-text-secondary" />
-							</a>
+							<ArrowLink key={name} href={href} label={`${name}: ${project.title}`}>{name}</ArrowLink>
 						))}
 					</div>
 				</div>
