@@ -47,7 +47,6 @@ let components = {
             <img
                 src={resolvedSrc}
                 alt={altText?.trim()}
-                loading="lazy"
                 style={{
                     width: width ? `${width.trim()}px` : "auto",
                     height: height ? `${height.trim()}px` : "auto",
