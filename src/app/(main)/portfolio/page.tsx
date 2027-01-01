@@ -2,7 +2,8 @@ import { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image'
 import Link from 'next/link';
-import { FULL_NAME } from '@/constants';
+import { FiGithub, FiInstagram, FiLinkedin, FiYoutube } from 'react-icons/fi';
+import { FULL_NAME, GITHUB_LINK, INSTAGRAM_LINK, LINKEDIN_LINK, YOUTUBE_LINK } from '@/constants';
 import ExpandableRow from '@/components/ExpandableRow';
 import ProjectCard from '@/components/ProjectCard';
 import Skills from '@/components/Skills';
@@ -63,6 +64,13 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
     </section>
 )
 
+const SOCIALS = [
+    { label: 'YouTube', href: YOUTUBE_LINK, Icon: FiYoutube },
+    { label: 'Instagram', href: INSTAGRAM_LINK, Icon: FiInstagram },
+    { label: 'GitHub', href: GITHUB_LINK, Icon: FiGithub },
+    { label: 'LinkedIn', href: LINKEDIN_LINK, Icon: FiLinkedin },
+]
+
 const Hero = () => (
     <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
         <Image
@@ -79,6 +87,13 @@ const Hero = () => (
                 <span className="whitespace-nowrap text-base font-normal tracking-normal text-text-secondary sm:text-lg">(@tho_norlha)</span>
             </h1>
             <p className="pt-3 text-lg leading-relaxed">{TAGLINE}</p>
+            <ul className="-ml-2.5 flex pt-2">
+                {SOCIALS.map(({ label, href, Icon }) => (
+                    <li key={label}>
+                        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="flex size-10 items-center justify-center text-xl transition duration-200 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent motion-safe:hover:-translate-y-0.5"><Icon aria-hidden /></a>
+                    </li>
+                ))}
+            </ul>
         </div>
     </header>
 )
