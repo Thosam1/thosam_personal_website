@@ -24,3 +24,7 @@ updates:
       - dependency-name: "@types/node"
         update-types:
           - "version-update:semver-major"
+      # typescript-eslint supports TypeScript <6.1.0, and TypeScript 7 breaks
+      # `next build`. Remove once both support it.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
