@@ -13,7 +13,6 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
     "@vercel/speed-insights": "^2.1.1",
     "date-fns": "^4.4.0",
     "gray-matter": "^4.0.3",

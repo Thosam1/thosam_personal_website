@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import Image from 'next/image'
 import Link from 'next/link';
-import { EMAIL_LINK, FULL_NAME, GITHUB_LINK, INSTAGRAM_LINK, LINKEDIN_LINK, NEWSLETTER_LINK, X_LINK, YOUTUBE_LINK } from '@/constants';
+import { EMAIL_LINK, FULL_NAME, GITHUB_LINK, INSTAGRAM_LINK, LINKEDIN_LINK, NEWSLETTER_LINK, TAGLINE, X_LINK, YOUTUBE_LINK } from '@/constants';
 import ExpandableRow from '@/components/ExpandableRow';
 import LatestVideos from '@/components/LatestVideos';
 import Polaroid from '@/components/Polaroid';
@@ -33,16 +33,22 @@ const jsonLd = {
             '@type': 'Person',
             '@id': `${process.env.WEBSITE_URL}/#person`,
             name: FULL_NAME,
+            alternateName: 'tho_norlha',
             url: process.env.WEBSITE_URL,
             image: `${process.env.WEBSITE_URL}/home/thosam-nepal.webp`,
             sameAs: [GITHUB_LINK, LINKEDIN_LINK, YOUTUBE_LINK, INSTAGRAM_LINK, X_LINK, NEWSLETTER_LINK],
             alumniOf: { '@type': 'CollegeOrUniversity', name: 'EPFL', url: 'https://www.epfl.ch' },
             affiliation: { '@type': 'CollegeOrUniversity', name: 'ETH Zurich', url: 'https://ethz.ch' },
         },
+        {
+            '@type': 'ProfilePage',
+            '@id': `${process.env.WEBSITE_URL}/#profile`,
+            url: process.env.WEBSITE_URL,
+            isPartOf: { '@id': `${process.env.WEBSITE_URL}/#website` },
+            mainEntity: { '@id': `${process.env.WEBSITE_URL}/#person` },
+        },
     ],
 }
-
-const TAGLINE = 'AI/ML engineer and content creator. MSc Computer Science at ETH Zurich. Turning AI research into software people can use.'
 
 export default function Home() {
     return (

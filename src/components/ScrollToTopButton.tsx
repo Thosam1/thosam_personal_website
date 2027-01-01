@@ -1,29 +1,26 @@
 "use client"
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { FaRocket } from "react-icons/fa";
-import { gsap } from "@/animations/gsapAnimations";
+import { gsap, prefersReducedMotion } from "@/animations/gsapAnimations";
 import { getLenis } from "@/components/SmoothScroll";
 
 const RING_RADIUS = 25;
 const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 const ScrollToTopButton: React.FC = () => {
-	const [scrollPosition, setScrollPosition] = useState(0);
+	const [isVisible, setIsVisible] = useState(false);
 	const containerRef = useRef<HTMLDivElement>(null);
 	const buttonRef = useRef<HTMLButtonElement>(null);
 	const flameRef = useRef<HTMLSpanElement>(null);
 	const progressRef = useRef<SVGCircleElement>(null);
 	const flameTweenRef = useRef<gsap.core.Tween | null>(null);
-	const wasVisible = useRef(false);
 	const isAnimating = useRef(false);
-
-	const isVisible = scrollPosition > 100;
 
 	// Scroll + resize listener with direct progress ring update
 	useEffect(() => {
 		const updatePosition = () => {
 			const y = window.pageYOffset;
-			setScrollPosition(y);
+			setIsVisible(y > 100);
 
 			if (progressRef.current) {
 				const docHeight = document.documentElement.scrollHeight;
@@ -54,45 +51,23 @@ const ScrollToTopButton: React.FC = () => {
 		};
 	}, []);
 
-	// Enter / exit animations — target containerRef
+	// Enter and leave while scrolling by hand. autoAlpha also makes the hidden button unclickable.
 	useEffect(() => {
-		if (!containerRef.current) return;
-		if (isAnimating.current) return;
-
-		if (isVisible && !wasVisible.current) {
-			// Enter: fade up from below
-			wasVisible.current = true;
-			gsap.killTweensOf(containerRef.current);
+		if (!containerRef.current || isAnimating.current) return;
+		gsap.killTweensOf(containerRef.current);
+		if (isVisible) {
 			gsap.fromTo(containerRef.current,
-				{ y: 40, opacity: 0, scale: 1 },
-				{ y: 0, opacity: 1, duration: 1.2, ease: "power2.out" }
+				{ y: prefersReducedMotion() ? 0 : 40, autoAlpha: 0, scale: 1 },
+				{ y: 0, autoAlpha: 1, duration: 0.4, ease: "power2.out" }
 			);
-		} else if (!isVisible && wasVisible.current) {
-			// Exit: fly up and away while rotating
-			wasVisible.current = false;
-			gsap.killTweensOf(containerRef.current);
-
-			// Clean up flame
-			if (flameTweenRef.current) {
-				flameTweenRef.current.kill();
-				flameTweenRef.current = null;
-			}
-			if (flameRef.current) {
-				gsap.set(flameRef.current, { opacity: 0 });
-			}
-
-			gsap.to(containerRef.current, {
-				y: -400,
-				opacity: 0,
-				duration: 0.8,
-				ease: "power2.in",
-			});
+		} else {
+			gsap.to(containerRef.current, { autoAlpha: 0, duration: 0.2 });
 		}
 	}, [isVisible]);
 
 	// Hover animations — target buttonRef (ring stays static)
 	const handleMouseEnter = useCallback(() => {
-		if (!buttonRef.current || isAnimating.current) return;
+		if (!buttonRef.current || isAnimating.current || prefersReducedMotion()) return;
 		gsap.to(buttonRef.current, {
 			scale: 1.2,
 			duration: 0.2,
@@ -145,8 +120,8 @@ const ScrollToTopButton: React.FC = () => {
 	// Click: fly up animation, then scroll — target containerRef
 	const scrollToTop = useCallback(() => {
 		if (!containerRef.current) return;
+		if (prefersReducedMotion()) return window.scrollTo({ top: 0 });
 		isAnimating.current = true;
-		wasVisible.current = false;
 
 		// Kill flame pulse
 		if (flameTweenRef.current) {
@@ -167,7 +142,7 @@ const ScrollToTopButton: React.FC = () => {
 
 		gsap.to(containerRef.current, {
 			y: -400,
-			opacity: 0,
+			autoAlpha: 0,
 			scale: 1.5,
 			duration: 0.8,
 			ease: "power2.in",
@@ -192,11 +167,11 @@ const ScrollToTopButton: React.FC = () => {
 	}, []);
 
 	return (
-		<div className="fixed bottom-12 right-12 lg:right-24 z-20">
+		<div className="fixed bottom-4 right-4 z-20 lg:bottom-12 lg:right-24">
 			<div
 				ref={containerRef}
 				className="relative inline-flex items-center justify-center"
-				style={{ opacity: 0, transform: "translateY(40px)" }}
+				style={{ opacity: 0, visibility: "hidden" }}
 			>
 				{/* Progress ring */}
 				<svg
@@ -231,11 +206,12 @@ const ScrollToTopButton: React.FC = () => {
 				<button
 					ref={buttonRef}
 					onClick={scrollToTop}
+					aria-label="Back to the top"
 					onMouseEnter={handleMouseEnter}
 					onMouseLeave={handleMouseLeave}
-					className="relative flex items-center justify-center w-12 h-12 bg-blue-950 text-slate-200 rounded-full shadow-lg cursor-pointer"
+					className="relative flex items-center justify-center w-12 h-12 bg-blue-950 text-slate-200 rounded-full shadow-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 				>
-					<FaRocket style={{ transform: "rotate(-45deg)" }} />
+					<FaRocket aria-hidden style={{ transform: "rotate(-45deg)" }} />
 					{/* Rocket flame */}
 					<span
 						ref={flameRef}

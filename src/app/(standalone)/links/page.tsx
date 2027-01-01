@@ -1,233 +1,54 @@
-'use client'
-
+import { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRef } from 'react'
-import { useGSAP, fadeUp } from '@/animations/gsapAnimations'
-import { FULL_NAME, GITHUB_LINK, INSTAGRAM_LINK, LINKEDIN_LINK, YOUTUBE_LINK, EMAIL_LINK } from '@/constants'
-import {
-  FiGithub,
-  FiInstagram,
-  FiLinkedin,
-  FiYoutube,
-  FiArrowRight,
-  FiStar,
-  FiMail
-} from 'react-icons/fi'
+import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi'
+import Newsletter from '@/components/Newsletter'
+import Polaroid from '@/components/Polaroid'
+import SocialLinks from '@/components/SocialLinks'
+import { EMAIL_LINK, FULL_NAME, TAGLINE } from '@/constants'
+import { getAllPostsMetadata } from '@/utils/blog/utils'
 
-// === DATA STRUCTURES ===
+const STYLE = 'group flex items-center justify-between gap-6 border-t border-border-default py-4 focus-visible:outline-2 focus-visible:outline-accent'
 
-const profileData = {
-  name: FULL_NAME,
-  avatar: '/home/graduation_pic.webp',
-  bio: 'Computer Science Student at ETH Zurich',
-}
-
-const socialLinks = [
-  { name: 'GitHub', icon: FiGithub, url: GITHUB_LINK },
-  { name: 'Instagram', icon: FiInstagram, url: INSTAGRAM_LINK },
-  { name: 'LinkedIn', icon: FiLinkedin, url: LINKEDIN_LINK },
-  { name: 'YouTube', icon: FiYoutube, url: YOUTUBE_LINK },
-]
-
-const links = [
-  {
-    id: 1,
-    title: 'Portfolio',
-    subtitle: 'View my work & projects',
-    url: '/',
-    icon: null,
-    external: false
-  },
-  {
-    id: 2,
-    title: 'Writings',
-    subtitle: 'Read my latest articles',
-    url: '/blog',
-    icon: null,
-    external: false
-  },
-  {
-    id: 3,
-    title: 'GitHub',
-    subtitle: 'Check out my code',
-    url: GITHUB_LINK,
-    icon: FiGithub,
-    external: true
-  },
-  {
-    id: 4,
-    title: 'Contact Me',
-    subtitle: 'Get in touch via email',
-    url: EMAIL_LINK,
-    icon: FiMail,
-    external: true
-  },
-]
-
-const featuredCard = {
-  title: 'Latest Post',
-  subtitle: 'Check out my newest article',
-  description: 'My journey learning Tibetan and connecting with my heritage',
-  url: '/blog',
-  icon: FiStar,
-}
-
-// === MAIN COMPONENT ===
-
+/** The page for the link in the Instagram and YouTube bio, so it is made for a phone. */
 export default function LinksPage() {
-  return (
-    <main className="min-h-screen bg-bg-base">
-      <div className="container max-w-[600px] mx-auto px-8 pt-16 pb-8">
-        <ProfileSection />
-        <SocialRow />
-        <FeaturedCard />
-        <LinksSection />
-      </div>
-    </main>
-  )
+    const latest = getAllPostsMetadata().toSorted((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0]
+
+    return (
+        <main className="mx-auto max-w-xl px-6 pb-12 pt-12">
+            <header>
+                <Polaroid caption="Nepal 2026" className="ml-1 -rotate-3">
+                    <Image src="/home/thosam-nepal.webp" alt={FULL_NAME} width={640} height={640} priority unoptimized className="size-36" />
+                </Polaroid>
+                <h1 className="pt-6 text-3xl font-bold leading-tight tracking-tight text-text-primary">
+                    {FULL_NAME}{' '}
+                    <span className="whitespace-nowrap text-base font-normal tracking-normal text-text-secondary">(@tho_norlha)</span>
+                </h1>
+                <p className="pt-2 leading-relaxed">{TAGLINE}</p>
+                <SocialLinks className="pb-6 pt-2" />
+            </header>
+            <div className="-mx-6"><Newsletter /></div>
+            <nav aria-label="Links" className="border-b border-border-default">
+                <Row href={`/blog/${latest.slug}`} title={latest.title} text={latest.summary}>Latest Post</Row>
+                <Row href="/" title="Portfolio" text="View my work & projects" />
+                <Row href="/blog" title="Writings" text="Read my latest articles" />
+                <Row href={EMAIL_LINK} title="Contact Me" text="Get in touch via email" />
+            </nav>
+        </main>
+    )
 }
 
-// === SUB-COMPONENTS ===
-
-const ProfileSection = () => {
-  return (
-    <div className="flex flex-col items-center text-center space-y-4 mb-8">
-      {/* Avatar - NO BADGE */}
-      <div className="relative">
-        <Image
-          src={profileData.avatar}
-          alt={profileData.name}
-          width={120}
-          height={120}
-          className="rounded-full border-4 border-border-default shadow-md"
-          priority
-        />
-      </div>
-
-      {/* Name - responsive font size */}
-      <h1 className="font-semibold text-3xl md:text-4xl text-text-primary">
-        {profileData.name}
-      </h1>
-
-      {/* Bio */}
-      <h2 className="font-light text-lg text-text-subdued leading-loose">
-        {profileData.bio}
-      </h2>
-    </div>
-  )
-}
-
-const SocialRow = () => {
-  return (
-    <div className="flex justify-center items-center gap-4 mb-8">
-      {socialLinks.map((social) => {
-        const IconComponent = social.icon
-        return (
-          <Link
-            key={social.name}
-            href={social.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={social.name}
-            className="inline-flex justify-center items-center w-12 h-12 text-center text-text-subdued hover:bg-bg-highlight rounded-full transition-all duration-200"
-          >
-            <IconComponent className="text-xl" />
-          </Link>
-        )
-      })}
-    </div>
-  )
-}
-
-const FeaturedCard = () => {
-  const IconComponent = featuredCard.icon
-  const ref = useRef<HTMLDivElement>(null)
-
-  useGSAP(() => {
-    if (ref.current) fadeUp(ref.current, { delay: 0.1 })
-  }, { scope: ref })
-
-  return (
-    <div ref={ref} style={{ opacity: 0 }} className="w-full mb-8">
-      <Link href={featuredCard.url}>
-        <div
-          className="w-full p-6 rounded-lg border-2 border-border-default bg-gradient-to-br from-blue-50 dark:from-bg-elevated to-bg-base shadow-md hover:shadow-lg transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.01]"
-        >
-          <div className="flex items-start gap-4">
-            {/* Icon */}
-            <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-blue-100 dark:bg-bg-highlight">
-              <IconComponent className="text-2xl text-accent" />
-            </div>
-
-            {/* Content */}
-            <div className="flex-1">
-              <div className="text-xs uppercase tracking-wide text-accent font-semibold mb-1">
-                {featuredCard.title}
-              </div>
-              <h3 className="font-bold text-xl text-text-primary mb-2">
-                {featuredCard.subtitle}
-              </h3>
-              <p className="font-light text-text-subdued leading-relaxed">
-                {featuredCard.description}
-              </p>
-            </div>
-
-            {/* Arrow indicator - rotated 45 degrees */}
-            <FiArrowRight className="flex-shrink-0 text-xl text-text-subdued rotate-[-45deg]" />
-          </div>
-        </div>
-      </Link>
-    </div>
-  )
-}
-
-const LinksSection = () => {
-  return (
-    <div className="w-full flex flex-col gap-4">
-      {links.map((link, index) => {
-        const IconComponent = link.icon
-
-        return (
-          <LinkItem key={link.id} link={link} index={index} IconComponent={IconComponent} />
-        )
-      })}
-    </div>
-  )
-}
-
-const LinkItem = ({ link, index, IconComponent }: { link: typeof links[0]; index: number; IconComponent: typeof FiGithub | null }) => {
-  const ref = useRef<HTMLDivElement>(null)
-
-  useGSAP(() => {
-    if (ref.current) fadeUp(ref.current, { delay: 0.1 * (index + 2) })
-  }, { scope: ref })
-
-  return (
-    <div ref={ref} style={{ opacity: 0 }} className="w-full">
-      <Link
-        href={link.url}
-        target={link.external ? '_blank' : undefined}
-        rel={link.external ? 'noopener noreferrer' : undefined}
-      >
-        <button
-          className="w-full py-4 px-6 flex items-center justify-between text-left rounded-lg border border-border-default bg-bg-elevated text-text-primary shadow-xs hover:shadow-md hover:bg-bg-highlight transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98]"
-        >
-          <div className="flex items-center gap-4">
-            {/* Optional left icon */}
-            {IconComponent && (
-              <IconComponent className="text-xl text-text-subdued flex-shrink-0" />
-            )}
-            <div>
-              <div className="font-semibold text-lg">{link.title}</div>
-              <div className="font-light text-sm text-text-subdued">{link.subtitle}</div>
-            </div>
-          </div>
-
-          {/* Right arrow - rotated 45 degrees */}
-          <FiArrowRight className="text-xl text-text-subdued flex-shrink-0 rotate-[-45deg]" />
-        </button>
-      </Link>
-    </div>
-  )
+function Row({ href, title, text, children }: Readonly<{ href: string; title: string; text: string; children?: ReactNode }>) {
+    const Arrow = href.startsWith('/') ? FiArrowRight : FiArrowUpRight
+    return (
+        // No prefetch: preloading a post also downloads its images
+        <Link href={href} prefetch={false} className={STYLE}>
+            <span className="min-w-0">
+                {children && <span className="block pb-1 text-xs font-semibold text-accent">{children}</span>}
+                <span className="block font-semibold text-text-primary transition-colors group-hover:text-accent">{title}</span>
+                <span className="block text-sm">{text}</span>
+            </span>
+            <Arrow aria-hidden className="flex-none text-lg transition-colors group-hover:text-accent" />
+        </Link>
+    )
 }

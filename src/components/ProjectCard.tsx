@@ -13,18 +13,20 @@ export default function ProjectCard({ project }: Readonly<{ project: IProject }>
 		{ name: 'View Source', href: project.githubLink },
 	].filter(({ href }) => href)
 
+	const [image] = project.images
+
 	return (
-		<article id={anchor(project.title)} className="grid items-start gap-4 border-b border-border-default py-7 last:border-0 sm:grid-cols-[18rem_1fr] sm:gap-6">
-			<Image
-				src={project.images[0]}
+		<article id={anchor(project.title)} className={`grid items-start gap-4 border-b border-border-default py-7 last:border-0 sm:gap-6 ${image ? 'sm:grid-cols-[18rem_1fr]' : ''}`}>
+			{image && <Image
+				src={image}
 				alt={project.title}
 				width={800}
 				height={600}
 				sizes="(min-width: 640px) 288px, 100vw"
 				className={`aspect-4/3 w-full rounded-md border border-border-default object-cover ${project.imagePosition ?? 'object-top'}`}
-			/>
+			/>}
 			{/* As tall as the picture (18rem at 4:3) until "Read more" opens */}
-			<div className="flex flex-col gap-2.5 sm:min-h-54">
+			<div className={`flex flex-col gap-2.5 ${image ? 'sm:min-h-54' : ''}`}>
 				<h3 className="font-semibold leading-snug text-text-primary sm:-mt-0.5">{project.title}</h3>
 				<Description text={project.description} title={project.title} />
 				<div className="mt-auto space-y-1.5">
@@ -58,9 +60,9 @@ function Description({ text, title }: Readonly<{ text: string; title: string }>)
 
 	return (
 		<div className="text-sm">
-			<p ref={ref} data-clamp className={`font-light leading-relaxed ${open ? '' : 'line-clamp-3'}`}>{text}</p>
+			<p ref={ref} data-clamp className={`leading-relaxed ${open ? '' : 'line-clamp-3'}`}>{text}</p>
 			{clipped &&
-				<button type="button" aria-expanded={open} aria-label={`${open ? 'Show less' : 'Read more'}: ${title}`} onClick={() => setOpen(!open)} className="cursor-pointer py-0.5 font-medium text-text-primary underline decoration-text-subdued underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
+				<button type="button" aria-expanded={open} aria-label={`${open ? 'Show less' : 'Read more'}: ${title}`} onClick={() => setOpen(!open)} className="cursor-pointer py-0.5 pointer-coarse:py-3 font-medium text-text-primary underline decoration-text-subdued underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
 					{open ? 'Show less' : 'Read more'}
 				</button>
 			}

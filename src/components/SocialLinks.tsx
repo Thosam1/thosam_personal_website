@@ -14,10 +14,10 @@ const SOCIALS = [
 // The negative margin lines the first icon up with the text above it.
 export default function SocialLinks({ className = '' }: { className?: string }) {
     return (
-        <ul className={`-ml-2.5 flex ${className}`}>
+        <ul className={`-ml-2.5 flex flex-wrap ${className}`}>
             {SOCIALS.map(({ label, href, Icon }) => (
                 <li key={label}>
-                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="flex size-10 items-center justify-center text-xl transition duration-200 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent motion-safe:hover:-translate-y-0.5"><Icon aria-hidden /></a>
+                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="flex size-10 items-center justify-center text-xl pointer-coarse:h-11 transition duration-200 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent motion-safe:hover:-translate-y-0.5"><Icon aria-hidden /></a>
                 </li>
             ))}
         </ul>

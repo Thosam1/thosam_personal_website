@@ -50,13 +50,12 @@ const formatDate = (date: string) =>
 
 export default async function LatestVideos() {
     const videos = await getLatestVideos()
-    if (videos.length === 0) return null
 
     return (
         <section id="latest-videos" className="pt-14">
             <h2 className="border-b border-border-default pb-3 text-xl font-semibold text-text-primary">Latest videos</h2>
             <p className="pt-5">Sharing what I learn about AI, engineering and fitness.</p>
-            <ul className="grid grid-cols-3 gap-3 py-5 sm:gap-5">
+            {videos.length > 0 && <ul className="grid grid-cols-3 gap-3 pt-5 sm:gap-5">
                 {videos.map(({ id, title, publishedAt, thumbnail }) => (
                     <li key={id}>
                         <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" className="group block transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-accent motion-safe:hover:-translate-y-1">
@@ -69,8 +68,8 @@ export default async function LatestVideos() {
                         </a>
                     </li>
                 ))}
-            </ul>
-            <ArrowLink href={YOUTUBE_LINK}>All videos on YouTube</ArrowLink>
+            </ul>}
+            <div className="pt-5"><ArrowLink href={YOUTUBE_LINK}>All videos on YouTube</ArrowLink></div>
         </section>
     )
 }

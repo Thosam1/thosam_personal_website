@@ -30,12 +30,12 @@ interface IProps {
 export async function generateMetadata(props: IProps): Promise<Metadata | undefined> {
     const params = await props.params;
     const currentPostMetaData: IBlogPostMetadata = getPostMetadata(params.slug)
-    let title = currentPostMetaData.title
-    let description = currentPostMetaData.summary
-    let url = `${process.env.WEBSITE_URL}/blog/${currentPostMetaData.slug}`
+    const title = currentPostMetaData.title
+    const description = currentPostMetaData.description ?? currentPostMetaData.summary
+    const url = `${process.env.WEBSITE_URL}/blog/${currentPostMetaData.slug}`
 
     return {
-		title,
+		title: `${title} | ${FULL_NAME}`,
 		description,
 		verification: { google: process.env.GOOGLE_SEO_CODE },
 		alternates: {
@@ -51,13 +51,13 @@ export async function generateMetadata(props: IProps): Promise<Metadata | undefi
 			authors: [FULL_NAME],
 			tags: currentPostMetaData.tags,
 			siteName: FULL_NAME,
-			images: [`${process.env.WEBSITE_URL}/website_thumbnail.png`],
+			images: [`${process.env.WEBSITE_URL}/share-preview.jpg`],
 		},
 		twitter: {
 			title,
 			description,
 			card: 'summary_large_image',
-			images: [`${process.env.WEBSITE_URL}/website_thumbnail.png`],
+			images: [`${process.env.WEBSITE_URL}/share-preview.jpg`],
 		},
 	}
 }
@@ -85,11 +85,11 @@ const Blog: React.FC<IBlogProps> = async (props: IBlogProps) => {
 		'@context': 'https://schema.org',
 		'@type': 'BlogPosting',
 		headline: post.data.title,
-		description: post.data.summary,
+		description: post.data.description ?? post.data.summary,
 		datePublished: post.data.publishedAt,
 		url,
 		mainEntityOfPage: url,
-		image: `${process.env.WEBSITE_URL}/website_thumbnail.png`,
+		image: `${process.env.WEBSITE_URL}/share-preview.jpg`,
 		inLanguage: 'en',
 		keywords: post.data.tags,
 		author: person,

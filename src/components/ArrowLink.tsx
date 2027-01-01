@@ -8,7 +8,7 @@ interface IArrowLink {
 	label?: string
 }
 
-const STYLE = 'inline-flex items-center gap-1 py-1 text-sm font-medium text-text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent'
+const STYLE = 'inline-flex items-center gap-1 py-1 text-sm pointer-coarse:py-3 font-medium text-text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent'
 
 export default function ArrowLink({ href, children, label }: Readonly<IArrowLink>) {
 	// No prefetch: preloading a blog post also downloads all its images

@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     siteName: FULL_NAME,
     title,
     description,
-    images: [`${process.env.WEBSITE_URL}/website_thumbnail.png`]
+    images: [`${process.env.WEBSITE_URL}/share-preview.jpg`]
   },
   twitter: {
     title,
     description,
     card: 'summary_large_image',
-    images: [`${process.env.WEBSITE_URL}/website_thumbnail.png`]
+    images: [`${process.env.WEBSITE_URL}/share-preview.jpg`]
   },
 }
 

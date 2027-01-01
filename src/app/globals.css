@@ -24,7 +24,7 @@
   --bg-highlight: #F3F4F6;
   --text-primary: #1F2937;
   --text-secondary: #4B5563;
-  --text-subdued: #6B7280;
+  --text-subdued: #686F7C;
   --border-default: #E5E7EB;
   --accent: #2563EB;
   --accent-hover: #1D4ED8;
@@ -37,7 +37,7 @@
   --bg-highlight: #282828;
   --text-primary: #FFFFFF;
   --text-secondary: #B3B3B3;
-  --text-subdued: #6A6A6A;
+  --text-subdued: #8F8F8F;
   --border-default: #282828;
   --accent: #3B82F6;
   --accent-hover: #60A5FA;
@@ -63,7 +63,12 @@ html.lenis body {
   }
 }
 
-/* Homepage hero entrance, when the loader lifts. The extra 300ms is how long the loader still covers it. */
+/* The greeting shows on the first visit only. InitialLoader sets this before the first paint. */
+[data-visited] [data-initial-loader] {
+  display: none;
+}
+
+/* Homepage hero entrance, when the loader lifts. The extra 200ms is how long the loader still covers it. */
 @keyframes enter {
   from {
     opacity: 0;
@@ -71,27 +76,18 @@ html.lenis body {
   }
 }
 body:has([data-initial-loader][data-lifting]) {
-  & .enter-lead { --enter-from: 12px; animation: enter 500ms 300ms ease-out backwards; }
-  & .enter-support { --enter-from: 8px; animation: enter 450ms 400ms ease-out backwards; }
-  & .enter-last { animation: enter 400ms 480ms ease-out backwards; }
+  & .enter-lead { --enter-from: 12px; animation: enter 500ms 200ms ease-out backwards; }
+  & .enter-support { --enter-from: 8px; animation: enter 450ms 300ms ease-out backwards; }
+  & .enter-last { animation: enter 400ms 380ms ease-out backwards; }
 }
 @media (prefers-reduced-motion: reduce) {
   .enter-lead, .enter-support, .enter-last { animation: none !important; }
 }
 
-/* For the Navbar */
-@utility hamburger {
-  & div:first-child {
-    @apply rotate-45 translate-y-1.5;
-  }
-
-  & div:last-child {
-    @apply -rotate-45 -translate-y-1;
-  }
-}
-
-html {
-    scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 html:has(dialog[open]) {

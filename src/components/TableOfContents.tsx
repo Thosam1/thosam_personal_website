@@ -8,7 +8,7 @@ const Links = ({ headings, active }: { headings: IHeading[]; active?: string }) 
     <ul className="space-y-0.5 border-l border-border-default text-sm">
         {headings.map(({ id, level, text }) => (
             <li key={id}>
-                <a href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`-ml-px block border-l-2 py-1 leading-snug transition-colors hover:text-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${level > 1 ? 'pl-7' : 'pl-4'} ${active === id ? 'border-accent font-medium text-text-primary' : 'border-transparent'}`}>{text}</a>
+                <a href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`-ml-px block border-l-2 py-1 leading-snug pointer-coarse:py-3 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${level > 1 ? 'pl-7' : 'pl-4'} ${active === id ? 'border-accent font-medium text-text-primary' : 'border-transparent'}`}>{text}</a>
             </li>
         ))}
     </ul>

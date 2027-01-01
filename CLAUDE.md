@@ -32,14 +32,16 @@ Next.js 16 App Router personal portfolio/blog site using TypeScript and React 19
 
 Two route groups provide different layouts:
 - `(main)/` — Pages with Navbar, Newsletter, Footer, and ScrollToTopButton (home, blog). The menu calls the blog "Writings", its address is `/blog`. The home page is the portfolio, and `/portfolio` redirects to it
-- `(standalone)/` — Minimal layout for standalone pages (links)
+- `(standalone)/` — Minimal layout for standalone pages. `/links` is the page for the link in the Instagram and YouTube bio
+
+`not-found.tsx` is the 404 page, with the normal menu.
 
 Blog posts use dynamic routing: `(main)/blog/[slug]/page.tsx`
 
 ### Data Layer
 
 All content is file-based with no external CMS:
-- **Blog posts** — Markdown files in `data/blog/` with YAML frontmatter (title, publishedAt, summary, tags, seo). Parsed by `gray-matter` in `src/utils/blog/utils.ts`.
+- **Blog posts** — Markdown files in `data/blog/` with YAML frontmatter (title, publishedAt, summary, tags, seo). An optional `description` replaces the summary for Google and shared links. Parsed by `gray-matter` in `src/utils/blog/utils.ts`.
 - **Portfolio data** — TypeScript files in `data/portfolio/` (`worksList.ts`, `volunteeringList.ts`, projects by category, `education/schoolsList.ts` with courses by semester BA1–BA6/MA1–MA7). Skills live in `src/components/Skills.tsx` because they need icon components
 - **Audio** — `public/audio/<slug>.m4a`. A post shows its "Listen" button only if this file exists
 
@@ -48,20 +50,21 @@ All content is file-based with no external CMS:
 - `src/utils/blog/utils.ts` — `getAllPostsMetadata()`, `getPostMetadata(slug)`, `getPostContent(slug)`, `getHeadings(content)`
 - `src/utils/search.ts` — `getSearchItems()`, everything the search in the menu can find. A new homepage section must be added to its `SECTIONS`
 - `src/utils/interfaces.ts` — Shared TypeScript interfaces (`IBlogPostMetadata`)
-- `src/constants/index.ts` — Navigation links, social links, personal info
-- `src/animations/gsapAnimations.ts` — Registers GSAP plugins and exports the reusable `fadeUp()`
+- `src/constants/index.ts` — Navigation links, social links, tagline, personal info
+- `src/animations/gsapAnimations.ts` — `gsap` and `prefersReducedMotion()`
 
 ## Styling
 
 - **Tailwind CSS v4** as primary styling (via `@tailwindcss/postcss`)
-- **CSS Modules** used for Navbar scoped styles (`Navbar/navbar.module.css`)
-- **GSAP** for entrance animations on most components
+- **CSS transitions** for hover and menus. **GSAP** only for the greeting, the rocket button and the theme button
+- Motion must respect `prefers-reduced-motion`: `motion-safe:` in Tailwind, `prefersReducedMotion()` in code
+- The greeting (`InitialLoader.tsx`) shows on the first visit only. Its font `tashi-delek.woff2` holds only the letters of the greeting
 - All interactive components use the `'use client'` directive
 
 ## Conventions
 
 - Path alias: `@/*` maps to `src/*`
-- SEO: Pages export `generateMetadata()` for dynamic Open Graph/Twitter meta
+- SEO: Pages export `generateMetadata()` for dynamic Open Graph/Twitter meta. The preview image is `public/share-preview.jpg`. Retake it when the hero changes
 - Blog markdown rendered with `react-markdown` + `remark-gfm`, code blocks via `react-syntax-highlighter`
 - Environment variable `WEBSITE_URL` used for sitemap generation
 
