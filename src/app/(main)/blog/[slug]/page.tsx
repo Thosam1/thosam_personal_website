@@ -1,8 +1,7 @@
-import { existsSync } from 'fs'
-import path from 'path'
 import Image from 'next/image'
 import Link from 'next/link'
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
+import { getPostAudio } from '@/utils/blog/audio'
 import { getAllPostsMetadata, getHeadings, getPostContent, getPostMetadata } from '@/utils/blog/utils'
 
 import matter from 'gray-matter'
@@ -100,7 +99,7 @@ const Blog: React.FC<IBlogProps> = async (props: IBlogProps) => {
 	// The page shows its own table of contents, so the heading some posts reserve for it goes away.
 	const content = post.content.replace(/^# Table of contents$/m, '')
 	const headings = getHeadings(content)
-	const audio = `/audio/${slug}.m4a`
+	const audio = getPostAudio(slug)
 	const sections = headings.filter(({ level }) => level < 3)
 
 	return (
@@ -113,7 +112,7 @@ const Blog: React.FC<IBlogProps> = async (props: IBlogProps) => {
 						{' · '}{readingTime(post.content).text}
 					</p>
 					<h1 className="pt-2 text-4xl font-bold leading-tight tracking-tight text-text-primary sm:text-5xl sm:leading-tight">{post.data.title}</h1>
-					{existsSync(path.join(process.cwd(), 'public', audio)) && <ListenButton src={audio} title={post.data.title}/>}
+					{audio && <ListenButton {...audio} title={post.data.title}/>}
 				</header>
 				{sections.length > 0 && <TableOfContents headings={sections}/>}
 				<MarkdownRenderer content={content} headings={headings}/>

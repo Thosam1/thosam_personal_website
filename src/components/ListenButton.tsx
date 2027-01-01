@@ -7,7 +7,7 @@ const SPEEDS = [1, 1.5, 2]
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 
-export default function ListenButton({ src, title }: Readonly<{ src: string; title: string }>) {
+export default function ListenButton({ src, title, minutes }: Readonly<{ src: string; title: string; minutes: number }>) {
     const audioRef = useRef<HTMLAudioElement>(null)
     const [started, setStarted] = useState(false)
     const [playing, setPlaying] = useState(false)
@@ -54,6 +54,7 @@ export default function ListenButton({ src, title }: Readonly<{ src: string; tit
                     {playing ? <FaPause aria-hidden className="text-xs" /> : <FaPlay aria-hidden className="text-xs" />}
                     {label}
                 </button>
+                {!started && <span className="text-xs">{minutes} min · AI voice</span>}
                 {started && <>
                     <button type="button" onClick={changeSpeed} aria-label={`Speed ${speed} times, change`} className="w-9 flex-none cursor-pointer rounded py-1 tabular-nums hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">{speed}×</button>
                     <input
