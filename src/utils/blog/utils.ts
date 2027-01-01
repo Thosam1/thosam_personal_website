@@ -41,3 +41,23 @@ export function getPostContent(filename: string): matter.GrayMatterFile<string> 
 
     return matter(content)
 }
+
+export interface IHeading { id: string; level: number; line: number; text: string }
+
+const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+
+/** The headings of a post. Ids are unique, and `line` is where the heading stands in the markdown. */
+export function getHeadings(content: string): IHeading[] {
+    const seen = new Map<string, number>()
+    let inCodeBlock = false
+    return content.split('\n').flatMap((markdown, index) => {
+        if (markdown.startsWith('```')) inCodeBlock = !inCodeBlock
+        const match = inCodeBlock ? null : /^(#{1,3})\s+(.+)$/.exec(markdown)
+        if (!match) return []
+        const text = match[2].replace(/[*_`]/g, '').trim()
+        const slug = slugify(text)
+        const count = seen.get(slug) ?? 0
+        seen.set(slug, count + 1)
+        return [{ id: count ? `${slug}-${count}` : slug, level: match[1].length, line: index + 1, text }]
+    })
+}

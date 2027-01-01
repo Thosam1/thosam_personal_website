@@ -31,7 +31,7 @@ Next.js 16 App Router personal portfolio/blog site using TypeScript and React 19
 ### Routing (src/app/)
 
 Two route groups provide different layouts:
-- `(main)/` — Pages with Navbar, Footer, Newsletter, and ScrollToTopButton (home, blog). The home page is the portfolio, and `/portfolio` redirects to it
+- `(main)/` — Pages with Navbar, Newsletter, Footer, and ScrollToTopButton (home, blog). The menu calls the blog "Writing", its address is `/blog`. The home page is the portfolio, and `/portfolio` redirects to it
 - `(standalone)/` — Minimal layout for standalone pages (links)
 
 Blog posts use dynamic routing: `(main)/blog/[slug]/page.tsx`
@@ -44,7 +44,7 @@ All content is file-based with no external CMS:
 
 ### Key Utilities
 
-- `src/utils/blog/utils.ts` — `getAllPostsMetadata()`, `getPostMetadata(slug)`, `getPostContent(slug)`
+- `src/utils/blog/utils.ts` — `getAllPostsMetadata()`, `getPostMetadata(slug)`, `getPostContent(slug)`, `getHeadings(content)`
 - `src/utils/interfaces.ts` — Shared TypeScript interfaces (`IBlogPostMetadata`)
 - `src/constants/index.ts` — Navigation links, social links, personal info
 - `src/animations/gsapAnimations.ts` — Registers GSAP plugins and exports the reusable `fadeUp()`

@@ -1,7 +1,6 @@
-import { Wrapper } from '@/components/Wrapper'
+import Link from 'next/link'
+import { format, parseISO } from 'date-fns'
 import { getAllPostsMetadata } from '@/utils/blog/utils'
-import PostCard from '@/components/PostCard'
-import { Divider } from '@/components/Divider'
 import type { Metadata } from 'next';
 import { FULL_NAME } from '@/constants';
 
@@ -33,42 +32,22 @@ export const metadata: Metadata = {
 }
 
 export default function Blog() {
-
-	const postMetadata = getAllPostsMetadata()
+	const posts = getAllPostsMetadata().toSorted((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 
 	return (
-		<>
-			<Heading/>
-			<Divider/>
-			<div className="container max-w-(--breakpoint-md) mx-auto pt-16 pb-8 px-8">
-				<div className="items-center flex flex-wrap">
-					<div className="w-full ml-auto mr-auto text-left no-underline">
-
-						{postMetadata
-							.toSorted((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-							.map((post) => {
-							return (
-								<PostCard key={post.slug} post={post}/>
-							)
-						})}
-					</div>
-				</div>
-			</div>
-		</>
+		<div className="mx-auto max-w-3xl px-6 pb-16 pt-20">
+			<h1 className="pb-10 text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl">Writing</h1>
+			<ul className="border-t border-border-default">
+				{posts.map(({ slug, title, publishedAt }) => (
+					<li key={slug} className="border-b border-border-default">
+						{/* No prefetch: preloading a post also downloads its images. */}
+						<Link href={`/blog/${slug}`} prefetch={false} className="group flex items-baseline justify-between gap-6 py-4 focus-visible:outline-2 focus-visible:outline-accent">
+							<h2 className="text-lg leading-snug text-text-primary transition-colors group-hover:text-accent">{title}</h2>
+							<time dateTime={publishedAt} className="flex-none text-sm tabular-nums">{format(parseISO(publishedAt), 'MMMM yyyy')}</time>
+						</Link>
+					</li>
+				))}
+			</ul>
+		</div>
 	)
 }
-
-const Heading = () => (
-	<div className="py-6 flex items-center">
-		<Wrapper>
-			<div className="text-center">
-				<h1 className="font-semibold text-4xl text-text-primary">
-					My Blog 📝
-				</h1>
-				<p className="mt-4 text-2xl py-4 text-text-primary">
-					Here you can read my articles, enjoy ! 🙂
-				</p>
-			</div>
-		</Wrapper>
-	</div>
-)

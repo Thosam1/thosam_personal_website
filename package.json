@@ -30,7 +30,7 @@
     "react-syntax-highlighter": "^16.1.2",
     "reading-time": "^1.5.0",
     "remark-gfm": "^4.0.1",
-    "remark-toc": "^9.0.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
