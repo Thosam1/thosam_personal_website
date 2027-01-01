@@ -6,9 +6,11 @@ import BA4List from './BA4List';
 import BA5List from './BA5List';
 import BA6List from './BA6List';
 import MA1List from './MA1List';
-import MA2List from './MA2List';
 import MA3List from './MA3List';
 import MA4List from './MA4List';
+import MA5List from './MA5List';
+import MA6List from './MA6List';
+import MA7List from './MA7List';
 
 export interface ISchool {
     name: string;
@@ -26,7 +28,8 @@ export const schoolsList: ISchool[] = [
         dates: '2023 – 2027',
         url: 'https://ethz.ch/en.html',
         logo: '/portfolio/logos/eth.png',
-        courses: [...MA1List(), ...MA2List(), ...MA3List(), ...MA4List()],
+        // MA1 is autumn 2023. No courses in MA2, spring 2024, because of the internship at Adnovum.
+        courses: [...MA1List(), ...MA3List(), ...MA4List(), ...MA5List(), ...MA6List(), ...MA7List()],
     },
     {
         name: 'EPFL',
@@ -56,7 +59,7 @@ export const summerPrograms = [
 export const COURSE_TOPICS = ['AI and data', 'Computer science', 'Math and science', 'Business and society'] as const;
 
 // The course type is the department code, which says nothing about AI, so those are matched by name.
-const AI_COURSE = /machine learning|artificial intell|language models|perception|intelligence lab|data science|big data|bandit|internet analytics/i;
+const AI_COURSE = /machine learning|artificial intell|language models|perception|intelligence lab|data science|big data|bandit|internet analytics|SPCL/i;
 
 export function courseTopic({ name, type }: ICourse): typeof COURSE_TOPICS[number] {
     if (AI_COURSE.test(name)) return 'AI and data';
