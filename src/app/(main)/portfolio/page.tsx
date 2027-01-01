@@ -51,8 +51,6 @@ export default function Portfolio() {
     return (
         <>
             <Hero/>
-            {/*<AboutMe/>*/}
-            {/*<TeckStack/>*/}
             <WorkExperience />
             <ResearchProjects />
             <SoftwareProjects />
@@ -79,57 +77,16 @@ const Hero = () => (
                                 around us, guiding my life&apos;s goals beyond personal desires.
                             </p>
 
-                            {/*<p>*/}
-                            {/*    My interests span across various activities, offering me a well-rounded lifestyle:*/}
-                            {/*</p>*/}
-                            {/*<ul className="list-disc pl-8">*/}
-                            {/*    <li>Avid reader, continuously expanding my knowledge and perspectives.</li>*/}
-
-                            {/*    <li>Martial arts enthusiast, practicing Karate (7 years), Taekwondo + Hapkido (2*/}
-                            {/*        years).*/}
-                            {/*    </li>*/}
-                            {/*    <li>Outdoor enthusiast, enjoying nature through walking and running.</li>*/}
-
-                            {/*    <li>Salsa dancer, practising weekly (1 year). Also enjoying ballroom dances, West Coast*/}
-                            {/*        Swing, and*/}
-                            {/*        Bachata (1 semester).*/}
-                            {/*    </li>*/}
-
-                            {/*    <li>Amateur Guitarist, learning on my own with youtube.</li>*/}
-                            {/*</ul>*/}
-                            {/*<p>You can checkout my Github, my youtube channel or my blog posts</p>*/}
-                            {/*<p>*/}
-
-                            {/*    Dive deeper into my thoughts and ideas by reading my blog posts.*/}
-                            {/*</p>*/}
-                            {/*<p>*/}
-                            {/*    For those interested in code and ongoing projects, visit my GitHub profile.*/}
-                            {/*</p>*/}
-
                             <p>
                                 I am always open to new opportunities and eager to connect with like-minded
                                 individuals.
                                 Let&apos;s collaborate and make the world a better place, one step at a time!
                             </p>
-                            {/*<p>*/}
-                            {/*	I am a software engineer, content creator and student living in Switzerland.*/}
-                            {/*</p>*/}
-                            {/*<p>*/}
-                            {/*	This is my portfolio page :)*/}
-                            {/*</p>*/}
                         </div>
 
                     </div>
 
                     <div className="flex justify-center md:justify-start pb-10 md:pb-0">
-                        {/* <Link href="/portfolio/cv/resume.pdf" download="resume"
-                              target="_blank"
-                              style={{marginRight: '16px'}}>
-                            <button type="button"
-                                    className="py-2 px-2 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-border-default bg-bg-elevated text-text-secondary shadow-xs hover:bg-bg-highlight disabled:opacity-50 disabled:pointer-events-none">
-                                Download my CV
-                            </button>
-                        </Link> */}
                         <Link href={EMAIL_LINK} style={{marginRight: '16px'}}>
                             <button type="button"
                                     className="py-2 px-2 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-border-default bg-bg-elevated text-text-secondary shadow-xs hover:bg-bg-highlight disabled:opacity-50 disabled:pointer-events-none">
@@ -162,30 +119,6 @@ const Hero = () => (
         </div>
     </div>
 )
-
-// const AboutMe = () => (
-//     <Wrapper>
-//         <h1 className="font-semibold text-2xl">
-//             About Me
-//         </h1>
-//         <p className="mt-2 text-lg text-gray-400 py-2">
-//             Hi everyone 👋, I&apos;m Thösam Norlha-Tsang. I go to ETHZ where I study computer science. My personal
-//             website is where I showcase my projects, writing, statistics, experience, and more. Feel free to reach
-//             out via email or any social media. or subscribe to my newsletter !
-//         </p>
-//     </Wrapper>
-// )
-
-//const TeckStack = () => (
-//    <Wrapper>
-//        <h1 className="font-semibold text-2xl py-6">
-//            Tech Stack
-//        </h1>
-//        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-2">
-//            {
-//                skillsList().map((item) =>
-//                    <SkillCard name={item.name} image={item.image} link={item.link} key={item.name}
-// description={item.description}/> ) } </div> </Wrapper> )
 
 const WorkExperience = () => (
     <Wrapper>
@@ -296,15 +229,6 @@ const Education = () => (
             <div className="grid md:grid-cols-2 gap-6 text-left pb-12">
                 {MA1List().map((course, index) => <CourseCard course={course} key={course.code} index={index}/>)}
             </div>
-            {/*<Wrapper>*/}
-            {/*<div className=" mx-auto pb-8 px-8">*/}
-            {/*    <div className="items-center flex flex-wrap">*/}
-            {/*        <div className="w-full ml-auto mr-auto text-left no-underline">*/}
-            {/*            <WorkCard work={adnovumInternship()} key={adnovumInternship().title}/>*/}
-            {/*        </div>*/}
-            {/*    </div>*/}
-            {/*</div>*/}
-            {/*</Wrapper>*/}
 
             <h4 className="font-semibold text-xl py-6 text-text-primary">
                 ETHZ - Year 2 - Semester 2

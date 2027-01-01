@@ -24,7 +24,7 @@ reviews:
     - path: "src/app/**/page.tsx"
       instructions: >
         Page components must export a generateMetadata() function for SEO.
-        Use Framer Motion fadeUpVariant for entrance animations.
+        Use GSAP fadeUp for entrance animations.
         Mark interactive components with 'use client'.
     - path: "src/app/**/layout.tsx"
       instructions: >
@@ -34,7 +34,7 @@ reviews:
       instructions: >
         Components use Tailwind CSS v4 with semantic color tokens defined
         in globals.css (e.g. --color-primary, --color-background). Use
-        Framer Motion for animations. Mark interactive components with
+        GSAP for animations. Mark interactive components with
         'use client'.
     - path: "src/utils/**/*.ts"
       instructions: >
