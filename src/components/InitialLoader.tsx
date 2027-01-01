@@ -34,6 +34,8 @@ export default function InitialLoader() {
         document.body.style.overflow = ''
         sessionStorage.setItem('visited', 'true')
         gsap.set(container, { visibility: 'hidden' })
+        // Once per visit: coming back to the homepage later must not replay the entrance
+        setTimeout(() => delete container.dataset.lifting, 1000)
       },
     })
 
@@ -65,7 +67,8 @@ export default function InitialLoader() {
     tl.to(tibetanText, { opacity: 0, y: -5, duration: 0.4, ease: 'power2.in' })
     tl.to(subtitle, { opacity: 0, y: -5, duration: 0.3, ease: 'power2.in' }, '<')
 
-    // Overlay slides up
+    // Overlay slides up, and the hero enters behind it (globals.css)
+    tl.call(() => { container.dataset.lifting = '' })
     tl.to(container, {
       yPercent: -100,
       duration: 0.6,

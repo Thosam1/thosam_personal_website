@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import Image from 'next/image'
 import Link from 'next/link';
+import { Caveat } from 'next/font/google';
 import { FiGithub, FiInstagram, FiLinkedin, FiMail, FiYoutube } from 'react-icons/fi';
 import { EMAIL_LINK, FULL_NAME, GITHUB_LINK, INSTAGRAM_LINK, LINKEDIN_LINK, YOUTUBE_LINK } from '@/constants';
 import ExpandableRow from '@/components/ExpandableRow';
@@ -13,6 +14,8 @@ import { COURSE_TOPICS, courseTopic, schoolsList, summerPrograms } from '../../.
 import IProject from '../../../data/portfolio/projects/interface_project';
 import researchProjectsList from '../../../data/portfolio/projects/researchProjectsList';
 import softwareProjectsList from '../../../data/portfolio/projects/softwareProjectsList';
+
+const handwriting = Caveat({ subsets: ['latin'], weight: '600' })
 
 const jsonLd = {
     '@context': 'https://schema.org',
@@ -30,7 +33,7 @@ const jsonLd = {
             '@id': `${process.env.WEBSITE_URL}/#person`,
             name: FULL_NAME,
             url: process.env.WEBSITE_URL,
-            image: `${process.env.WEBSITE_URL}/home/thosam-portrait.webp`,
+            image: `${process.env.WEBSITE_URL}/home/thosam-nepal.webp`,
             sameAs: [GITHUB_LINK, LINKEDIN_LINK, YOUTUBE_LINK, INSTAGRAM_LINK, 'https://thosam1.substack.com'],
             alumniOf: { '@type': 'CollegeOrUniversity', name: 'EPFL', url: 'https://www.epfl.ch' },
             affiliation: { '@type': 'CollegeOrUniversity', name: 'ETH Zurich', url: 'https://ethz.ch' },
@@ -73,21 +76,18 @@ const SOCIALS = [
 
 const Hero = () => (
     <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
-        <Image
-            src="/home/thosam-portrait.webp"
-            alt={FULL_NAME}
-            width={512}
-            height={512}
-            priority
-            className="size-32 flex-none border border-border-default p-1 sm:order-last dark:border-0 dark:p-0"
-        />
+        <figure className="enter-lead ml-1 w-fit flex-none -rotate-3 bg-white p-2 shadow-xl shadow-black/40 sm:order-last">
+            {/* Already sized and compressed. Optimizing it again made it blurry. */}
+            <Image src="/home/thosam-nepal.webp" alt={FULL_NAME} width={640} height={640} priority unoptimized className="size-36" />
+            <figcaption className={`${handwriting.className} flex h-9 items-end justify-center text-2xl leading-none text-neutral-700`}>Nepal 2026</figcaption>
+        </figure>
         <div>
-            <h1 className="text-4xl font-bold leading-tight tracking-tight text-text-primary sm:-mt-2 sm:text-5xl sm:leading-tight">
+            <h1 className="enter-lead text-4xl font-bold leading-tight tracking-tight text-text-primary sm:-mt-2 sm:text-5xl sm:leading-tight">
                 Hi, I&apos;m Thösam{' '}
                 <span className="whitespace-nowrap text-base font-normal tracking-normal text-text-secondary sm:text-lg">(@tho_norlha)</span>
             </h1>
-            <p className="pt-3 text-lg leading-relaxed">{TAGLINE}</p>
-            <ul className="-ml-2.5 flex pt-2">
+            <p className="enter-support pt-3 text-lg leading-relaxed">{TAGLINE}</p>
+            <ul className="enter-last -ml-2.5 flex pt-2">
                 {SOCIALS.map(({ label, href, Icon }) => (
                     <li key={label}>
                         <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="flex size-10 items-center justify-center text-xl transition duration-200 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent motion-safe:hover:-translate-y-0.5"><Icon aria-hidden /></a>
@@ -167,8 +167,6 @@ const Education = () => (
 
 const Projects = ({ title, projects }: { title: string; projects: IProject[] }) => (
     <Section title={title}>
-        <div className="grid items-start gap-5 pt-5 sm:grid-cols-2">
-            {projects.map((project) => <ProjectCard project={project} key={project.title} />)}
-        </div>
+        {projects.map((project) => <ProjectCard project={project} key={project.title} />)}
     </Section>
 )
