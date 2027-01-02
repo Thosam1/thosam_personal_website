@@ -1,58 +1,54 @@
-export function amperecloud(): IWork {
-    return {
-        title: 'Software Engineer At Amperecloud',
-        description: 'Worked 6 months as a software engineer in Berlin, Germany. Building microservices to accelerate the transition to renewable energies.',
-        dates: 'February 2026 – July 2026',
-        blogLink: '',
-        recommendationLink: '',
-        tags: [
-            'Typescript',
-            'WebDev'
-        ],
-        images: [
-            '/portfolio/internships/amperecloud.png',
-        ]
-    };
-}
-
-export function adnovumInternship(): IWork {
-    return {
-        title: 'Software Engineer At Adnovum',
-        description: '6 month internship at Adnovum in software engineering in Zurich, Switzerland. Working with spring boot microservices using agile software development methodology.',
-        dates: 'February 2024 – July 2024',
-        blogLink: '',
-        recommendationLink: '/portfolio/internships/adnovum_exit_recommendation_letter.pdf',
-        tags: [
-            'Java',
-            'WebDev'
-        ],
-        images: [
-            '/portfolio/internships/adnovum.jpg',
-        ]
-    };
-}
-
-export function privateTutor(): IWork {
-    return {
-        title: 'Private tutor',
-        dates: 'January 2015 – May 2023',
-        description: 'For over eight years, I had the privilege of tutoring more than 20 students in mathematics, physics, and sciences. What began as a simple way to help classmates grew into a meaningful part of my life. ' +
-            'I shared my passion for these subjects and watched my students gain confidence, clarity and curiosity. My approach was always guided by patience, compassion and this genuine wish to see them succeed, not just at school but also in life.',
-        blogLink: '',
-        recommendationLink: '',
-        tags: [],
-        images: [
-            '/portfolio/internships/tutoring.png',
-        ]
-    };
-}
-
 export interface IWork {
-    title: string;
+    company: string;
+    role: string;
     dates: string;
+    logo: string;
     description: string;
-    blogLink: string;
-    recommendationLink: string;
-    tags: string[];
-    images: string[];
 }
+
+const worksList: IWork[] = [
+    {
+        company: 'Amperecloud',
+        role: 'Software Engineer',
+        dates: 'Feb 2026 – Jul 2026',
+        logo: '/portfolio/logos/amperecloud.png',
+        description: 'Building microservices to accelerate the transition to renewable energies.',
+    },
+    {
+        company: 'ETH Zurich · Scalable Parallel Computing Lab (SPCL)',
+        role: 'Graduate Researcher',
+        dates: 'Oct 2025 – Feb 2026',
+        logo: '/portfolio/logos/eth.png',
+        description: 'Researching ethical reasoning and alignment in large language models, implementing reasoning strategies in a modular graph-based framework and evaluating them on public moral-reasoning benchmarks.',
+    },
+    {
+        company: 'Adnovum',
+        role: 'Software Engineer Intern',
+        dates: 'Feb 2024 – Jul 2024',
+        logo: '/portfolio/logos/adnovum.png',
+        description: 'Developed Java Spring Boot microservices and data-ingestion pipelines, contributing to automated testing, CI/CD workflows, and production deployments in a cross-functional engineering team.',
+    },
+    {
+        company: 'EPFL · INDY Lab',
+        role: 'Undergraduate Researcher',
+        dates: 'Jan 2023 – Jun 2023',
+        logo: '/portfolio/logos/epfl-logo.png',
+        description: 'Bachelor thesis at INDY Lab on bandit algorithms for recommendation systems, evaluating their performance in simulations and on Amazon Music data.',
+    },
+    {
+        company: "CVAJ · Centre vaudois d'aide à la jeunesse",
+        role: 'Private Tutor, Mathematics & Science',
+        dates: 'Jan 2015 – May 2023',
+        logo: '/portfolio/logos/cvaj.png',
+        description: 'Tutored 20+ students in mathematics, physics, and science, adapting explanations to individual learning styles and helping students build confidence and problem-solving skills.',
+    },
+    {
+        company: 'EPFL',
+        role: 'Teaching Assistant, Linear Algebra',
+        dates: 'Sep 2021 – Dec 2021',
+        logo: '/portfolio/logos/epfl-logo.png',
+        description: 'Led problem-solving sessions for undergraduate linear algebra, helping students develop a stronger understanding of core mathematical concepts.',
+    },
+];
+
+export default worksList;

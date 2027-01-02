@@ -6,4 +6,5 @@ export default interface IProject {
     pdfLink?: string;
     tags: string[];
     images: string[];
+    imagePosition?: 'object-top' | 'object-center';
 }

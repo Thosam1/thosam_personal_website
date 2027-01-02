@@ -16,8 +16,8 @@ const tibetanFont = Noto_Serif_Tibetan({
 })
 
 /* Default SEO */
-const title = 'Home | Thösam Norlha-Tsang'
-const description = 'Hello there 👋, this is my personal website where I showcase my work 😄'
+const title = 'Thösam Norlha-Tsang | AI/ML Engineer & Content Creator'
+const description = 'AI/ML engineer and content creator, MSc Computer Science at ETH Zurich. My work, projects, videos and blog.'
 export const metadata: Metadata = {
 	title,
 	description,
@@ -50,9 +50,9 @@ export default function RootLayout({
 	return (
 		<html lang="en" className={tibetanFont.variable} suppressHydrationWarning>
 		<body>
-			{/* Without JS nothing removes the loader or fades cards in; exact match leaves the closed menu and rocket hidden */}
+			{/* Without JS nothing removes the loader fades cards in or opens cut-off text; exact match leaves the closed menu and rocket hidden */}
 			<noscript>
-				<style>{'[data-initial-loader]{display:none!important}[style="opacity:0"]{opacity:1!important}'}</style>
+				<style>{'[data-initial-loader]{display:none!important}[style="opacity:0"]{opacity:1!important}[data-clamp]{-webkit-line-clamp:none!important}[data-clamp]+button{display:none!important}'}</style>
 			</noscript>
 			<ThemeProvider>
 				<PageTransitionProvider>
