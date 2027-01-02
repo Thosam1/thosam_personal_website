@@ -146,25 +146,27 @@ const ScrollToTopButton: React.FC = () => {
 			});
 		}
 
-		gsap.to(containerRef.current, {
-			y: -400,
-			autoAlpha: 0,
-			scale: 1.5,
-			duration: 0.8,
-			ease: "power2.in",
-			onComplete: () => {
-				isAnimating.current = false;
-				// Someone who stopped the ride halfway gets the rocket back
-				gsap.delayedCall(0.6, () => { if (buttonRef.current && window.scrollY > 100) appear(); });
-				// Reset for next appearance
-				if (buttonRef.current) {
-					gsap.set(buttonRef.current, { scale: 1 });
-				}
-				if (flameRef.current) {
-					gsap.set(flameRef.current, { opacity: 0, scaleY: 1, scaleX: 1 });
-				}
-			},
-		});
+		// The browser flies it, not GSAP: in Low Power Mode Safari runs JavaScript animations at 30 frames per second
+		const container = containerRef.current;
+		gsap.killTweensOf(container);
+		const flight = container.animate(
+			[{ transform: "none", opacity: 1 }, { transform: "translateY(-400px) scale(1.5)", opacity: 0 }],
+			{ duration: 800, easing: "cubic-bezier(0.55, 0.055, 0.675, 0.19)", fill: "forwards" }
+		);
+		flight.onfinish = () => {
+			gsap.set(container, { autoAlpha: 0 });
+			flight.cancel();
+			isAnimating.current = false;
+			// Someone who stopped the ride halfway gets the rocket back
+			gsap.delayedCall(0.6, () => { if (buttonRef.current && window.scrollY > 100) appear(); });
+			// Reset for next appearance
+			if (buttonRef.current) {
+				gsap.set(buttonRef.current, { scale: 1 });
+			}
+			if (flameRef.current) {
+				gsap.set(flameRef.current, { opacity: 0, scaleY: 1, scaleX: 1 });
+			}
+		};
 
 		window.scrollTo({ top: 0, behavior: "smooth" });
 	}, [appear]);
@@ -173,7 +175,7 @@ const ScrollToTopButton: React.FC = () => {
 		<div className="fixed bottom-4 right-4 z-20 lg:bottom-12 lg:right-24">
 			<div
 				ref={containerRef}
-				className="relative inline-flex items-center justify-center"
+				className="relative inline-flex items-center justify-center will-change-transform"
 				style={{ opacity: 0, visibility: "hidden" }}
 			>
 				{/* Progress ring */}
