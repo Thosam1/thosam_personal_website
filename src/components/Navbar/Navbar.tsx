@@ -86,7 +86,7 @@ const Navbar: React.FC<{ searchItems: ISearchItem[] }> = ({ searchItems }) => {
 			{/* Mobile menu. Always rendered, so it can fade out too */}
 			<div
 				id="mobile-menu"
-				className={`fixed inset-x-0 top-0 z-10 flex h-dvh flex-col items-center justify-center bg-bg-base text-text-primary transition-[opacity,visibility] duration-150 lg:hidden ${isNavOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}
+				className={`fixed inset-x-0 top-0 z-40 flex h-dvh flex-col items-center justify-center bg-bg-base text-text-primary transition-[opacity,visibility] duration-150 lg:hidden ${isNavOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}
 			>
 				{NAV_LINKS.map((link) => (
 					<Link
