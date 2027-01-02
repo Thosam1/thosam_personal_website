@@ -1,21 +1,22 @@
 import { ReactNode } from 'react';
 import Image from 'next/image'
 import Link from 'next/link';
-import { Caveat } from 'next/font/google';
-import { FiGithub, FiInstagram, FiLinkedin, FiMail, FiYoutube } from 'react-icons/fi';
-import { EMAIL_LINK, FULL_NAME, GITHUB_LINK, INSTAGRAM_LINK, LINKEDIN_LINK, YOUTUBE_LINK } from '@/constants';
+import { EMAIL_LINK, FULL_NAME, GITHUB_LINK, INSTAGRAM_LINK, LINKEDIN_LINK, NEWSLETTER_LINK, X_LINK, YOUTUBE_LINK } from '@/constants';
 import ExpandableRow from '@/components/ExpandableRow';
 import LatestVideos from '@/components/LatestVideos';
+import Polaroid from '@/components/Polaroid';
 import ProjectCard from '@/components/ProjectCard';
 import Skills from '@/components/Skills';
+import SocialLinks from '@/components/SocialLinks';
 import ArrowLink from '@/components/ArrowLink';
+import volunteeringList from '../../../data/portfolio/volunteeringList';
 import worksList from '../../../data/portfolio/worksList';
 import { COURSE_TOPICS, courseTopic, schoolsList, summerPrograms } from '../../../data/portfolio/education/schoolsList';
+import { anchor } from '@/utils/slugify';
+import { BUDDHIST_STUDIES } from '@/utils/search';
 import IProject from '../../../data/portfolio/projects/interface_project';
 import researchProjectsList from '../../../data/portfolio/projects/researchProjectsList';
 import softwareProjectsList from '../../../data/portfolio/projects/softwareProjectsList';
-
-const handwriting = Caveat({ subsets: ['latin'], weight: '600' })
 
 const jsonLd = {
     '@context': 'https://schema.org',
@@ -34,7 +35,7 @@ const jsonLd = {
             name: FULL_NAME,
             url: process.env.WEBSITE_URL,
             image: `${process.env.WEBSITE_URL}/home/thosam-nepal.webp`,
-            sameAs: [GITHUB_LINK, LINKEDIN_LINK, YOUTUBE_LINK, INSTAGRAM_LINK, 'https://thosam1.substack.com'],
+            sameAs: [GITHUB_LINK, LINKEDIN_LINK, YOUTUBE_LINK, INSTAGRAM_LINK, X_LINK, NEWSLETTER_LINK],
             alumniOf: { '@type': 'CollegeOrUniversity', name: 'EPFL', url: 'https://www.epfl.ch' },
             affiliation: { '@type': 'CollegeOrUniversity', name: 'ETH Zurich', url: 'https://ethz.ch' },
         },
@@ -52,6 +53,7 @@ export default function Home() {
             <LatestVideos />
             <WorkExperience />
             <Education />
+            <Volunteering />
             <Section title="Skills"><Skills /></Section>
             <Projects title="Research & AI/ML Experience" projects={researchProjectsList()} />
             <Projects title="Software Engineering Experience" projects={softwareProjectsList()} />
@@ -60,40 +62,25 @@ export default function Home() {
 }
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-    <section className="pt-14">
+    <section id={anchor(title)} className="pt-14">
         <h2 className="border-b border-border-default pb-3 text-xl font-semibold text-text-primary">{title}</h2>
         {children}
     </section>
 )
 
-const SOCIALS = [
-    { label: 'YouTube', href: YOUTUBE_LINK, Icon: FiYoutube },
-    { label: 'Instagram', href: INSTAGRAM_LINK, Icon: FiInstagram },
-    { label: 'GitHub', href: GITHUB_LINK, Icon: FiGithub },
-    { label: 'LinkedIn', href: LINKEDIN_LINK, Icon: FiLinkedin },
-    { label: 'Email', href: EMAIL_LINK, Icon: FiMail },
-]
-
 const Hero = () => (
     <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
-        <figure className="enter-lead ml-1 w-fit flex-none -rotate-3 bg-white p-2 shadow-xl shadow-black/40 sm:order-last">
+        <Polaroid caption="Nepal 2026" className="enter-lead ml-1 flex-none -rotate-3 sm:order-last">
             {/* Already sized and compressed. Optimizing it again made it blurry. */}
             <Image src="/home/thosam-nepal.webp" alt={FULL_NAME} width={640} height={640} priority unoptimized className="size-36" />
-            <figcaption className={`${handwriting.className} flex h-9 items-end justify-center text-2xl leading-none text-neutral-700`}>Nepal 2026</figcaption>
-        </figure>
+        </Polaroid>
         <div>
             <h1 className="enter-lead text-4xl font-bold leading-tight tracking-tight text-text-primary sm:-mt-2 sm:text-5xl sm:leading-tight">
                 Hi, I&apos;m Thösam{' '}
                 <span className="whitespace-nowrap text-base font-normal tracking-normal text-text-secondary sm:text-lg">(@tho_norlha)</span>
             </h1>
             <p className="enter-support pt-3 text-lg leading-relaxed">{TAGLINE}</p>
-            <ul className="enter-last -ml-2.5 flex pt-2">
-                {SOCIALS.map(({ label, href, Icon }) => (
-                    <li key={label}>
-                        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="flex size-10 items-center justify-center text-xl transition duration-200 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent motion-safe:hover:-translate-y-0.5"><Icon aria-hidden /></a>
-                    </li>
-                ))}
-            </ul>
+            <SocialLinks className="enter-last pt-2" />
         </div>
     </header>
 )
@@ -150,7 +137,7 @@ const Education = () => (
                 </div>
             </ExpandableRow>
         ))}
-        <ExpandableRow logo="/portfolio/logos/buddha-eyes.webp" title="Buddhist philosophy and Tibetan studies" subtitle="Two summers in India" dates="2024, 2025">
+        <ExpandableRow logo="/portfolio/logos/buddha-eyes.webp" {...BUDDHIST_STUDIES} dates="2024, 2025">
             <div className="space-y-5">
                 {summerPrograms.map(({ school, place, dates, description }) => (
                     <div key={school}>
@@ -162,6 +149,19 @@ const Education = () => (
                 <ArrowLink href="/blog/summer-2024">Read blog post</ArrowLink>
             </div>
         </ExpandableRow>
+    </Section>
+)
+
+const Volunteering = () => (
+    <Section title="Volunteering">
+        {volunteeringList.map(({ company, role, dates, logo, description, url }) => (
+            <ExpandableRow key={company + role} logo={logo} title={company} subtitle={role} dates={dates}>
+                <div className="space-y-5">
+                    <p>{description}</p>
+                    <ArrowLink href={url}>{`Visit ${company}`}</ArrowLink>
+                </div>
+            </ExpandableRow>
+        ))}
     </Section>
 )
 

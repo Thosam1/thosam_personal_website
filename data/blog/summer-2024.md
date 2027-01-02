@@ -20,7 +20,7 @@ When reflecting on my past relationship and recalling some of the conflicts we h
 
 My mind was in a messy place, which led me to cultivate many negative emotions, it was tough on my side and I think it was tougher on her side. I thought that learning how to manage my mind and my emotions would be a precious skill to learn, so I started searching online on how to do this. 
 
-The best materials I have found were from Buddhism. In Tibetan, Buddhism is called ནང་ཆོས་ (pronounced “nang chö”) which translates to “the Dharma of the insiders”. Insider meaning someone who seeks the truth not outside but within themselves, by analyzing the nature of their own mind. I saw something, some wisdom and some detailed explanations to our inner mind in the buddhist scriptures. I believed that by learning more about the wisdom contained in those texts, it would help me be more in control of my own mind and emotions.
+The best materials I have found were from Buddhism. In Tibetan, Buddhism is called ནང་ཆོས་ (pronounced “nang chö”) which translates to “the Dharma of the insiders”. Insider meaning someone who seeks the truth not outside but within themselves, by analyzing the nature of their own mind. I saw something, some wisdom and some detailed explanations to our inner mind in the Buddhist scriptures. I believed that by learning more about the wisdom contained in those texts, it would help me be more in control of my own mind and emotions.
 
 # Before the trip
 
@@ -59,7 +59,7 @@ In the Tibetan religious culture course, we would read a book called: “**Lectu
 
 In the Tibetan Grammar class, the teacher helped me realize that written Tibetan and spoken Tibetan differ in many ways. That grammar was crucial to understand the meaning of some words or sentences, especially when studying Buddhism. 
 
-Those classes were on every week days, from 8:00am to 12:30pm.
+Those classes were on every weekday, from 8:00am to 12:30pm.
 
 ## Daily Schedule
 
@@ -70,7 +70,7 @@ My daily schedule would look like this on every week day (weekends were free !):
 - 8:00am - Courses
 - 10:00am - Break (tea time !)
 - 10:30am - Courses
-- 12:30am - Lunch
+- 12:30pm - Lunch
 - 2:00pm - Studying time
 - 4:00pm - Free time
 - 6:00pm - Dinner
@@ -98,7 +98,7 @@ On the ground floor, there is a library: 2 rooms, one containing English books a
 
 There are 2 floors where you can explore sculptures and old artefacts. There are also Buddhist philosophy and Tibetan language courses if it is something that interests you, there is information on the website. Feel free to ask the people working there :).
 
-## Tibetan Institue of Performing Arts
+## Tibetan Institute of Performing Arts
 
 - [https://tipa.asia](https://tipa.asia/)
 
@@ -112,7 +112,7 @@ If you want to attend one of the Dalai Lama’s teachings, you should look on th
 
 Other than visiting the monastery, inside there is a bookshop where you can buy many interesting books. For someone coming from abroad, the prices are very good 😊.
 
-Also, you will see many people going on a “kora” which is a type of pilgrimage where you walk around the something sacred site. You will see many prayer flags and prayer wheels.
+Also, you will see many people going on a “kora” which is a type of pilgrimage where you walk around a sacred site. You will see many prayer flags and prayer wheels.
 
 This should be the path:
 
@@ -120,7 +120,7 @@ This should be the path:
 
 ## Norbulingka Institute
 
-- [https://norbulingka.org](https://norbulingka.org/)/
+- [https://norbulingka.org](https://norbulingka.org/)
 
 If you are interested in Tibetan arts, it might be worth visiting the institute. You will be able to immerse yourself in Tibetan woodcraft, Thangka painting, … You will be able to see the artists in their work.
 
@@ -142,11 +142,11 @@ Honestly, I hope you will not have to go to the hospital, but in case you get si
 
 During the trip, I realized a few things here and there. I will attempt to illustrate those findings.
 
-2 things that really helped me during the trip was **having very little expectations** and **reaching out to people**. I wanted to make the most out of the time I spend there. I didn’t have a rigid plan, therefore I was flexible enough to take on the opportunities that presented themselves. Reaching out to people was important for me, I knew that one month at a university was a very limited amount of time. Therefore, I did my best to talk to people. Being genuinely interested in them helped me connect with them :). Eating at different tables, grabbing tea, going for walks together, going to Mount View (if you know, you know 😉). 
+2 things that really helped me during the trip was **having very little expectations** and **reaching out to people**. I wanted to make the most out of the time I spent there. I didn’t have a rigid plan, therefore I was flexible enough to take on the opportunities that presented themselves. Reaching out to people was important for me, I knew that one month at a university was a very limited amount of time. Therefore, I did my best to talk to people. Being genuinely interested in them helped me connect with them :). Eating at different tables, grabbing tea, going for walks together, going to Mount View (if you know, you know 😉). 
 
 Connecting with them, sharing our stories really helped me understand them but also helped understanding myself. The social aspect and the people I met was definitely a major part of the trip. By listening to their stories, spending time together, I realized that  we aren’t so different from each other, that despite living in different countries, having a different past, we can all relate to each other to some extent through our hopes, our fears, our dreams.
 
-Feeling privileged and appreciative of the things we have here in the West. This is something that you will encounter if you travel in India. You just need to walk through the streets of Delhi to realize how much of a different life people have there. There are countless of homeless people, children included. They are struggling every day to have something to eat. They are *surviving*. Some have serious disabilities or illnesses but do not have the money to go for treatment at a hospital. On the streets, I have seen people from all ages beg for food, for money. Some didn’t have limbs, some were blind, and you know, when they ask you for some money, you cannot help but feel compassionate towards them. 
+Feeling privileged and appreciative of the things we have here in the West. This is something that you will encounter if you travel in India. You just need to walk through the streets of Delhi to realize how much of a different life people have there. There are countless homeless people, children included. They are struggling every day to have something to eat. They are *surviving*. Some have serious disabilities or illnesses but do not have the money to go for treatment at a hospital. On the streets, I have seen people from all ages beg for food, for money. Some didn’t have limbs, some were blind, and you know, when they ask you for some money, you cannot help but feel compassionate towards them. 
 
 For example, there was a person which I saw on the road, he had a hammer in his hand, and he was hitting a brick to break it down into smaller pieces in order to “fix” the road. That was his job ! I saw so many diverse professions that here in the West we would not even think of. Seeing those things with my own eyes, made me feel grateful for the life I have. 
 
@@ -156,7 +156,7 @@ Health is really important, it is funny how this quote resonates: « A healthy 
 
 There is a lovely nun in my class that helped me and accompanied me to the hospital. On the way back, I asked her what she thought about sickness, because I was in so much pain. 
 
-She told me that I can try meditating on other people’s sufferings. By taking a step back on my own problem and directing my attention towards other people’s suffering, in some sense made my own suffering very little. It did not mean that I had to deny the fact that I was sick and that I felt pain, in fact I acknowledged my illness. However, I thought to myself. How can I complain about it when I have the ability to go to the hospital, to get a treatment, to have medicine, to have people who care about me… When I would be healthy again in a month, how could I complain about this ? It is true that I felt pain, but also focusing too much on it makes it “bigger” of a problem that what it really is.
+She told me that I can try meditating on other people’s sufferings. By taking a step back on my own problem and directing my attention towards other people’s suffering, in some sense made my own suffering very little. It did not mean that I had to deny the fact that I was sick and that I felt pain, in fact I acknowledged my illness. However, I thought to myself. How can I complain about it when I have the ability to go to the hospital, to get a treatment, to have medicine, to have people who care about me… When I would be healthy again in a month, how could I complain about this ? It is true that I felt pain, but also focusing too much on it makes it “bigger” of a problem than what it really is.
 
 One thing that she told me about was that when I feel my own suffering I can pray and wish  for no one else to go through that same suffering and pain. There is something beautiful about this, keeping our compassionate and kind nature even during difficult times. 
 
@@ -164,7 +164,7 @@ She also briefly mentioned the practice of “Tonglen”. I don’t know much mo
 
 In some way, getting sick is a good opportunity to meditate and to remind ourselves that good health is a blessing.
 
-Why meditate ? Why should we study and analyze the nature of our mind ? Most often, our mental projections are not reflections of reality. Let’s say there is a white snow mountain in front of you, the color should be white. However, you are wearing pink glasses that makes you see the mountain in pink color. What color is the mountain then ? Pink ? White ? You see, our mind is like those pink glasses. Our mind “twists” and “bend” reality. For example, if we are really attracted to someone, we might exaggerate their positive traits while disregarding their negatives. If we don’t like a person, we might exaggerate their negative traits and not even mention their qualities. If they do a good deed, we might even say that they did it because they had some ulterior motives. “He gave you something because he wanted something in return.” The bottom line is that **our mind has a tendency to exaggerate**, wether it is a positive thought/memory or a negative one. The problem is that living in our own “subjective” reality can create some unnecessary suffering. It is especially the discrepancy between the “subjective” reality and the “objective” reality that creates the suffering, in other words: not being in tune with reality. This is a form of ignorance that meditation aims to clear. When I say meditation, I mean **analytical meditation** which is mainly about studying, analyzing the nature of our mind, not the concentration meditation where you sit cross-legged and count while breathing. 
+Why meditate ? Why should we study and analyze the nature of our mind ? Most often, our mental projections are not reflections of reality. Let’s say there is a white snow mountain in front of you, the color should be white. However, you are wearing pink glasses that makes you see the mountain in pink color. What color is the mountain then ? Pink ? White ? You see, our mind is like those pink glasses. Our mind “twists” and “bends” reality. For example, if we are really attracted to someone, we might exaggerate their positive traits while disregarding their negatives. If we don’t like a person, we might exaggerate their negative traits and not even mention their qualities. If they do a good deed, we might even say that they did it because they had some ulterior motives. “He gave you something because he wanted something in return.” The bottom line is that **our mind has a tendency to exaggerate**, whether it is a positive thought/memory or a negative one. The problem is that living in our own “subjective” reality can create some unnecessary suffering. It is especially the discrepancy between the “subjective” reality and the “objective” reality that creates the suffering, in other words: not being in tune with reality. This is a form of ignorance that meditation aims to clear. When I say meditation, I mean **analytical meditation** which is mainly about studying, analyzing the nature of our mind, not the concentration meditation where you sit cross-legged and count while breathing. 
 
 The last topic I would like to discuss here is a theory about “opposite mental states” we learned in the Buddhist science and philosophy class. It states that in our mind, we can have different mental states at a certain time t. But ***2 opposite mental states cannot exist at the same time t in our mind***. Let me give you an example: being *attracted* vs being *repelled*. Let’s say that there is a very tasteful apple in front of you. Your mental state is *attracted* towards that apple at the moment. There is no repulsion. However, now you remember the last apple you had was really bad. You feel repelled, your mental state is in a state of repulsion. Your mind can shift between those 2 opposite mental states, it can go from one to the other, but those 2 *cannot coexist at the same time*. This is where it gets interesting. The opposite mental state of anger and hatred is compassion. At the moment when we are angry at someone, we are in “anger” mode. We are not in “compassion” mode. However, to reduce the anger, we can shift our focus, find reasons to feel more compassionate towards the object of our anger. By taking a step back over the situation, and especially cultivating compassion, we can reduce our anger. Personally, since I learned about this theory, I have been using it pretty often, and the result is that I hardly ever get angry. Maybe it might not make sense to you, but I really think the best way to learn is to practice and do your own experiments 😊.
 
@@ -176,7 +176,7 @@ Thank you to the principal for giving me the opportunity to stay at Sarah colleg
 
 Thank you to the teachers for teaching us with their heart and their patience.
 
-Thank you everyone for welcoming with open arms, for those conversations, those laughs, those smiles and sharing those beautiful memories. 💕
+Thank you everyone for welcoming me with open arms, for those conversations, those laughs, those smiles and sharing those beautiful memories. 💕
 
 Looking back, I think this was one of the best decisions I have taken in my life. I definitely learned a lot. Getting to know these lovely people, sharing our stories, our hopes, our dreams made me grow in a good way.
 

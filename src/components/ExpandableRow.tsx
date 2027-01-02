@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { ReactNode } from 'react'
 import { FiChevronDown } from 'react-icons/fi'
+import { rowAnchor } from '@/utils/slugify'
 
 interface IExpandableRow {
     logo: string
@@ -12,7 +13,7 @@ interface IExpandableRow {
 
 export default function ExpandableRow({ logo, title, subtitle, dates, children }: Readonly<IExpandableRow>) {
     return (
-        <details className="group border-b border-border-default">
+        <details id={rowAnchor(title, subtitle)} className="group scroll-mt-4 border-b border-border-default">
             <summary className="group/row flex cursor-pointer list-none items-center gap-4 py-4 focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
                 <Image src={logo} alt="" width={40} height={40} className="size-10 flex-none rounded-md border border-border-default transition-transform duration-200 motion-safe:group-hover/row:scale-110 dark:border-0" />
                 <div className="min-w-0 flex-1">

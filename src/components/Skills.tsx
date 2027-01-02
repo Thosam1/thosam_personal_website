@@ -3,7 +3,7 @@ import { IconType } from 'react-icons'
 import { FaDatabase, FaJava } from 'react-icons/fa'
 import { SiDocker, SiGrafana, SiKubernetes, SiMongodb, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython, SiPytorch, SiRabbitmq, SiReact, SiRedis, SiSpringboot, SiTypescript, SiVuedotjs } from 'react-icons/si'
 
-const SKILLS: { name: string; Icon: IconType; color?: string }[] = [
+export const SKILLS: { name: string; Icon: IconType; color?: string }[] = [
     { name: 'Python', Icon: SiPython, color: '#3776AB' },
     { name: 'PyTorch', Icon: SiPytorch, color: '#EE4C2C' },
     { name: 'SQL', Icon: FaDatabase, color: '#64748B' },

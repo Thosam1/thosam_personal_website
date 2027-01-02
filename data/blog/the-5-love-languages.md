@@ -18,7 +18,7 @@ In this chapter, the author explains that similar to having spoken languages: Fr
 
 People tend to speak generally in their own native language because it is the language we feel the most comfortable in, and thus communicate with the love language they are the most familiar with.
 
-The author argues that one of the main reason why love fade after a marriage is because couples fail to understand each other’s love language and thus fail to communicate love in a way that is appreciated and felt by the spouse. *What makes one person feel loved emotionally is not always the thing that makes another person feel loved emotionally.*
+The author argues that one of the main reasons why love fades after a marriage is because couples fail to understand each other’s love language and thus fail to communicate love in a way that is appreciated and felt by the spouse. *What makes one person feel loved emotionally is not always the thing that makes another person feel loved emotionally.*
 
 Therefore, we must put in the effort to learn to communicate and understand other people’s love language.
 
@@ -38,13 +38,13 @@ When we fall in love, everything seems so *magical*. We feel amazing, we think a
 
 We wrongly believe that this amazing feeling, this happiness will last forever. Dr. Dorothy Tennov conducted studies on the “in-love” phenomenon and she concluded that the average lifespan of a romantic obsession is 2 years. After this, reality will set in and the little bumps we overlooked when we were in love now become huge mountains. We begin to assert ourselves, we will express our desires but they will differ. Little by little, this **illusion of intimacy** evaporates.
 
-The obsession we feel at the beginning is *ephemeral* and if marriage was a book, it would only be the introduction. When reality sets in and the “in-love” experience has run its course, this is the moment where “real” love can begin. **A love that unites reason and emotion.** It requires **responsibility** and **discipline** from both people to make this work, this kind of love also recognizes the need for **personal growth**. This the moment where we “choose” to love the other person, not just out of instinct or emotion. We must find appropriate ways to express this decision.
+The obsession we feel at the beginning is *ephemeral* and if marriage was a book, it would only be the introduction. When reality sets in and the “in-love” experience has run its course, this is the moment where “real” love can begin. **A love that unites reason and emotion.** It requires **responsibility** and **discipline** from both people to make this work, this kind of love also recognizes the need for **personal growth**. This is the moment where we “choose” to love the other person, not just out of instinct or emotion. We must find appropriate ways to express this decision.
 
 “How do we meet each other’s deep, emotional need to feel loved ?” Keeping the love tank full is essential to a happy relationship.
 
 # Love language #1: Words of affirmation
 
-Words of affirmation are basically ways to formulate *verbally* our love. They are generally express in a simple and straightforward way:
+Words of affirmation are basically ways to formulate *verbally* our love. They are generally expressed in a simple and straightforward way:
 
 “You look incredible in this dress.”
 
@@ -85,7 +85,7 @@ None of us is perfect. Love doesn’t bring back past failures. Sometimes we say
 
 ## Humble words
 
-Love make requests, not demands. If we are to develop an intimate relationship, we need to know each other’s desires. If we wish to love each other, we need to know what the other person wants. However, the way we express those desires is crucial. They should not come across as demands because this will erase any possibility of intimacy. We must instead give guidance in what we would like:
+Love makes requests, not demands. If we are to develop an intimate relationship, we need to know each other’s desires. If we wish to love each other, we need to know what the other person wants. However, the way we express those desires is crucial. They should not come across as demands because this will erase any possibility of intimacy. We must instead give guidance in what we would like:
 
 “Could you xxx ?”
 
@@ -99,7 +99,7 @@ This deep need to feel appreciated, we all have it inside of us. Words of affirm
 
 The first thing we can do to improve is to collect those words or sentences in a list whenever we hear or read words of affirmation. This way, we can take inspiration from this collection in order to communicate our love to people.
 
-We can also use indirect words of affirmation, when the person is not present, we could express our gratitude or appreciation towards this person to other people. Likewise, we can also praise the person in a public setting, in front of others (parents, friends, colleagues). For example, when given public honor for an accomplishment we can share the credit with your parter. The thing to remember, is that verbal appreciation is not only limited when we are with our partner in a 1 on 1 setting !
+We can also use indirect words of affirmation, when the person is not present, we could express our gratitude or appreciation towards this person to other people. Likewise, we can also praise the person in a public setting, in front of others (parents, friends, colleagues). For example, when given public honor for an accomplishment we can share the credit with your partner. The thing to remember, is that verbal appreciation is not only limited when we are with our partner in a 1 on 1 setting !
 
 Written words of affirmation through letters, post-it and text messages have the great benefit that they can be read over and over again.
 
@@ -124,7 +124,7 @@ Time is a precious commodity. When we sit down with our partner, and give each o
 
 ## Quality Conversations
 
-For someone whose primary love language is quality time, having a sympathetic dialogue where both individuals share their respective **experiences**, **thoughts**, **feelings** and **desires** in a friendly and **uninterrupted** ****context** is crucial to his or her emotional sense of being loved.
+For someone whose primary love language is quality time, having a sympathetic dialogue where both individuals share their respective **experiences**, **thoughts**, **feelings** and **desires** in a friendly and **uninterrupted** **context** is crucial to his or her emotional sense of being loved.
 
 Words of affirmation focus on what we are saying, whereas quality conversations focus on what we are hearing.
 
@@ -138,7 +138,7 @@ We should only give advice when it is requested and only in a kind manner.
 
 ### Learning how to talk
 
-Quality conversation not only requires sympathetic listening but also self-revelation. For intimacy to happen, we must share what we are thinking or feeling to our mate. For many people, especially those who grew up in homes where expressing thoughts, feelings and desires where not encouraged, this does not come naturally. Because we have learned to deny our feelings and thus are no longer in touch with our emotional selves.
+Quality conversation not only requires sympathetic listening but also self-revelation. For intimacy to happen, we must share what we are thinking or feeling to our mate. For many people, especially those who grew up in homes where expressing thoughts, feelings and desires were not encouraged, this does not come naturally. Because we have learned to deny our feelings and thus are no longer in touch with our emotional selves.
 
 However, to have intimacy, we must learn to reveal ourselves, to get in touch with our own feelings. “What emotions have I felt in the last 3 hours ?” We can recall an event and the feelings associated with it.
 
@@ -175,11 +175,11 @@ This allows the other person to clarify his/her feelings but also communicates t
 
 - Observing body language
 
-We can pay attention to their body language, tone of voice, facial expressions, eye brows, eye movements, hands, legs. Observing the person while listening to them can give us clues as to what they are feeling. Because sometimes, words can speak one message while body language speaks another.
+We can pay attention to their body language, tone of voice, facial expressions, eyebrows, eye movements, hands, legs. Observing the person while listening to them can give us clues as to what they are feeling. Because sometimes, words can speak one message while body language speaks another.
 
 - Offering non verbal cues
 
-Likewise, we can also offer them non verbal cues to communicate that we are listening and giving them our full undivided attention. This can be done via: regular eye contact, nodding, attentive posture (facing towards them), eye brows, mouth (eg: open), hands (eg: hands over the head).
+Likewise, we can also offer them non verbal cues to communicate that we are listening and giving them our full undivided attention. This can be done via: regular eye contact, nodding, attentive posture (facing towards them), eyebrows, mouth (eg: open), hands (eg: hands over the head).
 
 - Refuse to interrupt
 
@@ -219,13 +219,13 @@ What is essential is that:
 
 # Love language #3: Receiving gifts
 
-Gifts are fundamental expression of love. Gifts are reminder of love, good gifts often have emotional value. They are *visual* symbols of love.
+Gifts are a fundamental expression of love. Gifts are reminders of love, good gifts often have emotional value. They are *visual* symbols of love.
 
 The gift itself is a symbol that we were thinking of that person. It’s something that he/she can hold in his/her hand and think, “Look, he was thinking of me” “She remembered me”. The price is not important, what matters is that we were thinking of that person.
 
 ## Best Investment
 
-We all have different views on how to spend money. If we are a spender, we will spend money easily on gifts, but in the other hand, if we are a saver, we might feel emotional resistance to the idea of spending money as “an expression of love”. We don’t even purchase things for ourselves, why would we purchase something for our spouse ?
+We all have different views on how to spend money. If we are a spender, we will spend money easily on gifts, but on the other hand, if we are a saver, we might feel emotional resistance to the idea of spending money as “an expression of love”. We don’t even purchase things for ourselves, why would we purchase something for our spouse ?
 
 But this view is narrow minded, by saving money we care for our own emotional needs. We are not meeting the emotional needs of our spouse (especially in the case where his/her primary love language is receiving gifts). We must realise that this is the best investment we can make: investing in the relationship.
 
@@ -233,7 +233,7 @@ But this view is narrow minded, by saving money we care for our own emotional ne
 
 There is a gift that speaks more loudly than a gift that can be held in one’s hand. It is called the gift of self, the gift of presence.
 
-Being there for someone when they need you is important. For some people being there for them is more important than anything else in their mind. Physical presence in the time of crisis is the most powerful gift we can give to someone’s whose primary language is receiving gifts. Our body / presence becomes the symbol of our love.
+Being there for someone when they need you is important. For some people being there for them is more important than anything else in their mind. Physical presence in the time of crisis is the most powerful gift we can give to someone whose primary language is receiving gifts. Our body / presence becomes the symbol of our love.
 
 If the physical presence of your mate is important to you, it is important to verbalise it, do not expect them to read your mind. On the other hand, we should take those requests seriously because otherwise it might be misunderstood and communicate a message that we do not intend.
 
@@ -290,9 +290,9 @@ No one likes to be forced to do anything. Love cannot be demanded, it is freely 
 
 There are many forms of physical touch: holding hands, kissing, embracing, sexual intercourse… those are all ways to communicate emotional love to your partner.
 
-Physical is not limited to one localized area of the body. We have many tiny receptors that when touched will communicate signals to the brain. Those signals can cause pain or pleasure and we might interpret them as loving or hostile.
+Physical touch is not limited to one localized area of the body. We have many tiny receptors that when touched will communicate signals to the brain. Those signals can cause pain or pleasure and we might interpret them as loving or hostile.
 
-The main purpose of physical touch is its **psychological importance**. Lovingly touching our partner anywhere can be an expression of love. Some touches will bring them more pleasure than other, but what is important is to learn their dialect. Understand what they enjoy. We must be sensible to their needs and care about their perception of what is pleasant. Everyone is different and what we might perceive as pleasant might be uncomfortable or even irritating to our partner. The key is to communicate love through physical touch in a way that they perceive as loving.
+The main purpose of physical touch is its **psychological importance**. Lovingly touching our partner anywhere can be an expression of love. Some touches will bring them more pleasure than others, but what is important is to learn their dialect. Understand what they enjoy. We must be sensitive to their needs and care about their perception of what is pleasant. Everyone is different and what we might perceive as pleasant might be uncomfortable or even irritating to our partner. The key is to communicate love through physical touch in a way that they perceive as loving.
 
 This display of love touch can be explicit: massage, sexual intercourse, … Or it can be implicit, putting a hand on their shoulder as we go grab a cup of coffee, kissing/hugging them as we leave for work or even just as we pass near them, when we return home, grabbing their hand on a walk or during a family dinner, sitting close to each other while watching a movie, touching them under the table: foot against foot when sitting in front, a hand in their lap when sitting next to each other, a kiss after getting into the car… those implicit love touches, although they last a very brief moment, they require thought.
 
@@ -304,7 +304,7 @@ In our society, shaking hands communicate openness to another individual, by ref
 
 - Trying out new touches in new places and ask for feedback
 - Holding him/her when they cry: words may mean little, but physical touch will communicate that we care
-- Giving gifts that appeals their tactile nature: blanket, plush
+- Giving gifts that appeal to their tactile nature: blanket, plush
 - Hug them more often + couple with words of appreciation
 - Massage, cuddles
 - Putting a hand on their shoulder as we go grab a cup of coffee
@@ -318,7 +318,7 @@ In our society, shaking hands communicate openness to another individual, by ref
 
 # Discovering your primary love language
 
-For some people, they can know easily whaat their love language is. For others, it might be a little bit complicated.
+For some people, they can know easily what their love language is. For others, it might be a little bit complicated.
 
 A common mistake is to assume our primary love language is physical touch because of our desire for sexual intercourse. For men, this desire has mostly a *physical* root. For women, this desire is mostly influenced by her emotions, so their biological sexual drive is closely tied to their emotional need for love. In most marriages, sexual problems have more to do with *meeting emotional needs*.
 
@@ -326,7 +326,7 @@ A common mistake is to assume our primary love language is physical touch becaus
 
 “**What does our partner do or fail to do that hurts us most deeply ?**”
 
-A way to find out our love language is to look back on our own experiences and study times when we got hurt by the other person, or we can imagine the opposite. How much would it hurt if the other person give us the silent treatment, what if they don’t put much effort into giving us a gift, what if they don’t do something to us that they always have done in the past ? What if they do stop initiating physical touch ?
+A way to find out our love language is to look back on our own experiences and study times when we got hurt by the other person, or we can imagine the opposite. How much would it hurt if the other person gives us the silent treatment, what if they don’t put much effort into giving us a gift, what if they don’t do something to us that they always have done in the past ? What if they do stop initiating physical touch ?
 
 “**What have I most often requested of my spouse ?**”
 
@@ -336,23 +336,23 @@ This might give us a clearer indication on how we have been guiding our partner 
 
 “**How do I regularly express my love to my spouse ?**”
 
-Other than remembering what we have been asking, we can also look into how we have been communicating our love to our partner. Maybe, what we are doing things for him/her is what we wish they would do for us 🤯.
+Other than remembering what we have been asking, we can also look into how we have been communicating our love to our partner. Maybe, what we are doing for him/her is what we wish they would do for us 🤯.
 
 But be careful, you might be doing those things because you have been raised this way and have picked up the same habits. The main thing is that it should resonate with you internally.
 
 ## Practice
 
-- “Tank Check”: 3 times a week for 3 weeks, ask each other: “On a scale from 0 to 10, how is your love tank tonight ?” “What could I do yo help fill it ?” This way, we can open up the discussion for suggestions and help each other to feel loved.
+- “Tank Check”: 3 times a week for 3 weeks, ask each other: “On a scale from 0 to 10, how is your love tank tonight ?” “What could I do to help fill it ?” This way, we can open up the discussion for suggestions and help each other to feel loved.
 
 # Love is a choice
 
-In this chapter, the author communicates that love is a choice. We are creatures of choices and we might have made some poor choices in the past. We may not be very proud of them, we may have said or done hurtful things our partner. However, it doesn’t mean that we must take those poor choices in the future.
+In this chapter, the author communicates that love is a choice. We are creatures of choices and we might have made some poor choices in the past. We may not be very proud of them, we may have said or done hurtful things to our partner. However, it doesn’t mean that we must take those poor choices in the future.
 
 Love is important, although it cannot erase the past but it can make the future different. Apologizing sincerely is crucial. And when we actively express love in the primary love language of our partner, it creates an emotional climate where we can deal with past conflicts and failures.
 
 ### “I don’t love her anymore”
 
-One feeling that can arise when we come down from the “in-love” experience is the feeling that our relationship has become empty, that our feelings  for the other person have disappeared. This feeling is common to millions of people in the world. To better understand this feeling, we must understand that the “in-love” experience at the beginning of a relationship is not premeditated, it is instinctive and only meets our emotional needs for love temporarily. We feel that someone admires us, appreciates us. However, the “in-love” experience ends, our tank slowly drains when our emotional needs are not met by the other person. When our love tank is empty for some time, we fall out of love, we are likely to “fall in love” with someone else and this cycle will repeat again. Many people confuse the “in-love” experience with the “emotional need to feel loved”. One does not arise from a conscious choice while the other does.**Therefore, accepting that love is a conscious choice is necessary**. **Speaking our mate’s love language whether or not it is natural for us, is fundamental to a healthy marriage.**
+One feeling that can arise when we come down from the “in-love” experience is the feeling that our relationship has become empty, that our feelings  for the other person have disappeared. This feeling is common to millions of people in the world. To better understand this feeling, we must understand that the “in-love” experience at the beginning of a relationship is not premeditated, it is instinctive and only meets our emotional needs for love temporarily. We feel that someone admires us, appreciates us. However, the “in-love” experience ends, our tank slowly drains when our emotional needs are not met by the other person. When our love tank is empty for some time, we fall out of love, we are likely to “fall in love” with someone else and this cycle will repeat again. Many people confuse the “in-love” experience with the “emotional need to feel loved”. One does not arise from a conscious choice while the other does. **Therefore, accepting that love is a conscious choice is necessary**. **Speaking our mate’s love language whether or not it is natural for us, is fundamental to a healthy marriage.**
 
 # Love makes the difference
 
@@ -365,11 +365,11 @@ Psychologists have observed that among our basic needs are the need for **securi
 
 # Conclusion
 
-Communicating love effectively is fundamental to relationships in general. There are 5 love languages: quality time, physical touch, gifts, acts of services and words of affirmation.
+Communicating love effectively is fundamental to relationships in general. There are 5 love languages: quality time, physical touch, gifts, acts of service and words of affirmation.
 
 We might enjoy all of them but there are some that communicates love louder to us than others. Keeping each other’s love tank full is important, because without feeling loved, appreciated, we feel taken for granted, used and unappreciated.
 
-If we feel unloved, we can make request to our mate to let them know how we feel. We can guide them into being better lovers. We cannot expect them to read our mind, we often see the worlds through our own perception and sometimes what our partner see as a problem might not even come up in our mind.
+If we feel unloved, we can make a request to our mate to let them know how we feel. We can guide them into being better lovers. We cannot expect them to read our mind, we often see the world through our own perception and sometimes what our partner sees as a problem might not even come up in our mind.
 
 For a healthy marriage, it is important to also learn these skills: how to discuss our differences without condemning each other, how to make decisions together without destroying our unity, how to give constructive suggestions without being demanding, how to apologize sincerely.
 

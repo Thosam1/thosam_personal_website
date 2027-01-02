@@ -2,6 +2,8 @@ import fs from 'fs'
 import matter from 'gray-matter'
 import { IBlogPostMetadata } from '@/utils/interfaces';
 import path from 'path';
+import { fromMarkdown } from 'mdast-util-from-markdown';
+import { toString } from 'mdast-util-to-string';
 
 const BLOG_FOLDER_PATH = "data/blog"
 
@@ -40,4 +42,22 @@ export function getPostContent(filename: string): matter.GrayMatterFile<string> 
     const content = fs.readFileSync(path.join(process.cwd(), BLOG_FOLDER_PATH, filename), 'utf8');
 
     return matter(content)
+}
+
+export interface IHeading { id: string; level: number; line: number; text: string }
+
+const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+
+/** The headings of a post. Ids are unique, and `line` is where the heading stands in the markdown. */
+export function getHeadings(content: string): IHeading[] {
+    const ids = new Set<string>()
+    return fromMarkdown(content).children.flatMap((node) => {
+        if (node.type !== 'heading' || node.depth > 3 || !node.position) return []
+        const text = toString(node).trim()
+        const slug = slugify(text)
+        let id = slug
+        for (let count = 1; ids.has(id); count++) id = `${slug}-${count}`
+        ids.add(id)
+        return [{ id, level: node.depth, line: node.position.start.line, text }]
+    })
 }
