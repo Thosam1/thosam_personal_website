@@ -4,6 +4,7 @@ import { NAV_LINKS } from '@/constants'
 import { useTheme } from 'next-themes';
 import { FiSearch, FiSun, FiMoon } from 'react-icons/fi';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { gsap, prefersReducedMotion } from '@/animations/gsapAnimations';
 import Signature from './Signature';
 import Search from '@/components/Search';
@@ -14,7 +15,14 @@ const ICON_BUTTON = 'p-3 rounded-lg transition-[scale] duration-150 motion-safe:
 
 const Navbar: React.FC<{ searchItems: ISearchItem[] }> = ({ searchItems }) => {
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
+	const pathname = usePathname();
 	const [isNavOpen, setIsNavOpen] = useState<boolean>(false);
+	const [menuPage, setMenuPage] = useState(pathname);
+	// The menu stays until the new page is there. Closing it on the tap would show the old page again for a moment.
+	if (menuPage !== pathname) {
+		setMenuPage(pathname);
+		setIsNavOpen(false);
+	}
 	const menuButtonRef = useRef<HTMLButtonElement>(null);
 
 	useEffect(() => {
@@ -88,12 +96,13 @@ const Navbar: React.FC<{ searchItems: ISearchItem[] }> = ({ searchItems }) => {
 				id="mobile-menu"
 				className={`fixed inset-x-0 top-0 z-40 flex h-dvh flex-col items-center justify-center bg-bg-base text-text-primary transition-[opacity,visibility] duration-150 lg:hidden ${isNavOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}
 			>
-				{NAV_LINKS.map((link) => (
+				{NAV_LINKS.map((link, index) => (
 					<Link
 						key={link.key}
 						href={link.href}
-						onClick={() => setIsNavOpen(false)}
-						className={`py-7.5 text-[52px] font-medium transition-[opacity,translate] duration-250 ease-out hover:opacity-50 focus-visible:outline-2 focus-visible:outline-accent ${isNavOpen ? '' : 'motion-safe:translate-y-2'}`}
+						onClick={() => { if (link.href === pathname) setIsNavOpen(false); }}
+						style={{ '--enter-from': '20px', animationDelay: `${400 + index * 150}ms` } as React.CSSProperties}
+						className={`py-7.5 text-[52px] font-medium transition-opacity duration-200 hover:opacity-50 focus-visible:outline-2 focus-visible:outline-accent ${isNavOpen ? 'motion-safe:animate-[enter_500ms_cubic-bezier(0.215,0.61,0.355,1)_backwards]' : ''}`}
 					>
 						{link.label}
 					</Link>

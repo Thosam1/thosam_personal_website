@@ -60,7 +60,8 @@
   display: none;
 }
 
-/* Homepage hero entrance, when the loader lifts. The extra 200ms is how long the loader still covers it. */
+/* Also used by the links in the phone menu (Navbar.tsx).
+   Homepage hero entrance, when the loader lifts. The extra 200ms is how long the loader still covers it. */
 @keyframes enter {
   from {
     opacity: 0;
