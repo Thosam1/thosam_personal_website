@@ -36,6 +36,8 @@ Two route groups provide different layouts:
 
 `not-found.tsx` is the 404 page, with the normal menu.
 
+`/banner.svg` is the banner of the GitHub profile (`Thosam1/Thosam1`). It shows day or night by the sun in Zurich, from the files in `data/banner/`. `?phone` gives the narrow one. Do not rename it, the profile links to it.
+
 Blog posts use dynamic routing: `(main)/blog/[slug]/page.tsx`
 
 ### Data Layer
