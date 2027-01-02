@@ -108,7 +108,7 @@ const Navbar: React.FC<{ searchItems: ISearchItem[] }> = ({ searchItems }) => {
 					</Link>
 				))}
 			</div>
-			<Search items={searchItems} open={isSearchOpen} setOpen={setIsSearchOpen} />
+			<Search items={searchItems} open={isSearchOpen} setOpen={(open) => { setIsSearchOpen(open); if (open) setIsNavOpen(false); }} />
 		</header>
 	);
 };
