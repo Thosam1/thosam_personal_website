@@ -16,6 +16,7 @@ export function getPostMetadata(filename: string): IBlogPostMetadata {
         publishedAt: matterResult.data.publishedAt,
         summary: matterResult.data.summary,
         tags: matterResult.data.tags,
+        description: matterResult.data.description,
         seo: matterResult.data.seo,
         slug: filename.replace('.md', '')
     }
@@ -41,12 +42,19 @@ export function getPostContent(filename: string): matter.GrayMatterFile<string> 
     // using process.cwd() is needed to make it work locally AND in production !!!
     const content = fs.readFileSync(path.join(process.cwd(), BLOG_FOLDER_PATH, filename), 'utf8');
 
-    return matter(content)
+    const post = matter(content)
+    // YAML turns a date without quotes into a Date
+    if (post.data.publishedAt instanceof Date) post.data.publishedAt = post.data.publishedAt.toISOString().slice(0, 10)
+    return post
 }
 
 export interface IHeading { id: string; level: number; line: number; text: string }
 
-const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+const slugify = (text: string) => {
+    // Headings without Latin letters, such as Tibetan ones, keep their own script
+    const others = /[a-z0-9]/i.test(text) ? /[^a-z0-9 -]/g : /[^\p{L}\p{M}\p{N} -]/gu
+    return text.toLowerCase().replace(others, '').replace(/\s+/g, '-').replace(/-+/g, '-') || 'section'
+}
 
 /** The headings of a post. Ids are unique, and `line` is where the heading stands in the markdown. */
 export function getHeadings(content: string): IHeading[] {

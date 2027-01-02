@@ -25,7 +25,7 @@ Colors are defined as **semantic tokens** using CSS custom properties. Light and
 | `--bg-highlight` | `bg-bg-highlight` | `#F3F4F6` | `#282828` | Hover states, active items |
 | `--text-primary` | `text-text-primary` | `#1F2937` | `#FFFFFF` | Headings, primary content |
 | `--text-secondary` | `text-text-secondary` | `#4B5563` | `#B3B3B3` | Body text, descriptions |
-| `--text-subdued` | `text-text-subdued` | `#6B7280` | `#6A6A6A` | Timestamps, captions, metadata |
+| `--text-subdued` | `text-text-subdued` | `#686F7C` | `#8F8F8F` | Timestamps, captions, metadata |
 | `--border-default` | `border-border-default` | `#E5E7EB` | `#282828` | Borders, dividers |
 | `--accent` | `text-accent` | `#2563EB` | `#3B82F6` | Links, interactive elements |
 | `--accent-hover` | `bg-accent-hover` | `#1D4ED8` | `#60A5FA` | Hovered accent elements |
@@ -38,7 +38,7 @@ These are the raw color values behind the tokens. Do not use these directly in c
 - White: `#FFFFFF`
 - Gray-100: `#F3F4F6` (highlight)
 - Gray-200: `#E5E7EB` (borders)
-- Gray-500: `#6B7280` (subdued text)
+- Subdued Text: `#686F7C`
 - Gray-600: `#4B5563` (secondary text)
 - Gray-800: `#1F2937` (primary text)
 - Blue-600: `#2563EB` (accent)
@@ -48,7 +48,7 @@ These are the raw color values behind the tokens. Do not use these directly in c
 - Base Black: `#121212`
 - Elevated: `#181818`
 - Highlight: `#282828`
-- Subdued Text: `#6A6A6A`
+- Subdued Text: `#8F8F8F`
 - Secondary Text: `#B3B3B3`
 - Primary Text: `#FFFFFF`
 - Blue-500: `#3B82F6` (accent)

@@ -30,12 +30,12 @@ interface IProps {
 export async function generateMetadata(props: IProps): Promise<Metadata | undefined> {
     const params = await props.params;
     const currentPostMetaData: IBlogPostMetadata = getPostMetadata(params.slug)
-    let title = currentPostMetaData.title
-    let description = currentPostMetaData.summary
-    let url = `${process.env.WEBSITE_URL}/blog/${currentPostMetaData.slug}`
+    const title = currentPostMetaData.title
+    const description = currentPostMetaData.description ?? currentPostMetaData.summary
+    const url = `${process.env.WEBSITE_URL}/blog/${currentPostMetaData.slug}`
 
     return {
-		title,
+		title: `${title} | ${FULL_NAME}`,
 		description,
 		verification: { google: process.env.GOOGLE_SEO_CODE },
 		alternates: {
@@ -51,13 +51,13 @@ export async function generateMetadata(props: IProps): Promise<Metadata | undefi
 			authors: [FULL_NAME],
 			tags: currentPostMetaData.tags,
 			siteName: FULL_NAME,
-			images: [`${process.env.WEBSITE_URL}/website_thumbnail.png`],
+			images: [`${process.env.WEBSITE_URL}/share-preview.jpg`],
 		},
 		twitter: {
 			title,
 			description,
 			card: 'summary_large_image',
-			images: [`${process.env.WEBSITE_URL}/website_thumbnail.png`],
+			images: [`${process.env.WEBSITE_URL}/share-preview.jpg`],
 		},
 	}
 }
@@ -85,11 +85,11 @@ const Blog: React.FC<IBlogProps> = async (props: IBlogProps) => {
 		'@context': 'https://schema.org',
 		'@type': 'BlogPosting',
 		headline: post.data.title,
-		description: post.data.summary,
+		description: post.data.description ?? post.data.summary,
 		datePublished: post.data.publishedAt,
 		url,
 		mainEntityOfPage: url,
-		image: `${process.env.WEBSITE_URL}/website_thumbnail.png`,
+		image: `${process.env.WEBSITE_URL}/share-preview.jpg`,
 		inLanguage: 'en',
 		keywords: post.data.tags,
 		author: person,
@@ -140,8 +140,8 @@ const Ending = ({ slug }: { slug: string }) => {
 			</div>
 			{/* No prefetch: preloading a post also downloads its images. */}
 			<nav aria-label="More posts" className="grid gap-4 sm:grid-cols-2">
-				{older && <Link href={`/blog/${older.slug}`} prefetch={false} className={box}><span className="flex items-center gap-1 text-sm"><FiArrowLeft aria-hidden/> Previous</span><span className={title}>{older.title}</span></Link>}
-				{newer && <Link href={`/blog/${newer.slug}`} prefetch={false} className={`${box} text-right sm:col-start-2`}><span className="flex items-center justify-end gap-1 text-sm">Next <FiArrowRight aria-hidden/></span><span className={title}>{newer.title}</span></Link>}
+				{older && <Link href={`/blog/${older.slug}`} prefetch={false} className={box}><span className="flex items-center gap-1 text-sm"><FiArrowLeft data-arrow="left" aria-hidden/> Previous</span><span className={title}>{older.title}</span></Link>}
+				{newer && <Link href={`/blog/${newer.slug}`} prefetch={false} className={`${box} text-right sm:col-start-2`}><span className="flex items-center justify-end gap-1 text-sm">Next <FiArrowRight data-arrow="right" aria-hidden/></span><span className={title}>{newer.title}</span></Link>}
 			</nav>
 		</footer>
 	)

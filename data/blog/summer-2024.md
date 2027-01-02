@@ -3,7 +3,7 @@ title: 'Summer 2024'
 publishedAt: '2025-01-24'
 summary: "Throwback to my summer 2024 in India where I started studying Buddhism."
 tags: ['Learning']
-seo: "Learning Tibetan and Buddhism at Sarah: College for Higher Tibetan Studies, in Dharamsala, India"
+description: "Learning Tibetan and Buddhism at Sarah: College for Higher Tibetan Studies, in Dharamsala, India"
 ---
 
 Hey, it’s Thösam here :). Since many people have asked about my last trip to India, I thought it would be a good initiative to write an article about it. To share some of my thoughts and hopefully, it will inspire you to do something similar in the future :). In any case, I wish you a pleasant reading !

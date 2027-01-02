@@ -2,8 +2,7 @@
 
 import { KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
-import { FiSearch } from 'react-icons/fi'
-import { getLenis } from '@/components/SmoothScroll'
+import { FiSearch, FiX } from 'react-icons/fi'
 import type { ISearchItem } from '@/utils/search'
 import { simplify } from '@/utils/slugify'
 
@@ -20,8 +19,16 @@ function openRow(hash: string) {
     return target
 }
 
+/** The keyboard and screen readers go on from the result, not from the search button. */
+function moveFocus(target: HTMLElement | null) {
+    if (!target) return
+    target.tabIndex = -1
+    target.style.outline = 'none'
+    target.focus({ preventScroll: true })
+}
+
 function find(items: ISearchItem[], query: string) {
-    const split = (text: string) => simplify(text).split(/[^a-z0-9]+/).filter(Boolean)
+    const split = (text: string) => simplify(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
     const wanted = split(query)
     if (!query.trim()) return items.filter(({ type }) => type === 'Post')
     if (wanted.length === 0) return []
@@ -50,14 +57,10 @@ export default function Search({ items, open, setOpen }: Readonly<ISearch>) {
         const dialog = dialogRef.current
         if (!open || !dialog) return
         dialog.showModal()
-        getLenis()?.stop()
-        return () => {
-            getLenis()?.start()
-            dialog.close()
-        }
+        return () => dialog.close()
     }, [open])
 
-    useEffect(() => { openRow(location.hash) }, [pathname])
+    useEffect(() => { moveFocus(openRow(location.hash)) }, [pathname])
 
     return (
         <dialog
@@ -65,7 +68,7 @@ export default function Search({ items, open, setOpen }: Readonly<ISearch>) {
             aria-label="Search"
             onClose={() => setOpen(false)}
             onClick={(event) => { if (event.target === event.currentTarget) setOpen(false) }}
-            className="mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-xl border border-border-default bg-bg-elevated text-text-secondary shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-xs"
+            className="mx-auto mt-4 sm:mt-[12vh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-xl border border-border-default bg-bg-elevated text-text-secondary shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-xs"
         >
             {open && <Panel items={items} close={() => setOpen(false)} />}
         </dialog>
@@ -90,9 +93,8 @@ function Panel({ items, close }: Readonly<{ items: ISearchItem[]; close: () => v
         const target = openRow(`#${hash}`)
         // After the window has closed, because the page stands still until then
         if (target) requestAnimationFrame(() => {
-            const lenis = getLenis()
-            if (lenis) lenis.scrollTo(target)
-            else target.scrollIntoView()
+            target.scrollIntoView()
+            moveFocus(target)
         })
     }
 
@@ -124,8 +126,9 @@ function Panel({ items, close }: Readonly<{ items: ISearchItem[]; close: () => v
                     onKeyDown={onKeyDown}
                     className="w-full bg-transparent py-4 text-base text-text-primary outline-none placeholder:text-text-secondary"
                 />
+                <button type="button" onClick={close} aria-label="Close" className="-mr-3 flex size-11 flex-none cursor-pointer items-center justify-center text-lg hover:text-accent focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent lg:hidden"><FiX aria-hidden /></button>
             </div>
-            <ul ref={listRef} id="search-results" role="listbox" aria-label="Results" data-lenis-prevent className="max-h-[min(24rem,50vh)] overflow-y-auto overscroll-contain p-2">
+            <ul ref={listRef} id="search-results" role="listbox" aria-label="Results" className="max-h-[35svh] sm:max-h-[min(24rem,50vh)] overflow-y-auto overscroll-contain p-2">
                 {results.map((item, index) => (
                     <li
                         key={item.href}

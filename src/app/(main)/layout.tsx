@@ -12,7 +12,8 @@ export default function MainLayout({
   return (
     <>
       <Navbar searchItems={getSearchItems()}/>
-      <main>
+      {/* A photo thrown from the pile must not widen the page */}
+      <main className="overflow-x-clip">
         {children}
       </main>
       <ScrollToTopButton/>

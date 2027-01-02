@@ -1,235 +1,133 @@
 'use client'
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { FULL_NAME, NAV_LINKS } from '@/constants'
-import styles from './navbar.module.css'
-import Image from "next/image";
+import React, { useEffect, useRef, useState } from 'react';
+import { NAV_LINKS } from '@/constants'
 import { useTheme } from 'next-themes';
 import { FiSearch, FiSun, FiMoon } from 'react-icons/fi';
 import Link from 'next/link';
-import { TransitionLink } from '@/components/PageTransition';
-import { gsap, useGSAP } from '@/animations/gsapAnimations';
-import { getLenis } from '@/components/SmoothScroll';
+import { usePathname } from 'next/navigation';
+import { gsap, prefersReducedMotion } from '@/animations/gsapAnimations';
+import Signature from './Signature';
 import Search from '@/components/Search';
 import type { ISearchItem } from '@/utils/search';
 
+// Only scale: a transition on everything would slow down the spin of the theme button
+const ICON_BUTTON = 'p-3 rounded-lg transition-[scale] duration-150 motion-safe:active:scale-94 hover:bg-bg-highlight cursor-pointer focus-visible:outline-2 focus-visible:outline-accent'
+
 const Navbar: React.FC<{ searchItems: ISearchItem[] }> = ({ searchItems }) => {
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
+	const pathname = usePathname();
 	const [isNavOpen, setIsNavOpen] = useState<boolean>(false);
-	const [mounted, setMounted] = useState(false);
-	const { theme, setTheme } = useTheme();
-	const mobileMenuRef = useRef<HTMLDivElement>(null);
-	const navItemsRef = useRef<HTMLDivElement>(null);
-	const desktopThemeRef = useRef<HTMLButtonElement>(null);
-	const mobileThemeRef = useRef<HTMLButtonElement>(null);
-
-	const toggleNav = () => {
-		setIsNavOpen(!isNavOpen);
-	};
+	const [menuPage, setMenuPage] = useState(pathname);
+	// The menu stays until the new page is there. Closing it on the tap would show the old page again for a moment.
+	if (menuPage !== pathname) {
+		setMenuPage(pathname);
+		setIsNavOpen(false);
+	}
+	const menuButtonRef = useRef<HTMLButtonElement>(null);
 
 	useEffect(() => {
-		setMounted(true); // eslint-disable-line react-hooks/set-state-in-effect -- Standard hydration guard for next-themes
-	}, []);
-
-	useEffect(() => {
-		const lenis = getLenis();
-		if (isNavOpen) {
-			document.body.style.overflow = "hidden";
-			lenis?.stop();
-		} else {
-			document.body.style.overflow = "unset";
-			lenis?.start();
-		}
+		if (!isNavOpen) return;
+		const close = () => setIsNavOpen(false);
+		const closeOnEscape = (event: KeyboardEvent) => {
+			if (event.key !== 'Escape') return;
+			close();
+			menuButtonRef.current?.focus();
+		};
+		// The menu does not exist on wide screens, so a turned tablet must not stay covered
+		const wide = window.matchMedia('(min-width: 64rem)');
+		addEventListener('keydown', closeOnEscape);
+		wide.addEventListener('change', close);
+		// Keyboard and screen readers must not reach the covered page
+		const covered = document.querySelectorAll<HTMLElement>('main, main ~ :is(div, section, footer)');
+		covered.forEach((element) => { element.inert = true; });
+		document.body.style.overflow = 'hidden';
+		return () => {
+			removeEventListener('keydown', closeOnEscape);
+			wide.removeEventListener('change', close);
+			covered.forEach((element) => { element.inert = false; });
+			document.body.style.overflow = '';
+		};
 	}, [isNavOpen]);
 
-	// Animate mobile menu fade in / fade out
-	useEffect(() => {
-		const menu = mobileMenuRef.current;
-		const navItems = navItemsRef.current;
-		if (!menu || !navItems) return;
-
-		if (isNavOpen) {
-			// Fade in background
-			gsap.set(menu, { visibility: 'visible' });
-			gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'power2.out' });
-
-			// Stagger links in
-			const items = navItems.children;
-			if (items.length > 0) {
-				gsap.fromTo(items,
-					{ y: 20, opacity: 0 },
-					{ y: 0, opacity: 1, duration: 0.5, stagger: 0.15, delay: 0.4, ease: 'power2.out' }
-				);
-			}
-		} else {
-			// Fade out
-			gsap.to(menu, {
-				opacity: 0,
-				duration: 0.15,
-				ease: 'power2.in',
-				onComplete: () => { gsap.set(menu, { visibility: 'hidden' }); },
-			});
-		}
-	}, [isNavOpen]);
-
-	const animateThemeToggle = useCallback((buttonEl: HTMLButtonElement | null) => {
-		const newTheme = theme === 'dark' ? 'light' : 'dark';
-
-		if (!buttonEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			setTheme(newTheme);
-			return;
-		}
-
-		gsap.killTweensOf(buttonEl);
-
-		const tl = gsap.timeline();
-		tl.to(buttonEl, {
-			scale: 0,
-			rotation: 90,
-			duration: 0.2,
-			ease: 'power2.in',
-			onComplete: () => setTheme(newTheme),
-		});
-		tl.to(buttonEl, {
-			scale: 1,
-			rotation: 0,
-			duration: 0.5,
-			ease: 'elastic.out(1, 0.5)',
-		});
-	}, [theme, setTheme]);
-
-	const handleThemeHoverEnter = useCallback((buttonEl: HTMLButtonElement | null) => {
-		if (!buttonEl) return;
-		gsap.to(buttonEl, { scale: 1.15, duration: 0.2, ease: 'power2.out' });
-	}, []);
-
-	const handleThemeHoverLeave = useCallback((buttonEl: HTMLButtonElement | null) => {
-		if (!buttonEl) return;
-		gsap.to(buttonEl, { scale: 1, duration: 0.2, ease: 'power2.out' });
-	}, []);
+	// The same two buttons on every screen. On phones they are covered while the menu is open.
+	const tools = <>
+		<button onClick={() => setIsSearchOpen(true)} className={ICON_BUTTON} aria-label="Search">
+			<FiSearch className="text-xl" />
+		</button>
+		<ThemeButton />
+	</>;
 
 	return (
 		<header className={`flex justify-center w-full top-0`}>
 			<nav className="flex justify-between items-center py-2 lg:py-6 px-8 w-full max-w-300">
-				<TransitionLink className="flex items-center cursor-pointer" href={'/'}>
-            <div className="font-semibold items-center">
-				<Image
-					src="/home/tenzin_thosam_himalaya_m.svg"
-					alt="Tenzin Thosam"
-					width={180}
-					height={0}
-					priority
-					className="dark:invert"
-					style={{ height: 'auto' }}
-				/>
-            </div>
-				</TransitionLink>
+				<Link className="flex items-center cursor-pointer" href={'/'} inert={isNavOpen}>
+					<Signature />
+				</Link>
 
 				{/* What we see on larger screen */}
 				<div className="lg:flex hidden gap-12 text-md items-center">
 					{NAV_LINKS.map((link) => (
-						<TransitionLink href={link.href} key={link.key}
+						<Link href={link.href} key={link.key}
 							  className="font-medium hover:text-text-subdued py-3 md:py-6">
 							{link.label}
-						</TransitionLink>
+						</Link>
 					))}
-					<div className="flex items-center gap-2">
-					<button
-						onClick={() => setIsSearchOpen(true)}
-						className="p-2 rounded-lg hover:bg-bg-highlight cursor-pointer"
-						aria-label="Search"
-					>
-						<FiSearch className="text-xl" />
-					</button>
-					{/* Theme toggle - desktop */}
-					{mounted && (
-						<button
-							ref={desktopThemeRef}
-							onClick={() => animateThemeToggle(desktopThemeRef.current)}
-							onMouseEnter={() => handleThemeHoverEnter(desktopThemeRef.current)}
-							onMouseLeave={() => handleThemeHoverLeave(desktopThemeRef.current)}
-							className="p-2 rounded-lg hover:bg-bg-highlight cursor-pointer"
-							aria-label="Toggle dark mode"
-						>
-							{theme === 'dark' ? <FiSun className="text-xl" /> : <FiMoon className="text-xl" />}
-						</button>
-					)}
-					</div>
+					<div className="flex items-center">{tools}</div>
 				</div>
 
-				<div className="flex items-center gap-2 lg:hidden">
+				<div className="flex items-center lg:hidden">
+					<div className="flex items-center" inert={isNavOpen}>{tools}</div>
 					<button
-						onClick={() => setIsSearchOpen(true)}
-						className="p-2 rounded-lg hover:bg-bg-highlight cursor-pointer"
-						aria-label="Search"
+						ref={menuButtonRef}
+						onClick={() => setIsNavOpen(!isNavOpen)}
+						aria-label="Menu"
+						aria-expanded={isNavOpen}
+						aria-controls="mobile-menu"
+						className="block z-50 p-6 -mr-6 cursor-pointer relative focus-visible:outline-2 focus-visible:-outline-offset-8 focus-visible:outline-accent"
 					>
-						<FiSearch className="text-xl" />
+						<span className={`block h-0.5 w-6 rounded-xs bg-text-primary transition duration-300 ${isNavOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
+						<span className={`block mt-2 h-0.5 w-6 rounded-xs bg-text-primary transition duration-300 ${isNavOpen ? '-rotate-45 -translate-y-1' : ''}`}></span>
 					</button>
-					{/* Theme toggle - mobile */}
-					{mounted && (
-						<button
-							ref={mobileThemeRef}
-							onClick={() => animateThemeToggle(mobileThemeRef.current)}
-							onMouseEnter={() => handleThemeHoverEnter(mobileThemeRef.current)}
-							onMouseLeave={() => handleThemeHoverLeave(mobileThemeRef.current)}
-							className="p-2 rounded-lg hover:bg-bg-highlight cursor-pointer"
-							aria-label="Toggle dark mode"
-						>
-							{theme === 'dark' ? <FiSun className="text-xl" /> : <FiMoon className="text-xl" />}
-						</button>
-					)}
-
-					{/* Navbar button */}
-					{/* Check out globals.css for hamburger transition */}
-					<input
-						type="checkbox"
-						name="hamburger"
-						id="hamburger"
-						className="peer"
-						hidden
-						checked={isNavOpen}
-						onChange={toggleNav}
-					/>
-					<label
-						htmlFor="hamburger"
-						className={`peer-checked:hamburger block z-50 p-6 -mr-6 cursor-pointer relative`}
-					>
-						<div
-							className={`m-auto h-0.5 w-6 rounded-xs bg-text-primary transition duration-300`}
-						></div>
-						<div
-							className={`m-auto mt-2 h-0.5 w-6 rounded-xs bg-text-primary transition duration-300`}
-						></div>
-					</label>
 				</div>
 			</nav>
 
-			{/* Mobile Navbar — always rendered, visibility controlled by GSAP */}
+			{/* Mobile menu. Always rendered, so it can fade out too */}
 			<div
-				ref={mobileMenuRef}
-				className="fixed left-0 top-0 w-full h-dvh origin-top bg-bg-base text-text-primary py-8 px-8 z-10"
-				style={{ opacity: 0, visibility: 'hidden' }}
+				id="mobile-menu"
+				className={`fixed inset-x-0 top-0 z-40 flex h-dvh flex-col items-center justify-center bg-bg-base text-text-primary transition-[opacity,visibility] duration-150 lg:hidden ${isNavOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}
 			>
-				<div className="flex h-full flex-col">
-					<div
-						ref={navItemsRef}
-						className="flex justify-center flex-col items-center h-full">
-						{NAV_LINKS.map((link) => {
-							return (
-								<div key={link.key}>
-									<TransitionLink className={styles.project} href={link.href}
-										  onClick={toggleNav}>
-										<div className="text-xl">
-											{link.label}
-										</div>
-									</TransitionLink>
-								</div>
-							);
-						})}
-					</div>
-				</div>
+				{NAV_LINKS.map((link, index) => (
+					<Link
+						key={link.key}
+						href={link.href}
+						onClick={() => { if (link.href === pathname) setIsNavOpen(false); }}
+						style={{ '--enter-from': '20px', animationDelay: `${400 + index * 150}ms` } as React.CSSProperties}
+						className={`py-7.5 text-[52px] font-medium transition-opacity duration-200 hover:opacity-50 focus-visible:outline-2 focus-visible:outline-accent ${isNavOpen ? 'motion-safe:animate-[enter_500ms_cubic-bezier(0.215,0.61,0.355,1)_backwards]' : ''}`}
+					>
+						{link.label}
+					</Link>
+				))}
 			</div>
-			<Search items={searchItems} open={isSearchOpen} setOpen={setIsSearchOpen} />
+			<Search items={searchItems} open={isSearchOpen} setOpen={(open) => { setIsSearchOpen(open); if (open) setIsNavOpen(false); }} />
 		</header>
+	);
+};
+
+const ThemeButton = () => {
+	const { resolvedTheme, setTheme } = useTheme();
+	const ref = useRef<HTMLButtonElement>(null);
+
+	const toggle = () => {
+		setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
+		if (!prefersReducedMotion()) gsap.fromTo(ref.current, { scale: 0.6, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.3, ease: 'power2.out', overwrite: true });
+	};
+
+	// Both icons are always there, so nothing moves once the theme is known
+	return (
+		<button ref={ref} onClick={toggle} className={ICON_BUTTON} aria-label="Toggle dark mode">
+			<FiSun className="hidden text-xl dark:block" />
+			<FiMoon className="text-xl dark:hidden" />
+		</button>
 	);
 };
 

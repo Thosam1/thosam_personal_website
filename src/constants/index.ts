@@ -5,6 +5,7 @@ export const NAV_LINKS = [
 ];
 
 export const FULL_NAME = 'Thösam Norlha-Tsang'
+export const TAGLINE = 'AI/ML engineer and content creator. MSc Computer Science at ETH Zurich. Turning AI research into software people can use.'
 export const EMAIL = 'tnorlha@ethz.ch'
 
 export const YOUTUBE_LINK = 'https://www.youtube.com/@tho_norlha'
