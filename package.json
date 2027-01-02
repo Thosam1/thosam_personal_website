@@ -1,6 +1,6 @@
 {
   "name": "thosam_personal_website",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "engines": {
     "node": "24.x"
